@@ -5,37 +5,239 @@ schema = 1
 [upstream]
 package = "rinvex/countries"
 version = "v9.1.0"
-commit = "7ece458023997be0a1ea2b547b3919818b70a6c1"     # the full commit SHA of that release
+commit = "7ece458023997be0a1ea2b547b3919818b70a6c1"
 license = "MIT"
 url = "https://github.com/rinvex/countries"
 
 [environment]
 # The normative PHP environment, pinned by digest. Fixtures generated elsewhere are not committed.
-image = "dunglas/frankenphp:1.13.1-php8.4-bookworm@sha256:433c1d21d37e256069cd65fbb475cc0d2f75240e49a20584712bbe155b033814"
-php = "8.4"
+image = "dunglas/frankenphp:1.13.1-php8.5-bookworm@sha256:0e36938ef0ec00d872c1cbadecf3fdcea15e445b9d86e0f2fc8ab07ed17686de"
+php = "8.5"
 
 [environment.packages]
 "rinvex/countries" = "v9.1.0"
 
 [regenerate]
-setup = "install-php-extensions @composer >/dev/null"
+setup = "install-php-extensions intl mbstring @composer >/dev/null"
 command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 0
+count = 6
 source = "self"
 
 [parity]
 level = "partial"
 verified = 2026-12-04
 
-# One row per upstream ability, all `planned` at first. Mark at least one row core = true.
-# A covered ability names specific tests or cases, for example:
-# tests = ["tests/limit.rs::multibyte_ellipsis", "conformance/cases/str.json#limit-multibyte"]
-# See the php-parity skill.
+# --- Loader & Helpers ---
+
 [[ability]]
-id = "example"
-upstream = "Replace with the first ability of rinvex/countries"
+id = "countries.loader.country"
+upstream = "CountryLoader::country($code, true) / country($code)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "countries.loader.country_raw"
+upstream = "CountryLoader::country($code, false) / country($code, false)"
+status = "planned"
+
+[[ability]]
+id = "countries.loader.invalid_country_error"
+upstream = "CountryLoaderException::invalidCountry()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "countries.loader.countries_shortlist"
+upstream = "CountryLoader::countries(false, false) / countries()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "countries.loader.countries_shortlist_hydrated"
+upstream = "CountryLoader::countries(false, true) / countries(false, true)"
+status = "planned"
+
+[[ability]]
+id = "countries.loader.countries_longlist"
+upstream = "CountryLoader::countries(true, false) / countries(true)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "countries.loader.countries_longlist_hydrated"
+upstream = "CountryLoader::countries(true, true) / countries(true, true)"
+status = "planned"
+
+[[ability]]
+id = "countries.loader.where"
+upstream = "CountryLoader::where($key, $operator, $value)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "countries.loader.currencies_shortlist"
+upstream = "CurrencyLoader::currencies(false) / currencies()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "countries.loader.currencies_longlist"
+upstream = "CurrencyLoader::currencies(true) / currencies(true)"
+status = "planned"
+core = true
+
+# --- Country: Attributes & Construction ---
+
+[[ability]]
+id = "countries.country.construct"
+upstream = "Country::__construct($attributes)"
+status = "planned"
+
+[[ability]]
+id = "countries.country.attributes"
+upstream = "Country::getAttributes() / setAttributes()"
+status = "planned"
+
+[[ability]]
+id = "countries.country.get_set"
+upstream = "Country::get($key, $default) / set($key, $value)"
+status = "planned"
+core = true
+
+# --- Country: Names & Identity ---
+
+[[ability]]
+id = "countries.country.name"
+upstream = "Country::getName()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "countries.country.official_name"
+upstream = "Country::getOfficialName()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "countries.country.native_names"
+upstream = "Country::getNativeName($lang) / getNativeOfficialName($lang) / getNativeNames()"
+status = "planned"
+
+[[ability]]
+id = "countries.country.demonym"
+upstream = "Country::getDemonym()"
+status = "planned"
+
+[[ability]]
+id = "countries.country.capital"
+upstream = "Country::getCapital()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "countries.country.alt_spellings"
+upstream = "Country::getAltSpellings()"
+status = "planned"
+
+[[ability]]
+id = "countries.country.iso_codes"
+upstream = "Country::getIsoAlpha2() / getIsoAlpha3() / getIsoNumeric()"
+status = "planned"
+core = true
+
+# --- Country: Currencies, TLDs, Languages, Translations ---
+
+[[ability]]
+id = "countries.country.currencies"
+upstream = "Country::getCurrency($code) / getCurrencies()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "countries.country.tlds"
+upstream = "Country::getTld() / getTlds()"
+status = "planned"
+
+[[ability]]
+id = "countries.country.languages"
+upstream = "Country::getLanguage($code) / getLanguages()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "countries.country.translations"
+upstream = "Country::getTranslations() / getTranslation($code)"
+status = "planned"
+
+# --- Country: Geography ---
+
+[[ability]]
+id = "countries.country.geodata"
+upstream = "Country::getGeodata() / getContinent() / usesPostalCode() / coordinates / area / region / subregion / world_region / codes / isLandlocked() / getBorders() / isIndependent()"
+status = "planned"
+core = true
+
+# --- Country: Dialling ---
+
+[[ability]]
+id = "countries.country.dialling"
+upstream = "Country::getCallingCode() / getCallingCodes() / getNationalPrefix() / getNationalNumberLength(s) / getNationalDestinationCodeLength(s) / getInternationalPrefix()"
+status = "planned"
+core = true
+
+# --- Country: Extra ---
+
+[[ability]]
+id = "countries.country.extra"
+upstream = "Country::getExtra() / getGeonameid() / getEdgar() / getItu() / getMarc() / getWmo() / getDs() / getFifa() / getFips() / getGaul() / getIoc() / getCowc() / getCown() / getFao() / getImf() / getAr5() / getAddressFormat() / isEuMember() / getDataProtection() / getVatRates() / getEmoji()"
+status = "planned"
+core = true
+
+# --- Country: Heavy Resources & Runtime Oracles ---
+
+[[ability]]
+id = "countries.country.geojson"
+upstream = "Country::getGeoJson()"
+status = "planned"
+
+[[ability]]
+id = "countries.country.flag"
+upstream = "Country::getFlag()"
+status = "planned"
+
+[[ability]]
+id = "countries.country.divisions"
+upstream = "Country::getDivisions() / getDivision($code)"
+status = "planned"
+
+[[ability]]
+id = "countries.country.timezones"
+upstream = "Country::getTimezones()"
+status = "planned"
+
+[[ability]]
+id = "countries.country.locales"
+upstream = "Country::getLocales()"
+status = "planned"
+
+# --- Laravel Integration ---
+
+[[ability]]
+id = "countries.laravel.service_provider_boot"
+upstream = "CountryServiceProvider::boot()"
+status = "planned"
+
+[[ability]]
+id = "countries.laravel.validation_country"
+upstream = "country validation rule + validation.invalid_country"
+status = "planned"
+core = true
+
+[[ability]]
+id = "countries.laravel.validation_currency"
+upstream = "currency validation rule + validation.invalid_currency"
 status = "planned"
 core = true

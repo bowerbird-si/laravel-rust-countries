@@ -1,0 +1,14 @@
+{
+    "upstream": {
+        "package": "rinvex/countries",
+        "version": "v9.1.0"
+    },
+    "php": "8.5.12",
+    "icu": "76.1",
+    "tzdb": "0.system",
+    "os_tzdata": "2025b-4",
+    "extensions": {
+        "intl": true,
+        "mbstring": true
+    }
+}

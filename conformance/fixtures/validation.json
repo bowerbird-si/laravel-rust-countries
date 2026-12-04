@@ -1,0 +1,106 @@
+{
+    "country": [
+        {
+            "id": "valid_lower",
+            "value": "us",
+            "valid": true
+        },
+        {
+            "id": "valid_upper",
+            "value": "US",
+            "valid": true
+        },
+        {
+            "id": "valid_mixed",
+            "value": "Eg",
+            "valid": true
+        },
+        {
+            "id": "invalid_unknown",
+            "value": "xx",
+            "valid": false
+        },
+        {
+            "id": "invalid_alpha3",
+            "value": "USA",
+            "valid": false
+        },
+        {
+            "id": "invalid_short",
+            "value": "u",
+            "valid": false
+        },
+        {
+            "id": "invalid_empty",
+            "value": "",
+            "valid": false
+        },
+        {
+            "id": "invalid_whitespace",
+            "value": "US ",
+            "valid": false
+        },
+        {
+            "id": "invalid_int",
+            "value": 12,
+            "valid": false
+        },
+        {
+            "id": "invalid_null",
+            "value": null,
+            "valid": false
+        },
+        {
+            "id": "unicode_kelvin_kr",
+            "value": "KR",
+            "valid": true
+        }
+    ],
+    "currency": [
+        {
+            "id": "valid_upper",
+            "value": "USD",
+            "valid": true
+        },
+        {
+            "id": "valid_lower",
+            "value": "usd",
+            "valid": true
+        },
+        {
+            "id": "valid_mixed",
+            "value": "EgP",
+            "valid": true
+        },
+        {
+            "id": "invalid_unknown",
+            "value": "XXX",
+            "valid": false
+        },
+        {
+            "id": "invalid_short",
+            "value": "US",
+            "valid": false
+        },
+        {
+            "id": "invalid_empty",
+            "value": "",
+            "valid": false
+        },
+        {
+            "id": "invalid_int",
+            "value": 840,
+            "valid": false
+        },
+        {
+            "id": "invalid_null",
+            "value": null,
+            "valid": false
+        },
+        {
+            "id": "unicode_long_s_usd",
+            "value": "uſd",
+            "valid": true
+        }
+    ]
+}
