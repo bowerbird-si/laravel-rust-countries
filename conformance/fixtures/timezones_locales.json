@@ -5,9 +5,9 @@
             "version": "v9.1.0"
         },
         "php": "8.5.12",
-        "icu": "76.1",
-        "tzdb": "0.system",
-        "os_tzdata": "2025b-4",
+        "icu": "72.1",
+        "tzdb": "2026.5",
+        "os_tzdata": "2026c-0+deb12u1",
         "extensions": {
             "intl": true,
             "mbstring": true
@@ -1020,7 +1020,6 @@
             "rn_BI"
         ],
         "bj": [
-            "blo_BJ",
             "fr_BJ",
             "yo_BJ"
         ],
@@ -1054,8 +1053,7 @@
         ],
         "bv": [],
         "bw": [
-            "en_BW",
-            "tn_BW"
+            "en_BW"
         ],
         "by": [
             "be_BY",
@@ -1066,7 +1064,6 @@
             "es_BZ"
         ],
         "ca": [
-            "csw_CA",
             "en_CA",
             "fr_CA"
         ],
@@ -1128,11 +1125,8 @@
         "cn": [
             "bo_CN",
             "ii_CN",
-            "ko_CN",
             "ug_CN",
             "yue_Hans_CN",
-            "yue_Hant_CN",
-            "za_CN",
             "zh_Hans_CN"
         ],
         "co": [
@@ -1168,8 +1162,7 @@
             "dsb_DE",
             "en_DE",
             "hsb_DE",
-            "ksh_DE",
-            "nds_DE"
+            "ksh_DE"
         ],
         "dj": [
             "ar_DJ",
@@ -1197,8 +1190,7 @@
             "qu_EC"
         ],
         "ee": [
-            "et_EE",
-            "ie_EE"
+            "et_EE"
         ],
         "eg": [
             "ar_EG"
@@ -1216,8 +1208,7 @@
             "ca_ES",
             "es_ES",
             "eu_ES",
-            "gl_ES",
-            "oc_ES"
+            "gl_ES"
         ],
         "et": [
             "am_ET",
@@ -1248,8 +1239,7 @@
             "br_FR",
             "ca_FR",
             "fr_FR",
-            "gsw_FR",
-            "oc_FR"
+            "gsw_FR"
         ],
         "ga": [
             "fr_GA"
@@ -1280,7 +1270,6 @@
             "en_GH",
             "ff_Adlm_GH",
             "ff_Latn_GH",
-            "gaa_GH",
             "ha_GH"
         ],
         "gi": [
@@ -1298,8 +1287,7 @@
         "gn": [
             "ff_Adlm_GN",
             "ff_Latn_GN",
-            "fr_GN",
-            "nqo_GN"
+            "fr_GN"
         ],
         "gp": [
             "fr_GP"
@@ -1347,7 +1335,6 @@
             "hu_HU"
         ],
         "id": [
-            "en_ID",
             "id_ID",
             "jv_ID",
             "ms_ID",
@@ -1380,14 +1367,9 @@
             "hi_IN",
             "hi_Latn_IN",
             "kn_IN",
-            "kok_Deva_IN",
-            "kok_Latn_IN",
+            "kok_IN",
             "ks_Arab_IN",
             "ks_Deva_IN",
-            "kxv_Deva_IN",
-            "kxv_Latn_IN",
-            "kxv_Orya_IN",
-            "kxv_Telu_IN",
             "mai_IN",
             "ml_IN",
             "mni_Beng_IN",
@@ -1401,8 +1383,7 @@
             "sd_Deva_IN",
             "ta_IN",
             "te_IN",
-            "ur_IN",
-            "xnr_IN"
+            "ur_IN"
         ],
         "io": [
             "en_IO"
@@ -1410,8 +1391,7 @@
         "iq": [
             "ar_IQ",
             "ckb_IQ",
-            "lrc_IQ",
-            "syr_IQ"
+            "lrc_IQ"
         ],
         "ir": [
             "ckb_IR",
@@ -1427,10 +1407,7 @@
             "de_IT",
             "fur_IT",
             "it_IT",
-            "lij_IT",
-            "lmo_IT",
-            "sc_IT",
-            "vec_IT"
+            "sc_IT"
         ],
         "je": [
             "en_JE"
@@ -1492,7 +1469,6 @@
             "en_KY"
         ],
         "kz": [
-            "kk_Cyrl_KZ",
             "kk_KZ",
             "ru_KZ"
         ],
@@ -1521,8 +1497,7 @@
             "vai_Vaii_LR"
         ],
         "ls": [
-            "en_LS",
-            "st_LS"
+            "en_LS"
         ],
         "lt": [
             "lt_LT"
@@ -1627,15 +1602,12 @@
         "my": [
             "en_MY",
             "ms_MY",
-            "ta_MY",
-            "zh_Hans_MY",
-            "zh_Hant_MY"
+            "ta_MY"
         ],
         "mz": [
             "mgh_MZ",
             "pt_MZ",
-            "seh_MZ",
-            "vmw_MZ"
+            "seh_MZ"
         ],
         "na": [
             "af_NA",
@@ -1671,7 +1643,6 @@
         "nl": [
             "en_NL",
             "fy_NL",
-            "nds_NL",
             "nl_NL"
         ],
         "no": [
@@ -1722,9 +1693,7 @@
             "ur_PK"
         ],
         "pl": [
-            "pl_PL",
-            "prg_PL",
-            "szl_PL"
+            "pl_PL"
         ],
         "pm": [
             "fr_PM"
@@ -1851,8 +1820,7 @@
         ],
         "sy": [
             "ar_SY",
-            "fr_SY",
-            "syr_SY"
+            "fr_SY"
         ],
         "sz": [
             "en_SZ"
@@ -1922,8 +1890,7 @@
         ],
         "ua": [
             "ru_UA",
-            "uk_UA",
-            "yi_UA"
+            "uk_UA"
         ],
         "ug": [
             "cgg_UG",
@@ -1995,9 +1962,6 @@
         "za": [
             "af_ZA",
             "en_ZA",
-            "nso_ZA",
-            "st_ZA",
-            "tn_ZA",
             "xh_ZA",
             "zu_ZA"
         ],
