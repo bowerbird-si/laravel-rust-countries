@@ -1,0 +1,13 @@
+{
+    "name": "bowerbird-si/laravel-rust-countries-conformance",
+    "description": "The PHP oracle for laravel-rust-countries's conformance fixtures.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "rinvex/countries": "v9.1.0"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
