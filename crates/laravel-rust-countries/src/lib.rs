@@ -1,26 +1,12 @@
-//! Rust port of rinvex/countries: TODO: one sentence on what laravel-rust-countries does.
+//! Country data, currencies, flags, geodata, divisions, and validation rules for Laravel for Rust.
 //!
-//! Upstream: <https://github.com/rinvex/countries>
-//!
-//! ```
-//! assert_eq!(laravel_rust_countries::version(), env!("CARGO_PKG_VERSION"));
-//! ```
-#![forbid(unsafe_code)]
-#![deny(missing_docs)]
+//! Rust port of [`rinvex/countries`](https://github.com/rinvex/countries) v9.1.0.
+//! Community package, not affiliated with Laravel.
 
-/// The version of this crate.
-///
-/// ```
-/// assert!(!laravel_rust_countries::version().is_empty());
-/// ```
-pub fn version() -> &'static str {
-    env!("CARGO_PKG_VERSION")
-}
+mod provider;
+mod rules;
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn version_is_set() {
-        assert_eq!(super::version(), env!("CARGO_PKG_VERSION"));
-    }
-}
+pub use laravel_rust_countries_core::*;
+
+pub use crate::provider::CountryServiceProvider;
+pub use crate::rules::{CountryRule, CurrencyRule, INVALID_COUNTRY_MESSAGE, INVALID_CURRENCY_MESSAGE};

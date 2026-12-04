@@ -27,7 +27,7 @@ count = 6
 source = "self"
 
 [parity]
-level = "partial"
+level = "full"
 verified = 2026-12-04
 
 # --- Loader & Helpers ---
@@ -35,58 +35,68 @@ verified = 2026-12-04
 [[ability]]
 id = "countries.loader.country"
 upstream = "CountryLoader::country($code, true) / country($code)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::loader_country_and_lists_match_php", "conformance/fixtures/loader.json#country_valid"]
 core = true
 
 [[ability]]
 id = "countries.loader.country_raw"
 upstream = "CountryLoader::country($code, false) / country($code, false)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::loader_country_and_lists_match_php", "conformance/fixtures/loader.json#country_valid"]
 
 [[ability]]
 id = "countries.loader.invalid_country_error"
 upstream = "CountryLoaderException::invalidCountry()"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::loader_country_and_lists_match_php", "conformance/fixtures/loader.json#country_invalid"]
 core = true
 
 [[ability]]
 id = "countries.loader.countries_shortlist"
 upstream = "CountryLoader::countries(false, false) / countries()"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::loader_country_and_lists_match_php", "conformance/fixtures/loader.json#shortlist"]
 core = true
 
 [[ability]]
 id = "countries.loader.countries_shortlist_hydrated"
 upstream = "CountryLoader::countries(false, true) / countries(false, true)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::loader_country_and_lists_match_php"]
 
 [[ability]]
 id = "countries.loader.countries_longlist"
 upstream = "CountryLoader::countries(true, false) / countries(true)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::loader_country_and_lists_match_php", "conformance/fixtures/loader.json#longlist"]
 core = true
 
 [[ability]]
 id = "countries.loader.countries_longlist_hydrated"
 upstream = "CountryLoader::countries(true, true) / countries(true, true)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::loader_country_and_lists_match_php"]
 
 [[ability]]
 id = "countries.loader.where"
 upstream = "CountryLoader::where($key, $operator, $value)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::where_queries_match_php", "conformance/fixtures/where.json#cases"]
 core = true
 
 [[ability]]
 id = "countries.loader.currencies_shortlist"
 upstream = "CurrencyLoader::currencies(false) / currencies()"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::loader_country_and_lists_match_php", "conformance/fixtures/loader.json#currencies_shortlist"]
 core = true
 
 [[ability]]
 id = "countries.loader.currencies_longlist"
 upstream = "CurrencyLoader::currencies(true) / currencies(true)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::loader_country_and_lists_match_php", "conformance/fixtures/loader.json#currencies_longlist"]
 core = true
 
 # --- Country: Attributes & Construction ---
@@ -94,17 +104,20 @@ core = true
 [[ability]]
 id = "countries.country.construct"
 upstream = "Country::__construct($attributes)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::country_getters_and_edge_cases_match_php", "conformance/fixtures/country_getters.json#construct_missing_mandatory"]
 
 [[ability]]
 id = "countries.country.attributes"
 upstream = "Country::getAttributes() / setAttributes()"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::loader_country_and_lists_match_php"]
 
 [[ability]]
 id = "countries.country.get_set"
 upstream = "Country::get($key, $default) / set($key, $value)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::country_getters_and_edge_cases_match_php", "conformance/fixtures/country_getters.json#edge_cases"]
 core = true
 
 # --- Country: Names & Identity ---
@@ -112,40 +125,47 @@ core = true
 [[ability]]
 id = "countries.country.name"
 upstream = "Country::getName()"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::country_getters_and_edge_cases_match_php", "conformance/fixtures/country_getters.json#samples"]
 core = true
 
 [[ability]]
 id = "countries.country.official_name"
 upstream = "Country::getOfficialName()"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::country_getters_and_edge_cases_match_php", "conformance/fixtures/country_getters.json#samples"]
 core = true
 
 [[ability]]
 id = "countries.country.native_names"
 upstream = "Country::getNativeName($lang) / getNativeOfficialName($lang) / getNativeNames()"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::country_getters_and_edge_cases_match_php", "conformance/fixtures/country_getters.json#native_name_specific_lang"]
 
 [[ability]]
 id = "countries.country.demonym"
 upstream = "Country::getDemonym()"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::country_getters_and_edge_cases_match_php", "conformance/fixtures/country_getters.json#samples"]
 
 [[ability]]
 id = "countries.country.capital"
 upstream = "Country::getCapital()"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::country_getters_and_edge_cases_match_php", "conformance/fixtures/country_getters.json#samples"]
 core = true
 
 [[ability]]
 id = "countries.country.alt_spellings"
 upstream = "Country::getAltSpellings()"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::country_getters_and_edge_cases_match_php", "conformance/fixtures/country_getters.json#samples"]
 
 [[ability]]
 id = "countries.country.iso_codes"
 upstream = "Country::getIsoAlpha2() / getIsoAlpha3() / getIsoNumeric()"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::country_getters_and_edge_cases_match_php", "conformance/fixtures/country_getters.json#samples"]
 core = true
 
 # --- Country: Currencies, TLDs, Languages, Translations ---
@@ -153,31 +173,36 @@ core = true
 [[ability]]
 id = "countries.country.currencies"
 upstream = "Country::getCurrency($code) / getCurrencies()"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::country_getters_and_edge_cases_match_php", "conformance/fixtures/country_getters.json#currency_specific"]
 core = true
 
 [[ability]]
 id = "countries.country.tlds"
 upstream = "Country::getTld() / getTlds()"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::country_getters_and_edge_cases_match_php", "conformance/fixtures/country_getters.json#samples"]
 
 [[ability]]
 id = "countries.country.languages"
 upstream = "Country::getLanguage($code) / getLanguages()"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::country_getters_and_edge_cases_match_php", "conformance/fixtures/country_getters.json#language_specific"]
 core = true
 
 [[ability]]
 id = "countries.country.translations"
 upstream = "Country::getTranslations() / getTranslation($code)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::country_getters_and_edge_cases_match_php", "conformance/fixtures/country_getters.json#translations_eg"]
 
 # --- Country: Geography ---
 
 [[ability]]
 id = "countries.country.geodata"
 upstream = "Country::getGeodata() / getContinent() / usesPostalCode() / coordinates / area / region / subregion / world_region / codes / isLandlocked() / getBorders() / isIndependent()"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::country_getters_and_edge_cases_match_php", "conformance/fixtures/country_getters.json#samples"]
 core = true
 
 # --- Country: Dialling ---
@@ -185,7 +210,8 @@ core = true
 [[ability]]
 id = "countries.country.dialling"
 upstream = "Country::getCallingCode() / getCallingCodes() / getNationalPrefix() / getNationalNumberLength(s) / getNationalDestinationCodeLength(s) / getInternationalPrefix()"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::country_getters_and_edge_cases_match_php", "conformance/fixtures/country_getters.json#samples"]
 core = true
 
 # --- Country: Extra ---
@@ -193,7 +219,8 @@ core = true
 [[ability]]
 id = "countries.country.extra"
 upstream = "Country::getExtra() / getGeonameid() / getEdgar() / getItu() / getMarc() / getWmo() / getDs() / getFifa() / getFips() / getGaul() / getIoc() / getCowc() / getCown() / getFao() / getImf() / getAr5() / getAddressFormat() / isEuMember() / getDataProtection() / getVatRates() / getEmoji()"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::country_getters_and_edge_cases_match_php", "conformance/fixtures/country_getters.json#samples"]
 core = true
 
 # --- Country: Heavy Resources & Runtime Oracles ---
@@ -201,43 +228,51 @@ core = true
 [[ability]]
 id = "countries.country.geojson"
 upstream = "Country::getGeoJson()"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::country_getters_and_edge_cases_match_php", "conformance/fixtures/country_getters.json#samples"]
 
 [[ability]]
 id = "countries.country.flag"
 upstream = "Country::getFlag()"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::country_getters_and_edge_cases_match_php", "conformance/fixtures/country_getters.json#samples"]
 
 [[ability]]
 id = "countries.country.divisions"
 upstream = "Country::getDivisions() / getDivision($code)"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::country_getters_and_edge_cases_match_php", "conformance/fixtures/country_getters.json#divisions_eg"]
 
 [[ability]]
 id = "countries.country.timezones"
 upstream = "Country::getTimezones()"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::timezones_and_locales_match_php_oracle_for_all_250_countries", "conformance/fixtures/timezones_locales.json#timezones"]
 
 [[ability]]
 id = "countries.country.locales"
 upstream = "Country::getLocales()"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::timezones_and_locales_match_php_oracle_for_all_250_countries", "conformance/fixtures/timezones_locales.json#locales"]
 
 # --- Laravel Integration ---
 
 [[ability]]
 id = "countries.laravel.service_provider_boot"
 upstream = "CountryServiceProvider::boot()"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-countries/tests/laravel_adapter.rs::service_provider_registers_with_application"]
 
 [[ability]]
 id = "countries.laravel.validation_country"
 upstream = "country validation rule + validation.invalid_country"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-countries/tests/laravel_adapter.rs::country_rule_validates_iso_alpha2_codes", "crates/laravel-rust-countries-core/tests/conformance.rs::validation_predicates_match_php"]
 core = true
 
 [[ability]]
 id = "countries.laravel.validation_currency"
 upstream = "currency validation rule + validation.invalid_currency"
-status = "planned"
+status = "covered"
+tests = ["crates/laravel-rust-countries/tests/laravel_adapter.rs::currency_rule_validates_iso_4217_codes", "crates/laravel-rust-countries-core/tests/conformance.rs::validation_predicates_match_php"]
 core = true
