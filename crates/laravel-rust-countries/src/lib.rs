@@ -44,3 +44,10 @@ pub use laravel_rust_countries_core::*;
 mod rules;
 
 pub use crate::rules::{CountryRule, CurrencyRule, INVALID_COUNTRY_MESSAGE, INVALID_CURRENCY_MESSAGE};
+
+#[cfg(doctest)]
+#[doc = include_str!("../../../docs/index.md")]
+#[doc = include_str!("../../../docs/getting-started.md")]
+#[doc = include_str!("../../../docs/migrating-from-php.md")]
+#[allow(dead_code)]
+pub struct __UserDocs;
