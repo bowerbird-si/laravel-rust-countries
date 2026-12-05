@@ -24,6 +24,7 @@ use std::sync::LazyLock;
 ))]
 use crate::data;
 use crate::error::CountryError;
+use crate::lookup::{Fold, folded_in};
 use crate::where_eval::{array_key, lookup};
 
 static EMPTY_MAP: LazyLock<Map<String, Value>> = LazyLock::new(Map::new);
@@ -111,12 +112,39 @@ impl Country {
     /// The attribute at a dotted path. The first segment names a top-level attribute; a later
     /// segment may be a list index, as PHP's `array_key_exists` finds it.
     fn walk(&self, key: &str) -> Option<&Value> {
-        let mut segments = key.split('.');
+        self.walk_only(key.split('.'))
+    }
+
+    fn walk_only<'s, 'k>(&'s self, segments: impl Iterator<Item = &'k str>) -> Option<&'s Value> {
+        let mut segments = segments;
         let mut current = self.attributes.get(segments.next()?)?;
         for segment in segments {
             current = lookup(current, array_key(segment))?;
         }
         Some(current)
+    }
+
+    /// `get("{$head}.{$code}.{$tail}")` as `getNativeName()`, `getLanguage()` and `getCurrency()`
+    /// build it: the code's case folded as PHP folds it, then the segments of `tail`. As in
+    /// `Country::get()`, a literal top-level key with the whole path wins over the walk.
+    fn get_folded(&self, head: &str, code: &str, fold: Fold, tail: &[&str]) -> Option<&Value> {
+        if self.has_dotted_literal_key()
+            && let Some(literal) = self.attributes.get(&folded_path(head, code, fold, tail))
+        {
+            return Some(literal);
+        }
+        self.walk_only(head.split('.'))
+            .and_then(|map| folded_entry(map, code, fold))
+            .and_then(|entry| {
+                tail.iter()
+                    .try_fold(entry, |value, segment| lookup(value, array_key(segment)))
+            })
+    }
+
+    /// Whether an attribute key contains a dot, as one set with `set("a.b", ..)` does. Only then
+    /// can a literal key win over a dotted path.
+    fn has_dotted_literal_key(&self) -> bool {
+        self.attributes.keys().any(|key| key.contains('.'))
     }
 
     /// The value at a key when it is a string.
@@ -186,35 +214,6 @@ impl Country {
         }
     }
 
-    /// The entry named `code` in the map at `key`. PHP compares the code after `mb_strtolower`,
-    /// so the case of the argument doesn't matter.
-    fn entry_by_lower_key(&self, key: &str, code: &str) -> Option<&Value> {
-        self.map_entry(key, code, |name, code| {
-            name.chars().eq(code.chars().flat_map(char::to_lowercase))
-        })
-    }
-
-    /// The entry named `code` in the map at `key`, compared after `mb_strtoupper`.
-    fn entry_by_upper_key(&self, key: &str, code: &str) -> Option<&Value> {
-        self.map_entry(key, code, |name, code| {
-            name.chars().eq(code.chars().flat_map(char::to_uppercase))
-        })
-    }
-
-    fn map_entry<'a>(
-        &'a self,
-        key: &str,
-        code: &str,
-        equals: impl Fn(&str, &str) -> bool,
-    ) -> Option<&'a Value> {
-        let Value::Object(map) = self.get(key)? else {
-            return None;
-        };
-        map.iter()
-            .find(|(name, _)| equals(name, code))
-            .map(|(_, value)| value)
-    }
-
     /// The common name. Mirrors `Country::getName()`.
     #[must_use]
     pub fn name(&self) -> Option<&str> {
@@ -231,8 +230,12 @@ impl Country {
     /// argument, the first native name. Mirrors `Country::getNativeName($languageCode)`.
     #[must_use]
     pub fn native_name(&self, language_code: Option<&str>) -> Option<&str> {
-        self.native_field(language_code, "common")
-            .or_else(|| self.native_field_or_flat("common", "native_name"))
+        match self.native_name_step(language_code, "common") {
+            Step::Found(name) => Some(name),
+            // A value of another type makes PHP's typed getter throw: no fallback.
+            Step::Failed => None,
+            Step::Fallback => self.native_field_or_flat("common", "native_name"),
+        }
     }
 
     /// The official name in `language_code` (in any case), or the first native official name.
@@ -241,32 +244,32 @@ impl Country {
     /// Mirrors `Country::getNativeOfficialName($languageCode)`.
     #[must_use]
     pub fn native_official_name(&self, language_code: Option<&str>) -> Option<&str> {
-        self.native_field(language_code, "official")
-            .or_else(|| self.native_field_or_flat("official", "native_official_name"))
+        match self.native_name_step(language_code, "official") {
+            Step::Found(name) => Some(name),
+            Step::Failed => None,
+            Step::Fallback => self.native_field_or_flat("official", "native_official_name"),
+        }
     }
 
-    /// `get("name.native.{$languageCode}.{$field}")`: the field of the named native name.
-    /// `None` when there is no such name, when its field is `null`, or when PHP would throw.
-    fn native_field(&self, language_code: Option<&str>, field: &str) -> Option<&str> {
-        let entry = self.entry_by_lower_key("name.native", language_code?)?;
-        match lookup(entry, array_key(field))? {
-            Value::String(s) => Some(s),
-            _ => None,
+    /// `get("name.native.{$languageCode}.{$field}")`: the field of the named native name, which
+    /// the `??` of the getter leaves when it is `null`.
+    fn native_name_step(&self, language_code: Option<&str>, field: &str) -> Step<&str> {
+        let code = code_or_empty(language_code);
+        match self.get_folded("name.native", code, Fold::Lower, &[field]) {
+            Some(Value::String(name)) => Step::Found(name),
+            None | Some(Value::Null) => Step::Fallback,
+            Some(_) => Step::Failed,
         }
     }
 
     /// `current(get('name.native', []))[$field] ?? get($flat)`.
     fn native_field_or_flat(&self, field: &str, flat: &str) -> Option<&str> {
-        let Some(natives) = self.current_source("name.native") else {
-            // `current()` throws a TypeError on `null`: PHP wouldn't reach the flat attribute.
-            return None;
-        };
-        let field_value = match first_entry(natives) {
-            None => None,
-            // Reading `[$field]` of a scalar warns, which Laravel turns into an exception.
-            Some(Value::Bool(_) | Value::Number(_) | Value::String(_)) => return None,
-            Some(first) => lookup(first, array_key(field)),
-        };
+        // `current()` throws a TypeError on anything but an array: PHP never reaches the flat
+        // attribute.
+        let natives = self.current_source("name.native")?;
+        // Under `??`, `[$field]` gives `null` for everything it can't read: no entry, a scalar,
+        // or an array without the key.
+        let field_value = first_entry(natives).and_then(|first| lookup(first, array_key(field)));
         match field_value {
             Some(Value::String(s)) => Some(s),
             Some(value) if !value.is_null() => None,
@@ -314,15 +317,18 @@ impl Country {
     /// Without an argument, the first currency. Mirrors `Country::getCurrency($currency)`.
     #[must_use]
     pub fn currency(&self, currency_code: Option<&str>) -> Option<&Map<String, Value>> {
-        if let Some(found) = currency_code.and_then(|code| self.entry_by_upper_key("currency", code))
+        // `get("currency.{$currency}") ?: ...`, with the code in upper case.
+        let code = code_or_empty(currency_code);
+        if let Some(found) = self.get_folded("currency", code, Fold::Upper, &[])
             && !is_falsy_value(found)
         {
+            // A truthy value that isn't a map makes PHP's `?array` getter throw.
             return found.as_object();
         }
-        match self.current_source("currency").and_then(first_entry) {
-            Some(first) if !is_falsy_value(first) => first.as_object(),
-            _ => None,
-        }
+        self.current_source("currency")
+            .and_then(first_entry)
+            .filter(|first| !is_falsy_value(first))
+            .and_then(Value::as_object)
     }
 
     /// Every currency by ISO 4217 code. Mirrors `Country::getCurrencies()`.
@@ -353,8 +359,10 @@ impl Country {
     /// Without an argument, the first language. Mirrors `Country::getLanguage($languageCode)`.
     #[must_use]
     pub fn language(&self, language_code: Option<&str>) -> Option<&str> {
-        match language_code.and_then(|code| self.entry_by_lower_key("languages", code)) {
+        let code = code_or_empty(language_code);
+        match self.get_folded("languages", code, Fold::Lower, &[]) {
             Some(Value::String(s)) if !is_falsy(Some(s)) => Some(s),
+            // `?:`: a falsy value goes on to the first language.
             Some(value) if is_falsy_value(value) => self.first_string_at("languages"),
             // A truthy value of another type makes PHP's typed getter throw.
             Some(_) => None,
@@ -850,15 +858,51 @@ impl Country {
     #[cfg(feature = "locales")]
     #[must_use]
     pub fn locales(&self) -> Option<&'static [String]> {
-        let code = self.asset_code()?;
-        if !is_region_code(code) {
-            return Some(&[]);
-        }
-        Some(data::locales(code).unwrap_or(&[]))
+        // PHP compares the attribute with each locale's region, exactly, so it also finds the
+        // locales of a UN M49 region such as `001`.
+        Some(data::locales(self.asset_code()?).unwrap_or(&[]))
     }
 }
 
 static EMPTY_ARRAY: LazyLock<Value> = LazyLock::new(|| Value::Array(Vec::new()));
+
+/// One step of a lookup that PHP chains with `??` or `?:`.
+enum Step<T> {
+    /// The chain stops here, with this value.
+    Found(T),
+    /// PHP goes on to the fallback.
+    Fallback,
+    /// PHP throws a `TypeError`: the getter fails instead of falling back.
+    Failed,
+}
+
+/// The code a PHP getter puts into its path: `$code ? mb_strtolower($code) : null`, and a null
+/// code is an empty segment.
+fn code_or_empty(code: Option<&str>) -> &str {
+    code.filter(|code| !is_falsy(Some(code))).unwrap_or("")
+}
+
+/// The entry named `code` in a map, after PHP's `mb_strtolower` or `mb_strtoupper`.
+fn folded_entry<'v>(map: &'v Value, code: &str, fold: Fold) -> Option<&'v Value> {
+    let Value::Object(map) = map else {
+        return None;
+    };
+    folded_in(map.iter().map(|(name, value)| (name.as_str(), value)), code, fold)
+}
+
+/// A path with a folded code in the middle, such as `name.native.eng.common`.
+fn folded_path(head: &str, code: &str, fold: Fold, tail: &[&str]) -> String {
+    let folded = match fold {
+        Fold::Lower => code.to_lowercase(),
+        Fold::Upper => code.to_uppercase(),
+    };
+    let mut path = format!("{head}.{folded}");
+    for segment in tail {
+        path.push('.');
+        path.push_str(segment);
+    }
+    path
+}
 
 /// The first entry of a list or a map: what PHP's `current()` gives.
 fn first_entry(value: &Value) -> Option<&Value> {

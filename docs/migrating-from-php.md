@@ -75,11 +75,11 @@ The error messages are PHP's, word for word.
 
 ## Country methods
 
-Getters drop the `get` prefix and use snake case. Every getter returns an `Option`: `None` where PHP
-returns `null`, and where PHP would throw a `TypeError` on the data (see [Differences](#differences)).
-Strings are `Option<&str>`, booleans `Option<bool>`, whole numbers `Option<i64>`; lists are
-`Option<&[serde_json::Value]>` and maps `Option<&serde_json::Map<String, serde_json::Value>>`, borrowed
-from the country.
+Getters drop the `get` prefix and use snake case. Every getter returns an `Option`, except
+`translations()`, which returns a sorted map: `None` where PHP returns `null`, and where PHP would throw
+a `TypeError` on the data (see [Differences](#differences)). Strings are `Option<&str>`, booleans
+`Option<bool>`, whole numbers `Option<i64>`; lists are `Option<&[serde_json::Value]>` and maps
+`Option<&serde_json::Map<String, serde_json::Value>>`, borrowed from the country.
 
 Where PHP takes an optional language or currency code, Rust takes an `Option<&str>`. `None` gives the
 first entry, as PHP does without an argument.
@@ -139,6 +139,9 @@ gives each one in full. In short:
   `national_number_length()` and `national_destination_code_length()` give `None`.
 - On the short list (`countries_hydrated()`), `calling_code()` returns the calling code and
   `currency()` and `currencies()` return `None`. PHP throws a `TypeError` for all three.
+- The list and map getters are typed. On the shipped data every attribute has its declared shape. If
+  `set()` gives one another shape, a map where the data holds a list, the list getter returns `None`
+  where PHP returns the map.
 - `Country::new` returns `MissingMandatoryAttributes` for attributes PHP's constructor rejects with a
   `TypeError`.
 - `data_protection()` gives `None` for the Maldives, where PHP returns `false`.

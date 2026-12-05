@@ -2,9 +2,9 @@
 //! prepare it: `CountryLoader::country()` lowercases a code before it names a file, and so do
 //! the asset getters.
 
-use indexmap::IndexMap;
-
 use std::collections::BTreeSet;
+
+use indexmap::IndexMap;
 
 /// The case PHP folds a code to before the lookup.
 #[derive(Clone, Copy)]
@@ -15,30 +15,52 @@ pub(crate) enum Fold {
     Upper,
 }
 
+/// Find `code` among named entries, ignoring the case PHP ignores: it folds the code, then
+/// compares it with the name as it is.
+pub(crate) fn folded_in<'m, V>(
+    entries: impl Iterator<Item = (&'m str, &'m V)>,
+    code: &str,
+    fold: Fold,
+) -> Option<&'m V> {
+    if code.is_ascii() {
+        // An ASCII code folds a byte at a time, and nothing is allocated.
+        let found = entries.into_iter().find(|(name, _)| {
+            name.len() == code.len()
+                && name
+                    .bytes()
+                    .zip(code.bytes())
+                    .all(|(name, code)| name == fold_byte(code, fold))
+        });
+        return found.map(|(_, value)| value);
+    }
+    // Any other code takes PHP's full case mapping, which also keeps a word's final sigma.
+    let folded = folded(code, fold);
+    entries
+        .into_iter()
+        .find(|(name, _)| *name == folded)
+        .map(|(_, value)| value)
+}
+
+fn fold_byte(byte: u8, fold: Fold) -> u8 {
+    match fold {
+        Fold::Lower => byte.to_ascii_lowercase(),
+        Fold::Upper => byte.to_ascii_uppercase(),
+    }
+}
+
+fn folded(code: &str, fold: Fold) -> String {
+    match fold {
+        Fold::Lower => code.to_lowercase(),
+        Fold::Upper => code.to_uppercase(),
+    }
+}
+
 /// Find `code` in `map`, ignoring the case PHP ignores.
 pub(crate) fn folded_get<'m, V>(map: &'m IndexMap<String, V>, code: &str, fold: Fold) -> Option<&'m V> {
     if let Some(value) = map.get(code) {
         return Some(value);
     }
-    if code.is_ascii() {
-        // An ASCII code folds on the stack: no allocation, and no scan of the table.
-        let mut buffer = [0u8; 16];
-        let folded = buffer.get_mut(..code.len())?;
-        for (byte, char) in folded.iter_mut().zip(code.bytes()) {
-            *byte = match fold {
-                Fold::Lower => char.to_ascii_lowercase(),
-                Fold::Upper => char.to_ascii_uppercase(),
-            };
-        }
-        return std::str::from_utf8(folded).ok().and_then(|code| map.get(code));
-    }
-    let folded_equal = |key: &str| match fold {
-        Fold::Lower => key.chars().eq(code.chars().flat_map(char::to_lowercase)),
-        Fold::Upper => key.chars().eq(code.chars().flat_map(char::to_uppercase)),
-    };
-    map.iter()
-        .find(|(key, _)| folded_equal(key))
-        .map(|(_, value)| value)
+    folded_in(map.iter().map(|(key, value)| (key.as_str(), value)), code, fold)
 }
 
 /// Whether `set` has `code`, ignoring the case PHP ignores.
@@ -46,24 +68,7 @@ pub(crate) fn folded_contains(set: &BTreeSet<String>, code: &str, fold: Fold) ->
     if set.contains(code) {
         return true;
     }
-    if code.is_ascii() {
-        let mut buffer = [0u8; 16];
-        let Some(folded) = buffer.get_mut(..code.len()) else {
-            return false;
-        };
-        for (byte, char) in folded.iter_mut().zip(code.bytes()) {
-            *byte = match fold {
-                Fold::Lower => char.to_ascii_lowercase(),
-                Fold::Upper => char.to_ascii_uppercase(),
-            };
-        }
-        return std::str::from_utf8(folded).is_ok_and(|code| set.contains(code));
-    }
-    let folded_equal = |key: &str| match fold {
-        Fold::Lower => key.chars().eq(code.chars().flat_map(char::to_lowercase)),
-        Fold::Upper => key.chars().eq(code.chars().flat_map(char::to_uppercase)),
-    };
-    set.iter().any(|key| folded_equal(key))
+    folded_in(set.iter().map(|key| (key.as_str(), &())), code, fold).is_some()
 }
 
 #[cfg(test)]
@@ -78,13 +83,16 @@ mod tests {
     }
 
     #[test]
-    fn folds_ascii_on_the_stack_and_other_letters_as_php_does() {
-        let lower = table(&[("kr", 1), ("eg", 2)]);
+    fn folds_ascii_without_allocating_and_other_letters_as_php_does() {
+        let lower = table(&[("kr", 1), ("eg", 2), ("ας", 3)]);
         assert_eq!(folded_get(&lower, "kr", Fold::Lower), Some(&1));
         assert_eq!(folded_get(&lower, "KR", Fold::Lower), Some(&1));
         assert_eq!(folded_get(&lower, "Kr", Fold::Lower), Some(&1));
         // U+212A LATIN CAPITAL LETTER K lowercases to k, as in PHP's mb_strtolower.
         assert_eq!(folded_get(&lower, "\u{212A}R", Fold::Lower), Some(&1));
+        // U+03A3 GREEK CAPITAL SIGMA lowercases to the final sigma at the end of a word.
+        assert_eq!(folded_get(&lower, "ΑΣ", Fold::Lower), Some(&3));
+        assert_eq!(folded_get(&lower, "Σ", Fold::Lower), None);
         assert_eq!(folded_get(&lower, "zz", Fold::Lower), None);
         assert_eq!(folded_get(&lower, "", Fold::Lower), None);
         assert_eq!(folded_get(&lower, "a-code-longer-than-any", Fold::Lower), None);
@@ -96,8 +104,7 @@ mod tests {
         assert_eq!(folded_get(&upper, "u\u{17F}d", Fold::Upper), Some(&3));
         assert_eq!(folded_get(&upper, "u\u{17F}d", Fold::Lower), None);
 
-        let currencies: std::collections::BTreeSet<String> =
-            ["EUR", "USD"].into_iter().map(str::to_owned).collect();
+        let currencies: BTreeSet<String> = ["EUR", "USD"].into_iter().map(str::to_owned).collect();
         assert!(folded_contains(&currencies, "usd", Fold::Upper));
         assert!(folded_contains(&currencies, "u\u{17F}d", Fold::Upper));
         assert!(!folded_contains(&currencies, "u\u{17F}d", Fold::Lower));

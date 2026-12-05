@@ -2080,6 +2080,183 @@
             }
         },
         {
+            "id": "where-gt-whole-geo-reordered",
+            "value": {
+                "args": [
+                    "geo",
+                    ">",
+                    {
+                        "independent": "Yes",
+                        "borders": [
+                            "FRA",
+                            "DEU",
+                            "LUX",
+                            "NLD"
+                        ],
+                        "landlocked": false,
+                        "subregion_code": "155",
+                        "region_code": "150",
+                        "world_region": "EMEA",
+                        "subregion": "A",
+                        "region": "Z",
+                        "area": 30528,
+                        "min_longitude": "2.566667",
+                        "min_latitude": "49.516667",
+                        "max_longitude": "6.4",
+                        "max_latitude": "51.683333",
+                        "longitude_desc": "4.641502380371094",
+                        "longitude": "4 00 E",
+                        "latitude_desc": "50.648963928222656",
+                        "latitude": "50 50 N",
+                        "postal_code": true,
+                        "continent": {
+                            "EU": "Europe"
+                        }
+                    }
+                ],
+                "codes": [
+                    "af",
+                    "al",
+                    "ar",
+                    "at",
+                    "az",
+                    "be",
+                    "bf",
+                    "bg",
+                    "bo",
+                    "br",
+                    "bw",
+                    "by",
+                    "cd",
+                    "cf",
+                    "cg",
+                    "ch",
+                    "ci",
+                    "cm",
+                    "cn",
+                    "co",
+                    "de",
+                    "dz",
+                    "es",
+                    "et",
+                    "fr",
+                    "gn",
+                    "hr",
+                    "hu",
+                    "in",
+                    "iq",
+                    "ir",
+                    "it",
+                    "jo",
+                    "ke",
+                    "kz",
+                    "la",
+                    "ly",
+                    "me",
+                    "mk",
+                    "ml",
+                    "mm",
+                    "mz",
+                    "ne",
+                    "pe",
+                    "pl",
+                    "ro",
+                    "rs",
+                    "ru",
+                    "sa",
+                    "sd",
+                    "sk",
+                    "sn",
+                    "ss",
+                    "sy",
+                    "td",
+                    "th",
+                    "tr",
+                    "tz",
+                    "ua",
+                    "ug",
+                    "uz",
+                    "za",
+                    "zm"
+                ]
+            }
+        },
+        {
+            "id": "where-lt-whole-geo-reordered",
+            "value": {
+                "args": [
+                    "geo",
+                    "<",
+                    {
+                        "independent": "Yes",
+                        "borders": [
+                            "FRA",
+                            "DEU",
+                            "LUX",
+                            "NLD"
+                        ],
+                        "landlocked": false,
+                        "subregion_code": "155",
+                        "region_code": "150",
+                        "world_region": "EMEA",
+                        "subregion": "A",
+                        "region": "Z",
+                        "area": 30528,
+                        "min_longitude": "2.566667",
+                        "min_latitude": "49.516667",
+                        "max_longitude": "6.4",
+                        "max_latitude": "51.683333",
+                        "longitude_desc": "4.641502380371094",
+                        "longitude": "4 00 E",
+                        "latitude_desc": "50.648963928222656",
+                        "latitude": "50 50 N",
+                        "postal_code": true,
+                        "continent": {
+                            "EU": "Europe"
+                        }
+                    }
+                ],
+                "codes": [
+                    "ad",
+                    "al",
+                    "at",
+                    "ax",
+                    "ba",
+                    "be",
+                    "bg",
+                    "ch",
+                    "cy",
+                    "cz",
+                    "es",
+                    "fr",
+                    "gg",
+                    "gi",
+                    "gr",
+                    "hr",
+                    "hu",
+                    "ie",
+                    "it",
+                    "je",
+                    "li",
+                    "lu",
+                    "mc",
+                    "md",
+                    "me",
+                    "mk",
+                    "mt",
+                    "pt",
+                    "ro",
+                    "rs",
+                    "si",
+                    "sk",
+                    "sm",
+                    "ua",
+                    "va",
+                    "xk"
+                ]
+            }
+        },
+        {
             "id": "where-eq-whole-name-of-egypt-strict",
             "value": {
                 "args": [
@@ -2475,6 +2652,19 @@
                     ".eg"
                 ],
                 "codes": []
+            }
+        },
+        {
+            "id": "where-strict-eq-empty-list",
+            "value": {
+                "args": [
+                    "tld",
+                    "===",
+                    []
+                ],
+                "codes": [
+                    "xk"
+                ]
             }
         },
         {

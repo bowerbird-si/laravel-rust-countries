@@ -12,6 +12,8 @@ use laravel_rust_countries_core::{
     countries_long_hydrated, country, country_raw, currencies, currencies_long, is_valid_country,
     is_valid_currency, where_countries, where_eq,
 };
+use std::collections::BTreeMap;
+
 use serde_json::{Map, Value, json};
 #[cfg(any(feature = "flags", feature = "geodata"))]
 use sha2::{Digest, Sha256};
@@ -102,6 +104,15 @@ fn list(values: Option<&[Value]>) -> Value {
 
 fn map(value: Option<&Map<String, Value>>) -> Value {
     value.map_or(Value::Null, |map| Value::Object(map.clone()))
+}
+
+/// A fresh instance of a country with attributes changed the way an application would.
+fn modified(code: &str, attributes: &[(&str, Value)]) -> Country {
+    let mut country = country(code).unwrap_or_else(|error| panic!("{code}: {error}"));
+    for (key, value) in attributes {
+        country.set(*key, value.clone());
+    }
+    country
 }
 
 #[cfg(any(feature = "timezones", feature = "locales"))]
@@ -306,19 +317,52 @@ fn loader_errors_currencies_and_helpers_match_php() {
     let long = case(rows, "currency-loader-longlist")["value"].clone();
     assert_same(&json!(currencies_long()), &long, "currency-loader-longlist");
 
-    // In PHP the helpers and the loaders are one implementation. In the port they are too: the
-    // same functions serve both, so these cases only confirm what PHP observed.
-    for id in [
-        "currency-loader-default-argument-is-shortlist",
+    // The helpers go through the same functions as the loaders in the port. These cases hold
+    // what the helper functions themselves gave PHP.
+    let codes: Vec<String> = currencies().iter().cloned().collect();
+    let expected_codes: Vec<String> = case(rows, "helper-currencies")["value"]
+        .as_object()
+        .unwrap()
+        .keys()
+        .cloned()
+        .collect();
+    assert_eq!(codes, expected_codes, "helper-currencies");
+    assert_eq!(
+        case(rows, "currency-loader-default-argument-is-shortlist")["value"],
+        case(rows, "currency-loader-shortlist")["value"]
+    );
+    assert_same(
+        &json!(currencies_long()),
+        &case(rows, "helper-currencies-longlist")["value"],
+        "helper-currencies-longlist",
+    );
+    assert_same(
+        &json!(country_raw("EG").unwrap()),
+        &case(rows, "helper-country")["value"],
         "helper-country",
-        "helper-countries",
-        "helper-currencies",
+    );
+    assert_same(
+        &json!(country("EG").unwrap().attributes()),
+        &case(rows, "helper-country-hydrated")["value"],
+        "helper-country-hydrated",
+    );
+    for (id, list, sample) in [
+        ("helper-countries", countries(), "eg"),
+        ("helper-countries-longlist", countries_long(), "sg"),
     ] {
+        let expected = &case(rows, id)["value"];
+        let keys: Vec<&str> = expected["keys"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .map(|key| key.as_str().unwrap())
+            .collect();
         assert_eq!(
-            case(rows, id)["value"],
-            json!(true),
-            "{id}: PHP disagrees with itself"
+            list.keys().map(String::as_str).collect::<Vec<_>>(),
+            keys,
+            "{id}: keys"
         );
+        assert_same(&list[sample], &expected[sample], id);
     }
 }
 
@@ -372,6 +416,7 @@ fn every_getter_matches_php_on_every_country() {
     let short_hydrated = countries_hydrated().unwrap();
     assert_eq!(long_hydrated.len(), 250);
     assert_eq!(short_hydrated.len(), 250);
+
     /// Where the instance of a sweep comes from.
     #[derive(Clone, Copy)]
     enum From {
@@ -379,6 +424,12 @@ fn every_getter_matches_php_on_every_country() {
         Longlist,
         Shortlist,
     }
+    let source = |from| match from {
+        From::OwnRecord => "getters_country",
+        From::Longlist => "getters_longlist",
+        From::Shortlist => "getters_shortlist",
+    };
+    let mut failures: BTreeMap<(&'static str, String), usize> = BTreeMap::new();
 
     for (name, from) in [
         ("getters_country.jsonl", From::OwnRecord),
@@ -410,7 +461,10 @@ fn every_getter_matches_php_on_every_country() {
                 } else if expected["ok"].as_bool().unwrap() {
                     assert_same(&actual, &expected["value"], &label);
                 } else {
-                    // PHP threw a TypeError on this record. The port repairs it as documented.
+                    // PHP threw on this record. The oracle records no failure but a TypeError,
+                    // and the port repairs those as documented.
+                    assert_eq!(expected["error"], "TypeError", "{label}");
+                    *failures.entry((source(from), getter.clone())).or_insert(0) += 1;
                     let repair = match getter.as_str() {
                         // A fractional area: the number itself.
                         "getArea" => country.get("geo.area").cloned().unwrap_or(Value::Null),
@@ -432,6 +486,32 @@ fn every_getter_matches_php_on_every_country() {
             }
         }
     }
+
+    // PHP fails on exactly these getters, for exactly this many countries. A getter that starts
+    // failing in a later release of the package shows up here, not as a silently repaired `None`.
+    let mut expected_failures: BTreeMap<(&'static str, String), usize> = BTreeMap::new();
+    for source in ["getters_country", "getters_longlist"] {
+        for (getter, count) in [
+            ("getArea", 3),
+            ("getEdgar", 46),
+            ("getFifa", 12),
+            ("getInternationalPrefix", 3),
+            ("getItu", 16),
+            ("getMarc", 4),
+            ("getNationalDestinationCodeLength", 1),
+            ("getNationalNumberLength", 1),
+        ] {
+            expected_failures.insert((source, getter.to_owned()), count);
+        }
+    }
+    for (getter, count) in [
+        ("getCallingCode", 250),
+        ("getCurrency", 250),
+        ("getCurrencies", 250),
+    ] {
+        expected_failures.insert(("getters_shortlist", getter.to_owned()), count);
+    }
+    assert_eq!(failures, expected_failures, "the getters PHP fails on");
 }
 
 #[test]
@@ -573,10 +653,86 @@ fn lookups_by_code_match_php() {
             "country-calling-code-shortlist-shape" => {
                 json!([text(short.calling_code()), text(shortlist["aq"].calling_code())])
             }
+            // A record with two currencies: the named lookup, then the fallback to the first.
+            "country-currency-named-second-of-two" => {
+                let two = modified(
+                    "eg",
+                    &[(
+                        "currency",
+                        json!({"EUR": {"iso_4217_code": "EUR"}, "USD": {"iso_4217_code": "USD"}}),
+                    )],
+                );
+                json!([
+                    map(two.currency(Some("usd"))),
+                    map(two.currency(Some("EUR"))),
+                    map(two.currency(Some("chf"))),
+                    map(two.currency(None)),
+                    map(two.currency(Some("zzz"))),
+                ])
+            }
+            // A literal top-level key with a dotted name wins over the path, as in PHP's get().
+            "country-native-name-literal-dotted-key" => {
+                let c = modified("be", &[("name.native.eng.common", json!("literal-native"))]);
+                json!([
+                    text(c.native_name(Some("ENG"))),
+                    text(c.native_name(Some("deu"))),
+                    text(c.native_name(None))
+                ])
+            }
+            "country-native-official-name-literal-dotted-key" => {
+                let c = modified("be", &[("name.native.deu.official", json!("literal-official"))]);
+                json!([
+                    text(c.native_official_name(Some("DEU"))),
+                    text(c.native_official_name(Some("fra")))
+                ])
+            }
+            "country-language-literal-dotted-key" => {
+                let c = modified("be", &[("languages.nld", json!("LITERAL-DUTCH"))]);
+                json!([
+                    text(c.language(Some("NLD"))),
+                    text(c.language(Some("fra"))),
+                    text(c.language(Some("ENG")))
+                ])
+            }
+            "country-language-literal-dotted-key-other-case" => {
+                text(modified("be", &[("languages.NLD", json!("UPPER-LITERAL"))]).language(Some("nld")))
+            }
+            "country-currency-literal-dotted-key" => map(modified(
+                "eg",
+                &[("currency.USD", json!({"iso_4217_code": "USD", "literal": true}))],
+            )
+            .currency(Some("usd"))),
+            "country-currency-literal-dotted-key-other-case" => {
+                map(modified("eg", &[("currency.usd", json!(["lower-case-literal"]))]).currency(Some("usd")))
+            }
+            // PHP's mb_strtolower keeps a word's final sigma.
+            "country-language-final-sigma" => {
+                let c = modified(
+                    "be",
+                    &[(
+                        "languages",
+                        json!({"fra": "fallback", "ας": "final sigma", "σ": "medial sigma", "οδος": "street"}),
+                    )],
+                );
+                json!([
+                    text(c.language(Some("ΑΣ"))),
+                    text(c.language(Some("Σ"))),
+                    text(c.language(Some("ΟΔΟΣ"))),
+                    text(c.language(Some("σ")))
+                ])
+            }
+            // A list getter on a map the application set itself: PHP returns the map.
+            "country-tld-on-a-map" => {
+                let c = modified("be", &[("tld", json!({"first": ".test"}))]);
+                json!([text(c.tld()), list(c.tlds())])
+            }
             other => panic!("no lookup for {other}"),
         };
-        if expected["ok"].as_bool().unwrap() {
-            assert_same(&actual, &expected["value"], id);
+        if id == "country-tld-on-a-map" {
+            // The first value is read as in PHP. The list getter gives `None` where PHP returns
+            // the map: a documented difference, the getter is typed for a list.
+            assert_eq!(actual[0], expected["value"][0], "{id}");
+            assert!(actual[1].is_null(), "{id}");
         } else if id == "country-calling-code-shortlist-shape" {
             assert_eq!(
                 actual,
@@ -584,6 +740,8 @@ fn lookups_by_code_match_php() {
                 "{id}: PHP threw {}",
                 expected["error"]
             );
+        } else if expected["ok"].as_bool().unwrap() {
+            assert_same(&actual, &expected["value"], id);
         } else {
             assert!(
                 actual.is_null(),

@@ -41,11 +41,11 @@ fn main() -> Result<(), CountryError> {
 }
 ```
 
-Every getter returns an `Option`. It is `None` where PHP returns `null`, and also where the data holds a
-value of another type than the getter's, where PHP throws a `TypeError` (see
-[Migrating from PHP](migrating-from-php.md#differences)). Getters that take a language or currency code,
-such as `language` and `currency`, take an `Option<&str>`; `None` gives the first entry, as PHP does
-without an argument.
+Every getter returns an `Option`, except `translations()`, which builds a sorted map. The `Option` is
+`None` where PHP returns `null`, and also where the data holds a value of another type than the getter's,
+where PHP throws a `TypeError` (see [Migrating from PHP](migrating-from-php.md#differences)). Getters
+that take a language or currency code, such as `language` and `currency`, take an `Option<&str>`; `None`
+gives the first entry, as PHP does without an argument.
 
 Lists and maps come back as `serde_json` values, borrowed from the data:
 
@@ -134,7 +134,8 @@ assert_eq!(africa.len(), 59);
 ```
 
 Comparisons follow PHP 8: a numeric string compares as a number under the loose operators, and the strict
-ones (`===`, `!==`) also compare the type.
+ones (`===`, `!==`) also compare the type. Two arrays compare as PHP compares them, by walking the first
+one's keys, so with arrays `<` and `>` can both be true, as in PHP.
 
 ```rust
 use laravel_rust_countries::{WhereOp, where_countries, where_eq};

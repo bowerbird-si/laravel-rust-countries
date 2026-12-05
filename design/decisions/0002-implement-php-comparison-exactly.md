@@ -14,14 +14,20 @@ have rules of their own that a Rust `PartialOrd` can't stand in for:
   significant digits): `geo.area < "10x"` matches 16 countries;
 - two numeric strings compare as numbers, an int and a float only lose precision when they must;
 - `'00'` is not an array index: only a canonical decimal string becomes an int key;
-- `*` maps the rest of the path over every element, and a second `*` merges the lists.
+- `*` maps the rest of the path over every element, and a second `*` merges the lists;
+- an array compares (`zend_hash_compare`) by count, then by walking the first array's keys and
+  looking each up in the second: a missing key makes the first greater, and `$a > $b` is `$b < $a`,
+  so two arrays can each be greater than the other. After `json_decode`, `{}` is `[]` and
+  `{"0": "x"}` is `["x"]`.
 
 ## Decision
 
-`where_eval.rs` implements the lookup and the operators as PHP 8 does, in one comparison function
-that returns an ordering or "incomparable". The conformance fixtures hold a matrix that PHP
-produced through reflection on `operatorForWhere()`: every pair of 3,844 values under 11 operators.
-A test runs the port over all of it. Another fixture holds `get()` over 33 keys on a crafted target.
+`where_eval.rs` implements the lookup and the operators as PHP 8 does. The comparison of arrays
+builds both as PHP arrays, keyed by an int or a string, in order. The conformance fixtures hold a
+matrix that PHP produced through reflection on `operatorForWhere()`: every pair of 4,900 values
+under 11 operators. A test runs the port over all of it, and again with every list written as a
+JSON object with int keys, which must not change a result. Another fixture holds `get()` over 33
+keys on a crafted target.
 
 ## Consequences
 

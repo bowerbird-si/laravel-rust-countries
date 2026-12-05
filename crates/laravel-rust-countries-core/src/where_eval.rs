@@ -97,7 +97,7 @@ impl WhereKey<'_> {
 }
 
 /// The key of an entry in a PHP array: an int or a string.
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, PartialEq, Eq)]
 pub(crate) enum Key<'a> {
     Index(usize),
     Name(&'a str),
@@ -126,6 +126,28 @@ pub(crate) fn lookup<'t>(target: &'t Value, key: Key<'_>) -> Option<&'t Value> {
         (Value::Array(_), Key::Name(_)) => None,
         _ => None,
     }
+}
+
+/// The entries of a PHP array, in order. After `json_decode($json, true)` a JSON list and a JSON
+/// object are the same thing, and an object's canonical decimal keys are int keys.
+fn entries(value: &Value) -> Vec<(Key<'_>, &Value)> {
+    match value {
+        Value::Array(items) => items
+            .iter()
+            .enumerate()
+            .map(|(index, value)| (Key::Index(index), value))
+            .collect(),
+        Value::Object(map) => map.iter().map(|(key, value)| (array_key(key), value)).collect(),
+        _ => Vec::new(),
+    }
+}
+
+/// The value of the entry of a PHP array that has this key.
+fn entry<'e>(entries: &'e [(Key<'_>, &Value)], key: Key<'_>) -> Option<&'e Value> {
+    entries
+        .iter()
+        .find(|(entry_key, _)| *entry_key == key)
+        .map(|(_, value)| *value)
 }
 
 /// Read `segments` from `target` for a path without `*`: a borrowed view, nothing is copied.
@@ -193,38 +215,24 @@ fn values(value: &Value) -> Box<dyn Iterator<Item = &Value> + '_> {
     }
 }
 
-fn pairs(value: &Value) -> Box<dyn Iterator<Item = (Key<'_>, &Value)> + '_> {
-    match value {
-        Value::Array(items) => Box::new(
-            items
-                .iter()
-                .enumerate()
-                .map(|(index, value)| (Key::Index(index), value)),
-        ),
-        Value::Object(map) => Box::new(map.iter().map(|(key, value)| (Key::Name(key.as_str()), value))),
-        _ => Box::new(std::iter::empty()),
-    }
-}
-
 /// Evaluate `$retrieved <operator> $value` as `CountryLoader::operatorForWhere()` does.
+///
+/// PHP compiles `$a > $b` as `$b < $a`. For arrays that matters, because PHP walks the first
+/// array's keys: two arrays can each be greater than the other.
 pub(crate) fn evaluate(retrieved: &Value, operator: WhereOp, value: &Value) -> bool {
     match operator {
         WhereOp::Eq => compare(retrieved, value) == Some(Ordering::Equal),
         WhereOp::NotEq => compare(retrieved, value) != Some(Ordering::Equal),
         WhereOp::Lt => compare(retrieved, value) == Some(Ordering::Less),
-        WhereOp::Gt => compare(retrieved, value) == Some(Ordering::Greater),
+        WhereOp::Gt => compare(value, retrieved) == Some(Ordering::Less),
         WhereOp::Lte => matches!(compare(retrieved, value), Some(Ordering::Less | Ordering::Equal)),
-        WhereOp::Gte => matches!(
-            compare(retrieved, value),
-            Some(Ordering::Greater | Ordering::Equal)
-        ),
+        WhereOp::Gte => matches!(compare(value, retrieved), Some(Ordering::Less | Ordering::Equal)),
         WhereOp::StrictEq => strict_eq(retrieved, value),
         WhereOp::StrictNotEq => !strict_eq(retrieved, value),
     }
 }
 
-/// PHP's loose comparison. `None` when PHP can't order the two values: then `<` and `>` are both
-/// false, and so is `==`.
+/// PHP's loose comparison, `$a <=> $b`. `None` only for a NaN, which JSON can't carry.
 pub(crate) fn compare(a: &Value, b: &Value) -> Option<Ordering> {
     match (a, b) {
         // PHP compares null with a string as if it were the empty string.
@@ -269,41 +277,38 @@ fn strict_eq(a: &Value, b: &Value) -> bool {
             }
         }
         (Value::String(x), Value::String(y)) => x == y,
-        (Value::Array(x), Value::Array(y)) => {
-            x.len() == y.len() && x.iter().zip(y).all(|(x, y)| strict_eq(x, y))
-        }
-        (Value::Object(x), Value::Object(y)) => {
-            x.len() == y.len()
-                && x.iter()
-                    .zip(y)
-                    .all(|((x_key, x), (y_key, y))| x_key == y_key && strict_eq(x, y))
+        (Value::Array(_) | Value::Object(_), Value::Array(_) | Value::Object(_)) => {
+            let (a, b) = (entries(a), entries(b));
+            a.len() == b.len()
+                && a.iter()
+                    .zip(&b)
+                    .all(|((a_key, a), (b_key, b))| a_key == b_key && strict_eq(a, b))
         }
         _ => false,
     }
 }
 
-/// PHP compares two arrays by count, then each entry of the first with the entry of the second
-/// that has the same key. A key the other array lacks makes the two incomparable.
+/// PHP compares two arrays (`zend_hash_compare`): by count, then each entry of the first with
+/// the entry of the second that has the same key, walking the first one's order. A key the
+/// second lacks makes the first greater. So the result depends on which array comes first: two
+/// arrays can each be less and greater than the other.
 fn array_cmp(a: &Value, b: &Value) -> Option<Ordering> {
-    let (a_len, b_len) = (len(a), len(b));
-    if a_len != b_len {
-        return Some(a_len.cmp(&b_len));
+    let (a, b) = (entries(a), entries(b));
+    if a.len() != b.len() {
+        return Some(a.len().cmp(&b.len()));
     }
-    for (key, a_value) in pairs(a) {
-        let ordering = compare(a_value, lookup(b, key)?)?;
-        if ordering != Ordering::Equal {
-            return Some(ordering);
+    for (key, a_value) in &a {
+        match entry(&b, *key) {
+            None => return Some(Ordering::Greater),
+            Some(b_value) => {
+                let ordering = compare(a_value, b_value)?;
+                if ordering != Ordering::Equal {
+                    return Some(ordering);
+                }
+            }
         }
     }
     Some(Ordering::Equal)
-}
-
-fn len(value: &Value) -> usize {
-    match value {
-        Value::Array(items) => items.len(),
-        Value::Object(map) => map.len(),
-        _ => 0,
-    }
 }
 
 /// `(bool) $value`.
@@ -546,6 +551,26 @@ mod tests {
         }
     }
 
+    /// The same PHP array, written as a JSON object with int keys: `json_decode` tells a list
+    /// with int keys from a list of values only by notation, and makes both the same array.
+    fn object_form(value: &Value) -> Value {
+        match value {
+            Value::Array(items) => Value::Object(
+                items
+                    .iter()
+                    .enumerate()
+                    .map(|(index, value)| (index.to_string(), object_form(value)))
+                    .collect(),
+            ),
+            Value::Object(map) => Value::Object(
+                map.iter()
+                    .map(|(key, value)| (key.clone(), object_form(value)))
+                    .collect(),
+            ),
+            other => other.clone(),
+        }
+    }
+
     #[test]
     fn comparisons_match_php_operator_matrix() {
         let lines = std::fs::read_to_string(
@@ -556,19 +581,22 @@ mod tests {
         let mut checked = 0;
         for line in lines.lines() {
             let row: Value = serde_json::from_str(line).unwrap_or_else(|error| panic!("{error}"));
+            let (a, b) = (&row["a"], &row["b"]);
+            let (a_object, b_object) = (object_form(a), object_form(b));
             for (operator, expected) in row["results"].as_object().into_iter().flatten() {
-                let got = evaluate(&row["a"], WhereOp::from(operator.as_str()), &row["b"]);
-                assert_eq!(
-                    got,
-                    expected.as_bool().unwrap(),
-                    "{}: {} {operator} {}",
-                    row["id"],
-                    row["a"],
-                    row["b"]
-                );
-                checked += 1;
+                let operator = WhereOp::from(operator.as_str());
+                let expected = expected.as_bool().unwrap();
+                for (a, b) in [(a, b), (&a_object, b), (a, &b_object), (&a_object, &b_object)] {
+                    assert_eq!(
+                        evaluate(a, operator, b),
+                        expected,
+                        "{}: {a} {operator:?} {b}",
+                        row["id"]
+                    );
+                    checked += 1;
+                }
             }
         }
-        assert!(checked > 10_000, "only {checked} comparisons checked");
+        assert!(checked > 100_000, "only {checked} comparisons checked");
     }
 }

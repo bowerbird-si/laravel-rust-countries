@@ -153,10 +153,11 @@ pub(crate) fn timezones(code: &str) -> Option<&'static [String]> {
     folded_get(&RUNTIME_LISTS.timezones, code, Fold::Lower).map(Vec::as_slice)
 }
 
-/// The locales `ResourceBundle::getLocales('')` listed for the country in the pinned image.
+/// The locales `ResourceBundle::getLocales('')` listed for the region, by the region code as
+/// `Locale::getRegion()` spells it: `EG` for a country, `001` for a UN M49 region.
 #[cfg(feature = "locales")]
-pub(crate) fn locales(code: &str) -> Option<&'static [String]> {
-    folded_get(&RUNTIME_LISTS.locales, code, Fold::Lower).map(Vec::as_slice)
+pub(crate) fn locales(region: &str) -> Option<&'static [String]> {
+    RUNTIME_LISTS.locales.get(region).map(Vec::as_slice)
 }
 
 #[cfg(test)]

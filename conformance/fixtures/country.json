@@ -1334,6 +1334,114 @@
                 "error": "TypeError",
                 "message": "current(): Argument #1 ($array) must be of type array, string given"
             }
+        },
+        {
+            "id": "country-currency-named-second-of-two",
+            "result": {
+                "ok": true,
+                "value": [
+                    {
+                        "iso_4217_code": "USD"
+                    },
+                    {
+                        "iso_4217_code": "EUR"
+                    },
+                    {
+                        "iso_4217_code": "EUR"
+                    },
+                    {
+                        "iso_4217_code": "EUR"
+                    },
+                    {
+                        "iso_4217_code": "EUR"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "country-native-name-literal-dotted-key",
+            "result": {
+                "ok": true,
+                "value": [
+                    "literal-native",
+                    "Belgien",
+                    "Belgien"
+                ]
+            }
+        },
+        {
+            "id": "country-native-official-name-literal-dotted-key",
+            "result": {
+                "ok": true,
+                "value": [
+                    "literal-official",
+                    "Royaume de Belgique"
+                ]
+            }
+        },
+        {
+            "id": "country-language-literal-dotted-key",
+            "result": {
+                "ok": true,
+                "value": [
+                    "LITERAL-DUTCH",
+                    "French",
+                    "German"
+                ]
+            }
+        },
+        {
+            "id": "country-language-literal-dotted-key-other-case",
+            "result": {
+                "ok": true,
+                "value": "Dutch"
+            }
+        },
+        {
+            "id": "country-currency-literal-dotted-key",
+            "result": {
+                "ok": true,
+                "value": {
+                    "iso_4217_code": "USD",
+                    "literal": true
+                }
+            }
+        },
+        {
+            "id": "country-currency-literal-dotted-key-other-case",
+            "result": {
+                "ok": true,
+                "value": {
+                    "iso_4217_code": "EGP",
+                    "iso_4217_numeric": 818,
+                    "iso_4217_name": "Egyptian Pound",
+                    "iso_4217_minor_unit": 2
+                }
+            }
+        },
+        {
+            "id": "country-language-final-sigma",
+            "result": {
+                "ok": true,
+                "value": [
+                    "final sigma",
+                    "medial sigma",
+                    "street",
+                    "medial sigma"
+                ]
+            }
+        },
+        {
+            "id": "country-tld-on-a-map",
+            "result": {
+                "ok": true,
+                "value": [
+                    ".test",
+                    {
+                        "first": ".test"
+                    }
+                ]
+            }
         }
     ],
     "translations": [
@@ -2241,6 +2349,80 @@
             "timezones": {
                 "ok": true,
                 "value": []
+            },
+            "locales": {
+                "ok": true,
+                "value": []
+            },
+            "flag": null,
+            "geojson": null,
+            "divisions": null
+        },
+        {
+            "id": "country-runtime-m49-world",
+            "code": "001",
+            "timezones": {
+                "ok": false,
+                "error": "ValueError",
+                "message": "DateTimeZone::listIdentifiers(): Argument #2 ($countryCode) must be a two-letter ISO 3166-1 compatible country code when argument #1 ($timezoneGroup) is DateTimeZone::PER_COUNTRY"
+            },
+            "locales": {
+                "ok": true,
+                "value": [
+                    "ar_001",
+                    "en_001",
+                    "eo_001",
+                    "ia_001",
+                    "tok_001"
+                ]
+            },
+            "flag": null,
+            "geojson": null,
+            "divisions": null
+        },
+        {
+            "id": "country-runtime-m49-europe",
+            "code": "150",
+            "timezones": {
+                "ok": false,
+                "error": "ValueError",
+                "message": "DateTimeZone::listIdentifiers(): Argument #2 ($countryCode) must be a two-letter ISO 3166-1 compatible country code when argument #1 ($timezoneGroup) is DateTimeZone::PER_COUNTRY"
+            },
+            "locales": {
+                "ok": true,
+                "value": [
+                    "en_150"
+                ]
+            },
+            "flag": null,
+            "geojson": null,
+            "divisions": null
+        },
+        {
+            "id": "country-runtime-m49-latin-america",
+            "code": "419",
+            "timezones": {
+                "ok": false,
+                "error": "ValueError",
+                "message": "DateTimeZone::listIdentifiers(): Argument #2 ($countryCode) must be a two-letter ISO 3166-1 compatible country code when argument #1 ($timezoneGroup) is DateTimeZone::PER_COUNTRY"
+            },
+            "locales": {
+                "ok": true,
+                "value": [
+                    "es_419"
+                ]
+            },
+            "flag": null,
+            "geojson": null,
+            "divisions": null
+        },
+        {
+            "id": "country-runtime-m49-unknown",
+            "code": "999",
+            "timezones": {
+                "ok": false,
+                "error": "ValueError",
+                "message": "DateTimeZone::listIdentifiers(): Argument #2 ($countryCode) must be a two-letter ISO 3166-1 compatible country code when argument #1 ($timezoneGroup) is DateTimeZone::PER_COUNTRY"
             },
             "locales": {
                 "ok": true,

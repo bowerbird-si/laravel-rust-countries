@@ -194,14 +194,14 @@ $loaderCases = [
     'country-traversal-outside-package' => outcome(fn () => CountryLoader::country('../../../../package', false), mayFail: true),
     'currency-loader-shortlist' => $currenciesShort,
     'currency-loader-longlist' => $currenciesLong,
-    'currency-loader-default-argument-is-shortlist' => CurrencyLoader::currencies() === CurrencyLoader::currencies(false),
-    'helper-country' => country('eg', false) === CountryLoader::country('eg', false)
-        && country('eg')->getAttributes() === CountryLoader::country('eg')->getAttributes(),
-    // Hydrating builds new objects, so PHP compares them by value.
-    'helper-countries' => countries() === CountryLoader::countries(false, false)
-        && countries(true, true) == CountryLoader::countries(true, true),
-    'helper-currencies' => currencies() === CurrencyLoader::currencies(false)
-        && currencies(true) === CurrencyLoader::currencies(true),
+    'currency-loader-default-argument-is-shortlist' => CurrencyLoader::currencies(),
+    // The helpers' own outputs, each through the helper function.
+    'helper-country' => country('eg', false),
+    'helper-country-hydrated' => country('EG')->getAttributes(),
+    'helper-countries' => ['keys' => array_keys(countries()), 'eg' => countries()['eg']],
+    'helper-countries-longlist' => ['keys' => array_keys(countries(true)), 'sg' => countries(true)['sg']],
+    'helper-currencies' => currencies(),
+    'helper-currencies-longlist' => currencies(true),
 ];
 writeJson('loader.json', ['cases' => rows($loaderCases)]);
 
@@ -225,16 +225,23 @@ $getters = [
     'getTimezones', 'getLocales',
 ];
 
-/** Call one getter, recording typed failures: the upstream data holds a few mistyped values. */
+/**
+ * Call one getter. A `TypeError` is the only failure the oracle records: the upstream data holds a
+ * few mistyped values. Any other failure stops the run: it isn't a result.
+ */
 function sweep(Country $country, string $getter): array
 {
-    $result = outcome(fn () => $country->{$getter}(), mayFail: true);
+    try {
+        $value = $country->{$getter}();
+    } catch (TypeError $e) {
+        return ['ok' => false, 'error' => 'TypeError', 'message' => $e->getMessage()];
+    }
     // Flags and GeoJSON are whole files; the sweep carries their digest and resources.json the hash.
-    if ($result['ok'] && in_array($getter, ['getFlag', 'getGeoJson'], true)) {
-        return ['ok' => true, 'sha256' => hash('sha256', $result['value']), 'bytes' => strlen($result['value'])];
+    if (in_array($getter, ['getFlag', 'getGeoJson'], true)) {
+        return ['ok' => true, 'sha256' => hash('sha256', $value), 'bytes' => strlen($value)];
     }
 
-    return $result;
+    return ['ok' => true, 'value' => $value];
 }
 
 $sweepRow = fn (string $source, string $code, Country $country) => [
@@ -264,6 +271,11 @@ writeJsonl('getters_shortlist.jsonl', array_map(
 // 6. CountryLoader::where() over the longlist: every operator, wildcards and the type edges.
 // ---------------------------------------------------------------------------
 $eg = $longlist['eg'];
+// Belgium's geography in another key order, with two values changed: PHP walks the first array's
+// keys, so this is both greater and less than Belgium's own geography.
+$reorderedGeo = array_reverse($longlist['be']['geo'], true);
+$reorderedGeo['region'] = 'Z';
+$reorderedGeo['subregion'] = 'A';
 $whereSpecs = [
     'two-arg-region-africa' => ['geo.region', 'Africa'],
     'eq-name-common' => ['name.common', '=', 'Egypt'],
@@ -292,6 +304,8 @@ $whereSpecs = [
     'eq-whole-geo-of-egypt' => ['geo', '==', $eg['geo']],
     'lte-whole-geo-of-egypt' => ['geo', '<=', $eg['geo']],
     'gte-whole-geo-of-egypt' => ['geo', '>=', $eg['geo']],
+    'gt-whole-geo-reordered' => ['geo', '>', $reorderedGeo],
+    'lt-whole-geo-reordered' => ['geo', '<', $reorderedGeo],
     'eq-whole-name-of-egypt-strict' => ['name', '===', $eg['name']],
     'eq-borders-list' => ['geo.borders', '=', ['ISR', 'LBY', 'SDN']],
     'strict-eq-borders-list' => ['geo.borders', '===', ['ISR', 'LBY', 'SDN']],
@@ -299,6 +313,7 @@ $whereSpecs = [
     'lt-borders-shorter-list' => ['geo.borders', '<', ['ISR', 'LBY']],
     'strict-eq-list-index' => ['tld.0', '===', '.eg'],
     'leading-zero-index-is-not-a-key' => ['tld.00', '===', '.eg'],
+    'strict-eq-empty-list' => ['tld', '===', []],
     'eq-currency-code-through-wildcard' => ['currency.*.iso_4217_code', '=', ['EGP']],
     'wildcard-at-end' => ['tld.*', '=', ['.eg', '.مصر']],
     'gt-currency-numeric-through-wildcard' => ['currency.*.iso_4217_numeric', '>', 800],
@@ -377,6 +392,12 @@ $matrixValues = [
     '1,5', '0x1A', ' ', "\t9", '9.', '10', '9x',
     [], [1], [1, 2], [2, 1], [0], [null], [''], ['0'], [false], [true], [[]], [[1], [2]],
     ['a' => 1], ['a' => 1, 'b' => 2], ['b' => 2, 'a' => 1], ['a' => [1]], ['a' => null], ['0' => 5],
+    // Arrays PHP walks in the first operand's key order, so `<` and `>` can both be true.
+    ['a' => 'q', 'b' => 'z', 'c' => 'y'], ['c' => 'x', 'b' => 'w', 'a' => 'r'],
+    ['a' => 'A', 'b' => 'B'], ['b' => 'A', 'a' => 'C'],
+    ['a' => 1, 'b' => 2, 'c' => 3], ['c' => 3, 'b' => 2, 'a' => 1],
+    // Int keys that don't start at 0 stay an object in JSON, with their order.
+    ['1' => 'b', '0' => 'a'], ['2' => 1],
 ];
 $operators = ['=', '==', '!=', '<>', '<', '>', '<=', '>=', '===', '!==', 'unknown'];
 $matrix = [];
@@ -458,6 +479,28 @@ $ch = CountryLoader::country('ch');
 $us = CountryLoader::country('us');
 $aq = CountryLoader::country('aq');
 $short = new Country($shortlist['eg']);
+
+/** A fresh instance of a country, with attributes changed the way an application would. */
+$modified = function (string $code, array $attributes): Country {
+    $instance = CountryLoader::country($code);
+    foreach ($attributes as $key => $value) {
+        $instance->set($key, $value);
+    }
+
+    return $instance;
+};
+$twoCurrencies = $modified('eg', ['currency' => [
+    'EUR' => ['iso_4217_code' => 'EUR'],
+    'USD' => ['iso_4217_code' => 'USD'],
+]]);
+$literalNative = $modified('be', ['name.native.eng.common' => 'literal-native']);
+$literalOfficial = $modified('be', ['name.native.deu.official' => 'literal-official']);
+$literalLanguage = $modified('be', ['languages.nld' => 'LITERAL-DUTCH']);
+$literalLanguageOtherCase = $modified('be', ['languages.NLD' => 'UPPER-LITERAL']);
+$literalCurrency = $modified('eg', ['currency.USD' => ['iso_4217_code' => 'USD', 'literal' => true]]);
+$literalCurrencyOtherCase = $modified('eg', ['currency.usd' => ['lower-case-literal']]);
+$finalSigma = $modified('be', ['languages' => ['fra' => 'fallback', 'ας' => 'final sigma', 'σ' => 'medial sigma', 'οδος' => 'street']]);
+$tldMap = $modified('be', ['tld' => ['first' => '.test']]);
 $byCode = [
     'native-name-eg-ara' => fn () => $egCountry->getNativeName('ara'),
     'native-name-eg-upper' => fn () => $egCountry->getNativeName('ARA'),
@@ -482,6 +525,30 @@ $byCode = [
     'currency-aq-has-none' => fn () => [$aq->getCurrency(), $aq->getCurrency('ZZZ')],
     'currency-shortlist-shape' => fn () => $short->getCurrency(),
     'calling-code-shortlist-shape' => fn () => [$short->getCallingCode(), (new Country($shortlist['aq']))->getCallingCode()],
+    // A record with two currencies tells the named lookup from the fallback to the first currency.
+    'currency-named-second-of-two' => fn () => [
+        $twoCurrencies->getCurrency('usd'), $twoCurrencies->getCurrency('EUR'), $twoCurrencies->getCurrency('chf'),
+        $twoCurrencies->getCurrency(), $twoCurrencies->getCurrency('zzz'),
+    ],
+    // Country::get() finds a literal top-level key before it walks the dotted path.
+    'native-name-literal-dotted-key' => fn () => [
+        $literalNative->getNativeName('ENG'), $literalNative->getNativeName('deu'), $literalNative->getNativeName(),
+    ],
+    'native-official-name-literal-dotted-key' => fn () => [
+        $literalOfficial->getNativeOfficialName('DEU'), $literalOfficial->getNativeOfficialName('fra'),
+    ],
+    'language-literal-dotted-key' => fn () => [
+        $literalLanguage->getLanguage('NLD'), $literalLanguage->getLanguage('fra'), $literalLanguage->getLanguage('ENG'),
+    ],
+    'language-literal-dotted-key-other-case' => fn () => $literalLanguageOtherCase->getLanguage('nld'),
+    'currency-literal-dotted-key' => fn () => $literalCurrency->getCurrency('usd'),
+    'currency-literal-dotted-key-other-case' => fn () => $literalCurrencyOtherCase->getCurrency('usd'),
+    // PHP's mb_strtolower keeps a word's final sigma.
+    'language-final-sigma' => fn () => [
+        $finalSigma->getLanguage('ΑΣ'), $finalSigma->getLanguage('Σ'), $finalSigma->getLanguage('ΟΔΟΣ'), $finalSigma->getLanguage('σ'),
+    ],
+    // A list getter on a map the application set itself: PHP returns the map.
+    'tld-on-a-map' => fn () => [$tldMap->getTld(), $tldMap->getTlds()],
 ];
 foreach ($byCode as $id => $call) {
     $country['by_code'][] = ['id' => "country-{$id}", 'result' => outcome($call, mayFail: true)];
@@ -521,6 +588,8 @@ foreach ([
     'valid' => 'EG', 'unknown' => 'ZZ', 'empty' => '', 'zero-string' => '0', 'one-letter' => 'e',
     'three-letters' => 'egy', 'lowercase' => 'eg', 'mixed-case' => 'Eg', 'multibyte' => "\u{C9}G",
     'digits' => '12', 'letter-and-digit' => 'E1', 'with-space' => 'E ',
+    // ICU also has locales for UN M49 regions, and getLocales() compares the attribute with those.
+    'm49-world' => '001', 'm49-europe' => '150', 'm49-latin-america' => '419', 'm49-unknown' => '999',
 ] as $name => $code) {
     $instance = new Country($egypt);
     $instance->set('iso_3166_1_alpha2', $code);
@@ -544,11 +613,18 @@ foreach (DateTimeZone::listIdentifiers() as $zone) {
     $location = (new DateTimeZone($zone))->getLocation();
     $allZones[] = [$zone, $location['country_code'] ?? ''];
 }
+$localesByRegion = [];
+foreach (ResourceBundle::getLocales('') as $locale) {
+    $localesByRegion[Locale::getRegion($locale)][] = $locale;
+}
+ksort($localesByRegion);
 writeJson('timezones_locales.json', [
     'id' => 'timezone-locale-environment',
     'kind' => 'design',
     'all_zones' => $allZones,
     'all_locales' => ResourceBundle::getLocales(''),
+    // What Country::getLocales() returns for every region ICU knows, by the region code.
+    'locales_by_region' => $localesByRegion,
 ]);
 
 // ---------------------------------------------------------------------------

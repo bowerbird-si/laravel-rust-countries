@@ -25,7 +25,7 @@ outputs = ["conformance/fixtures"]
 
 [fixtures]
 # The counting rule is in conformance/README.md.
-count = 5590
+count = 6665
 source = "self"
 
 [parity]
@@ -110,6 +110,8 @@ tests = [
     "crates/laravel-rust-countries-core/src/where_eval.rs::get_follows_php_dot_and_wildcard_rules",
     "conformance/fixtures/where.json#where-lt-area-non-numeric-string",
     "conformance/fixtures/where.json#where-two-arg-region-africa",
+    "conformance/fixtures/where.json#where-gt-whole-geo-reordered",
+    "conformance/fixtures/where.json#where-strict-eq-empty-list",
 ]
 core = true
 
@@ -173,6 +175,16 @@ reason = "PHP throws a TypeError from the getter. The port reports its MissingMa
 tests = [
     "crates/laravel-rust-countries-core/tests/conformance.rs::construction_matches_php",
     "conformance/fixtures/country.json#construct-name-without-common-key",
+]
+
+[[ability]]
+id = "countries.country.getters_on_reshaped_attributes"
+upstream = "The list and map getters, such as getTlds() and getBorders(), on an attribute that set() gave another shape"
+status = "diverged"
+reason = "PHP's `?array` getters return whatever array the attribute holds. The port's are typed: a list getter gives None for a map, and a map getter gives None for a non-empty list. The shipped data always has the declared shape, so this shows only after set()."
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::lookups_by_code_match_php",
+    "conformance/fixtures/country.json#country-tld-on-a-map",
 ]
 
 [[ability]]
@@ -240,6 +252,7 @@ status = "covered"
 tests = [
     "crates/laravel-rust-countries-core/tests/conformance.rs::lookups_by_code_match_php",
     "conformance/fixtures/country.json#country-native-name-ch-deu",
+    "conformance/fixtures/country.json#country-native-name-literal-dotted-key",
 ]
 
 [[ability]]
@@ -317,6 +330,8 @@ status = "covered"
 tests = [
     "crates/laravel-rust-countries-core/tests/conformance.rs::lookups_by_code_match_php",
     "conformance/fixtures/country.json#country-currency-eg-lower",
+    "conformance/fixtures/country.json#country-currency-named-second-of-two",
+    "conformance/fixtures/country.json#country-currency-literal-dotted-key",
 ]
 core = true
 
@@ -364,6 +379,8 @@ status = "covered"
 tests = [
     "crates/laravel-rust-countries-core/tests/conformance.rs::lookups_by_code_match_php",
     "conformance/fixtures/country.json#country-language-ch-fra",
+    "conformance/fixtures/country.json#country-language-final-sigma",
+    "conformance/fixtures/country.json#country-language-literal-dotted-key",
 ]
 
 [[ability]]
@@ -944,6 +961,7 @@ tests = [
     "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
     "crates/laravel-rust-countries-core/tests/conformance.rs::runtime_lists_and_assets_match_php",
     "conformance/fixtures/getters_country.jsonl#getters-country:us",
+    "conformance/fixtures/country.json#country-runtime-m49-world",
 ]
 
 [[ability]]

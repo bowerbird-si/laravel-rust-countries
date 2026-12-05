@@ -1743,6 +1743,8 @@
         "bgc_IN",
         "bho",
         "bho_IN",
+        "blo",
+        "blo_BJ",
         "bm",
         "bm_ML",
         "bn",
@@ -1781,6 +1783,8 @@
         "ckb_IR",
         "cs",
         "cs_CZ",
+        "csw",
+        "csw_CA",
         "cv",
         "cv_RU",
         "cy",
@@ -1859,6 +1863,7 @@
         "en_GU",
         "en_GY",
         "en_HK",
+        "en_ID",
         "en_IE",
         "en_IL",
         "en_IM",
@@ -2054,6 +2059,8 @@
         "ga",
         "ga_GB",
         "ga_IE",
+        "gaa",
+        "gaa_GH",
         "gd",
         "gd_GB",
         "gl",
@@ -2093,6 +2100,8 @@
         "ia_001",
         "id",
         "id_ID",
+        "ie",
+        "ie_EE",
         "ig",
         "ig_NG",
         "ii",
@@ -2129,6 +2138,8 @@
         "ki",
         "ki_KE",
         "kk",
+        "kk_Cyrl",
+        "kk_Cyrl_KZ",
         "kk_KZ",
         "kkj",
         "kkj_CM",
@@ -2141,10 +2152,14 @@
         "kn",
         "kn_IN",
         "ko",
+        "ko_CN",
         "ko_KP",
         "ko_KR",
         "kok",
-        "kok_IN",
+        "kok_Deva",
+        "kok_Deva_IN",
+        "kok_Latn",
+        "kok_Latn_IN",
         "ks",
         "ks_Arab",
         "ks_Arab_IN",
@@ -2160,6 +2175,15 @@
         "ku_TR",
         "kw",
         "kw_GB",
+        "kxv",
+        "kxv_Deva",
+        "kxv_Deva_IN",
+        "kxv_Latn",
+        "kxv_Latn_IN",
+        "kxv_Orya",
+        "kxv_Orya_IN",
+        "kxv_Telu",
+        "kxv_Telu_IN",
         "ky",
         "ky_KG",
         "lag",
@@ -2168,8 +2192,12 @@
         "lb_LU",
         "lg",
         "lg_UG",
+        "lij",
+        "lij_IT",
         "lkt",
         "lkt_US",
+        "lmo",
+        "lmo_IT",
         "ln",
         "ln_AO",
         "ln_CD",
@@ -2238,6 +2266,9 @@
         "nb_SJ",
         "nd",
         "nd_ZW",
+        "nds",
+        "nds_DE",
+        "nds_NL",
         "ne",
         "ne_IN",
         "ne_NP",
@@ -2256,10 +2287,17 @@
         "nnh",
         "nnh_CM",
         "no",
+        "nqo",
+        "nqo_GN",
+        "nso",
+        "nso_ZA",
         "nus",
         "nus_SS",
         "nyn",
         "nyn_UG",
+        "oc",
+        "oc_ES",
+        "oc_FR",
         "om",
         "om_ET",
         "om_KE",
@@ -2277,6 +2315,8 @@
         "pcm_NG",
         "pl",
         "pl_PL",
+        "prg",
+        "prg_PL",
         "ps",
         "ps_AF",
         "ps_PK",
@@ -2382,6 +2422,9 @@
         "sr_Latn_ME",
         "sr_Latn_RS",
         "sr_Latn_XK",
+        "st",
+        "st_LS",
+        "st_ZA",
         "su",
         "su_Latn",
         "su_Latn_ID",
@@ -2394,6 +2437,11 @@
         "sw_KE",
         "sw_TZ",
         "sw_UG",
+        "syr",
+        "syr_IQ",
+        "syr_SY",
+        "szl",
+        "szl_PL",
         "ta",
         "ta_IN",
         "ta_LK",
@@ -2413,8 +2461,13 @@
         "ti_ET",
         "tk",
         "tk_TM",
+        "tn",
+        "tn_BW",
+        "tn_ZA",
         "to",
         "to_TO",
+        "tok",
+        "tok_001",
         "tr",
         "tr_CY",
         "tr_TR",
@@ -2443,8 +2496,12 @@
         "vai_Latn_LR",
         "vai_Vaii",
         "vai_Vaii_LR",
+        "vec",
+        "vec_IT",
         "vi",
         "vi_VN",
+        "vmw",
+        "vmw_MZ",
         "vun",
         "vun_TZ",
         "wae",
@@ -2453,12 +2510,14 @@
         "wo_SN",
         "xh",
         "xh_ZA",
+        "xnr",
+        "xnr_IN",
         "xog",
         "xog_UG",
         "yav",
         "yav_CM",
         "yi",
-        "yi_001",
+        "yi_UA",
         "yo",
         "yo_BJ",
         "yo_NG",
@@ -2470,7 +2529,10 @@
         "yue_Hans",
         "yue_Hans_CN",
         "yue_Hant",
+        "yue_Hant_CN",
         "yue_Hant_HK",
+        "za",
+        "za_CN",
         "zgh",
         "zgh_MA",
         "zh",
@@ -2478,12 +2540,1389 @@
         "zh_Hans_CN",
         "zh_Hans_HK",
         "zh_Hans_MO",
+        "zh_Hans_MY",
         "zh_Hans_SG",
         "zh_Hant",
         "zh_Hant_HK",
         "zh_Hant_MO",
+        "zh_Hant_MY",
         "zh_Hant_TW",
         "zu",
         "zu_ZA"
-    ]
+    ],
+    "locales_by_region": {
+        "": [
+            "af",
+            "agq",
+            "ak",
+            "am",
+            "ar",
+            "as",
+            "asa",
+            "ast",
+            "az",
+            "az_Cyrl",
+            "az_Latn",
+            "bas",
+            "be",
+            "bem",
+            "bez",
+            "bg",
+            "bgc",
+            "bho",
+            "blo",
+            "bm",
+            "bn",
+            "bo",
+            "br",
+            "brx",
+            "bs",
+            "bs_Cyrl",
+            "bs_Latn",
+            "ca",
+            "ccp",
+            "ce",
+            "ceb",
+            "cgg",
+            "chr",
+            "ckb",
+            "cs",
+            "csw",
+            "cv",
+            "cy",
+            "da",
+            "dav",
+            "de",
+            "dje",
+            "doi",
+            "dsb",
+            "dua",
+            "dyo",
+            "dz",
+            "ebu",
+            "ee",
+            "el",
+            "en",
+            "eo",
+            "es",
+            "et",
+            "eu",
+            "ewo",
+            "fa",
+            "ff",
+            "ff_Adlm",
+            "ff_Latn",
+            "fi",
+            "fil",
+            "fo",
+            "fr",
+            "fur",
+            "fy",
+            "ga",
+            "gaa",
+            "gd",
+            "gl",
+            "gsw",
+            "gu",
+            "guz",
+            "gv",
+            "ha",
+            "haw",
+            "he",
+            "hi",
+            "hi_Latn",
+            "hr",
+            "hsb",
+            "hu",
+            "hy",
+            "ia",
+            "id",
+            "ie",
+            "ig",
+            "ii",
+            "is",
+            "it",
+            "ja",
+            "jgo",
+            "jmc",
+            "jv",
+            "ka",
+            "kab",
+            "kam",
+            "kde",
+            "kea",
+            "kgp",
+            "khq",
+            "ki",
+            "kk",
+            "kk_Cyrl",
+            "kkj",
+            "kl",
+            "kln",
+            "km",
+            "kn",
+            "ko",
+            "kok",
+            "kok_Deva",
+            "kok_Latn",
+            "ks",
+            "ks_Arab",
+            "ks_Deva",
+            "ksb",
+            "ksf",
+            "ksh",
+            "ku",
+            "kw",
+            "kxv",
+            "kxv_Deva",
+            "kxv_Latn",
+            "kxv_Orya",
+            "kxv_Telu",
+            "ky",
+            "lag",
+            "lb",
+            "lg",
+            "lij",
+            "lkt",
+            "lmo",
+            "ln",
+            "lo",
+            "lrc",
+            "lt",
+            "lu",
+            "luo",
+            "luy",
+            "lv",
+            "mai",
+            "mas",
+            "mer",
+            "mfe",
+            "mg",
+            "mgh",
+            "mgo",
+            "mi",
+            "mk",
+            "ml",
+            "mn",
+            "mni",
+            "mni_Beng",
+            "mr",
+            "ms",
+            "mt",
+            "mua",
+            "my",
+            "mzn",
+            "naq",
+            "nb",
+            "nd",
+            "nds",
+            "ne",
+            "nl",
+            "nmg",
+            "nn",
+            "nnh",
+            "no",
+            "nqo",
+            "nso",
+            "nus",
+            "nyn",
+            "oc",
+            "om",
+            "or",
+            "os",
+            "pa",
+            "pa_Arab",
+            "pa_Guru",
+            "pcm",
+            "pl",
+            "prg",
+            "ps",
+            "pt",
+            "qu",
+            "raj",
+            "rm",
+            "rn",
+            "ro",
+            "rof",
+            "ru",
+            "rw",
+            "rwk",
+            "sa",
+            "sah",
+            "saq",
+            "sat",
+            "sat_Olck",
+            "sbp",
+            "sc",
+            "sd",
+            "sd_Arab",
+            "sd_Deva",
+            "se",
+            "seh",
+            "ses",
+            "sg",
+            "shi",
+            "shi_Latn",
+            "shi_Tfng",
+            "si",
+            "sk",
+            "sl",
+            "smn",
+            "sn",
+            "so",
+            "sq",
+            "sr",
+            "sr_Cyrl",
+            "sr_Latn",
+            "st",
+            "su",
+            "su_Latn",
+            "sv",
+            "sw",
+            "syr",
+            "szl",
+            "ta",
+            "te",
+            "teo",
+            "tg",
+            "th",
+            "ti",
+            "tk",
+            "tn",
+            "to",
+            "tok",
+            "tr",
+            "tt",
+            "twq",
+            "tzm",
+            "ug",
+            "uk",
+            "ur",
+            "uz",
+            "uz_Arab",
+            "uz_Cyrl",
+            "uz_Latn",
+            "vai",
+            "vai_Latn",
+            "vai_Vaii",
+            "vec",
+            "vi",
+            "vmw",
+            "vun",
+            "wae",
+            "wo",
+            "xh",
+            "xnr",
+            "xog",
+            "yav",
+            "yi",
+            "yo",
+            "yrl",
+            "yue",
+            "yue_Hans",
+            "yue_Hant",
+            "za",
+            "zgh",
+            "zh",
+            "zh_Hans",
+            "zh_Hant",
+            "zu"
+        ],
+        "001": [
+            "ar_001",
+            "en_001",
+            "eo_001",
+            "ia_001",
+            "tok_001"
+        ],
+        "150": [
+            "en_150"
+        ],
+        "419": [
+            "es_419"
+        ],
+        "AD": [
+            "ca_AD"
+        ],
+        "AE": [
+            "ar_AE",
+            "en_AE"
+        ],
+        "AF": [
+            "fa_AF",
+            "ps_AF",
+            "uz_Arab_AF"
+        ],
+        "AG": [
+            "en_AG"
+        ],
+        "AI": [
+            "en_AI"
+        ],
+        "AL": [
+            "sq_AL"
+        ],
+        "AM": [
+            "hy_AM"
+        ],
+        "AO": [
+            "ln_AO",
+            "pt_AO"
+        ],
+        "AR": [
+            "es_AR"
+        ],
+        "AS": [
+            "en_AS"
+        ],
+        "AT": [
+            "de_AT",
+            "en_AT"
+        ],
+        "AU": [
+            "en_AU"
+        ],
+        "AW": [
+            "nl_AW"
+        ],
+        "AX": [
+            "sv_AX"
+        ],
+        "AZ": [
+            "az_Cyrl_AZ",
+            "az_Latn_AZ"
+        ],
+        "BA": [
+            "bs_Cyrl_BA",
+            "bs_Latn_BA",
+            "hr_BA",
+            "sr_Cyrl_BA",
+            "sr_Latn_BA"
+        ],
+        "BB": [
+            "en_BB"
+        ],
+        "BD": [
+            "bn_BD",
+            "ccp_BD"
+        ],
+        "BE": [
+            "de_BE",
+            "en_BE",
+            "fr_BE",
+            "nl_BE"
+        ],
+        "BF": [
+            "ff_Adlm_BF",
+            "ff_Latn_BF",
+            "fr_BF"
+        ],
+        "BG": [
+            "bg_BG"
+        ],
+        "BH": [
+            "ar_BH"
+        ],
+        "BI": [
+            "en_BI",
+            "fr_BI",
+            "rn_BI"
+        ],
+        "BJ": [
+            "blo_BJ",
+            "fr_BJ",
+            "yo_BJ"
+        ],
+        "BL": [
+            "fr_BL"
+        ],
+        "BM": [
+            "en_BM"
+        ],
+        "BN": [
+            "ms_BN"
+        ],
+        "BO": [
+            "es_BO",
+            "qu_BO"
+        ],
+        "BQ": [
+            "nl_BQ"
+        ],
+        "BR": [
+            "es_BR",
+            "kgp_BR",
+            "pt_BR",
+            "yrl_BR"
+        ],
+        "BS": [
+            "en_BS"
+        ],
+        "BT": [
+            "dz_BT"
+        ],
+        "BW": [
+            "en_BW",
+            "tn_BW"
+        ],
+        "BY": [
+            "be_BY",
+            "ru_BY"
+        ],
+        "BZ": [
+            "en_BZ",
+            "es_BZ"
+        ],
+        "CA": [
+            "csw_CA",
+            "en_CA",
+            "fr_CA"
+        ],
+        "CC": [
+            "en_CC"
+        ],
+        "CD": [
+            "fr_CD",
+            "ln_CD",
+            "lu_CD",
+            "sw_CD"
+        ],
+        "CF": [
+            "fr_CF",
+            "ln_CF",
+            "sg_CF"
+        ],
+        "CG": [
+            "fr_CG",
+            "ln_CG"
+        ],
+        "CH": [
+            "de_CH",
+            "en_CH",
+            "fr_CH",
+            "gsw_CH",
+            "it_CH",
+            "pt_CH",
+            "rm_CH",
+            "wae_CH"
+        ],
+        "CI": [
+            "fr_CI"
+        ],
+        "CK": [
+            "en_CK"
+        ],
+        "CL": [
+            "es_CL"
+        ],
+        "CM": [
+            "agq_CM",
+            "bas_CM",
+            "dua_CM",
+            "en_CM",
+            "ewo_CM",
+            "ff_Adlm_CM",
+            "ff_Latn_CM",
+            "fr_CM",
+            "jgo_CM",
+            "kkj_CM",
+            "ksf_CM",
+            "mgo_CM",
+            "mua_CM",
+            "nmg_CM",
+            "nnh_CM",
+            "yav_CM"
+        ],
+        "CN": [
+            "bo_CN",
+            "ii_CN",
+            "ko_CN",
+            "ug_CN",
+            "yue_Hans_CN",
+            "yue_Hant_CN",
+            "za_CN",
+            "zh_Hans_CN"
+        ],
+        "CO": [
+            "es_CO",
+            "yrl_CO"
+        ],
+        "CR": [
+            "es_CR"
+        ],
+        "CU": [
+            "es_CU"
+        ],
+        "CV": [
+            "kea_CV",
+            "pt_CV"
+        ],
+        "CW": [
+            "nl_CW"
+        ],
+        "CX": [
+            "en_CX"
+        ],
+        "CY": [
+            "el_CY",
+            "en_CY",
+            "tr_CY"
+        ],
+        "CZ": [
+            "cs_CZ"
+        ],
+        "DE": [
+            "de_DE",
+            "dsb_DE",
+            "en_DE",
+            "hsb_DE",
+            "ksh_DE",
+            "nds_DE"
+        ],
+        "DG": [
+            "en_DG"
+        ],
+        "DJ": [
+            "ar_DJ",
+            "fr_DJ",
+            "so_DJ"
+        ],
+        "DK": [
+            "da_DK",
+            "en_DK",
+            "fo_DK"
+        ],
+        "DM": [
+            "en_DM"
+        ],
+        "DO": [
+            "es_DO"
+        ],
+        "DZ": [
+            "ar_DZ",
+            "fr_DZ",
+            "kab_DZ"
+        ],
+        "EA": [
+            "es_EA"
+        ],
+        "EC": [
+            "es_EC",
+            "qu_EC"
+        ],
+        "EE": [
+            "et_EE",
+            "ie_EE"
+        ],
+        "EG": [
+            "ar_EG"
+        ],
+        "EH": [
+            "ar_EH"
+        ],
+        "ER": [
+            "ar_ER",
+            "en_ER",
+            "ti_ER"
+        ],
+        "ES": [
+            "ast_ES",
+            "ca_ES",
+            "es_ES",
+            "eu_ES",
+            "gl_ES",
+            "oc_ES"
+        ],
+        "ET": [
+            "am_ET",
+            "om_ET",
+            "so_ET",
+            "ti_ET"
+        ],
+        "FI": [
+            "en_FI",
+            "fi_FI",
+            "se_FI",
+            "smn_FI",
+            "sv_FI"
+        ],
+        "FJ": [
+            "en_FJ"
+        ],
+        "FK": [
+            "en_FK"
+        ],
+        "FM": [
+            "en_FM"
+        ],
+        "FO": [
+            "fo_FO"
+        ],
+        "FR": [
+            "br_FR",
+            "ca_FR",
+            "fr_FR",
+            "gsw_FR",
+            "oc_FR"
+        ],
+        "GA": [
+            "fr_GA"
+        ],
+        "GB": [
+            "cy_GB",
+            "en_GB",
+            "ga_GB",
+            "gd_GB",
+            "kw_GB"
+        ],
+        "GD": [
+            "en_GD"
+        ],
+        "GE": [
+            "ka_GE",
+            "os_GE"
+        ],
+        "GF": [
+            "fr_GF"
+        ],
+        "GG": [
+            "en_GG"
+        ],
+        "GH": [
+            "ak_GH",
+            "ee_GH",
+            "en_GH",
+            "ff_Adlm_GH",
+            "ff_Latn_GH",
+            "gaa_GH",
+            "ha_GH"
+        ],
+        "GI": [
+            "en_GI"
+        ],
+        "GL": [
+            "da_GL",
+            "kl_GL"
+        ],
+        "GM": [
+            "en_GM",
+            "ff_Adlm_GM",
+            "ff_Latn_GM"
+        ],
+        "GN": [
+            "ff_Adlm_GN",
+            "ff_Latn_GN",
+            "fr_GN",
+            "nqo_GN"
+        ],
+        "GP": [
+            "fr_GP"
+        ],
+        "GQ": [
+            "es_GQ",
+            "fr_GQ",
+            "pt_GQ"
+        ],
+        "GR": [
+            "el_GR"
+        ],
+        "GT": [
+            "es_GT"
+        ],
+        "GU": [
+            "en_GU"
+        ],
+        "GW": [
+            "ff_Adlm_GW",
+            "ff_Latn_GW",
+            "pt_GW"
+        ],
+        "GY": [
+            "en_GY"
+        ],
+        "HK": [
+            "en_HK",
+            "yue_Hant_HK",
+            "zh_Hans_HK",
+            "zh_Hant_HK"
+        ],
+        "HN": [
+            "es_HN"
+        ],
+        "HR": [
+            "hr_HR"
+        ],
+        "HT": [
+            "fr_HT"
+        ],
+        "HU": [
+            "hu_HU"
+        ],
+        "IC": [
+            "es_IC"
+        ],
+        "ID": [
+            "en_ID",
+            "id_ID",
+            "jv_ID",
+            "ms_ID",
+            "su_Latn_ID"
+        ],
+        "IE": [
+            "en_IE",
+            "ga_IE"
+        ],
+        "IL": [
+            "ar_IL",
+            "en_IL",
+            "he_IL"
+        ],
+        "IM": [
+            "en_IM",
+            "gv_IM"
+        ],
+        "IN": [
+            "as_IN",
+            "bgc_IN",
+            "bho_IN",
+            "bn_IN",
+            "bo_IN",
+            "brx_IN",
+            "ccp_IN",
+            "doi_IN",
+            "en_IN",
+            "gu_IN",
+            "hi_IN",
+            "hi_Latn_IN",
+            "kn_IN",
+            "kok_Deva_IN",
+            "kok_Latn_IN",
+            "ks_Arab_IN",
+            "ks_Deva_IN",
+            "kxv_Deva_IN",
+            "kxv_Latn_IN",
+            "kxv_Orya_IN",
+            "kxv_Telu_IN",
+            "mai_IN",
+            "ml_IN",
+            "mni_Beng_IN",
+            "mr_IN",
+            "ne_IN",
+            "or_IN",
+            "pa_Guru_IN",
+            "raj_IN",
+            "sa_IN",
+            "sat_Olck_IN",
+            "sd_Deva_IN",
+            "ta_IN",
+            "te_IN",
+            "ur_IN",
+            "xnr_IN"
+        ],
+        "IO": [
+            "en_IO"
+        ],
+        "IQ": [
+            "ar_IQ",
+            "ckb_IQ",
+            "lrc_IQ",
+            "syr_IQ"
+        ],
+        "IR": [
+            "ckb_IR",
+            "fa_IR",
+            "lrc_IR",
+            "mzn_IR"
+        ],
+        "IS": [
+            "is_IS"
+        ],
+        "IT": [
+            "ca_IT",
+            "de_IT",
+            "fur_IT",
+            "it_IT",
+            "lij_IT",
+            "lmo_IT",
+            "sc_IT",
+            "vec_IT"
+        ],
+        "JE": [
+            "en_JE"
+        ],
+        "JM": [
+            "en_JM"
+        ],
+        "JO": [
+            "ar_JO"
+        ],
+        "JP": [
+            "ja_JP"
+        ],
+        "KE": [
+            "dav_KE",
+            "ebu_KE",
+            "en_KE",
+            "guz_KE",
+            "kam_KE",
+            "ki_KE",
+            "kln_KE",
+            "luo_KE",
+            "luy_KE",
+            "mas_KE",
+            "mer_KE",
+            "om_KE",
+            "saq_KE",
+            "so_KE",
+            "sw_KE",
+            "teo_KE"
+        ],
+        "KG": [
+            "ky_KG",
+            "ru_KG"
+        ],
+        "KH": [
+            "km_KH"
+        ],
+        "KI": [
+            "en_KI"
+        ],
+        "KM": [
+            "ar_KM",
+            "fr_KM"
+        ],
+        "KN": [
+            "en_KN"
+        ],
+        "KP": [
+            "ko_KP"
+        ],
+        "KR": [
+            "ko_KR"
+        ],
+        "KW": [
+            "ar_KW"
+        ],
+        "KY": [
+            "en_KY"
+        ],
+        "KZ": [
+            "kk_Cyrl_KZ",
+            "kk_KZ",
+            "ru_KZ"
+        ],
+        "LA": [
+            "lo_LA"
+        ],
+        "LB": [
+            "ar_LB"
+        ],
+        "LC": [
+            "en_LC"
+        ],
+        "LI": [
+            "de_LI",
+            "gsw_LI"
+        ],
+        "LK": [
+            "si_LK",
+            "ta_LK"
+        ],
+        "LR": [
+            "en_LR",
+            "ff_Adlm_LR",
+            "ff_Latn_LR",
+            "vai_Latn_LR",
+            "vai_Vaii_LR"
+        ],
+        "LS": [
+            "en_LS",
+            "st_LS"
+        ],
+        "LT": [
+            "lt_LT"
+        ],
+        "LU": [
+            "de_LU",
+            "fr_LU",
+            "lb_LU",
+            "pt_LU"
+        ],
+        "LV": [
+            "lv_LV"
+        ],
+        "LY": [
+            "ar_LY"
+        ],
+        "MA": [
+            "ar_MA",
+            "fr_MA",
+            "shi_Latn_MA",
+            "shi_Tfng_MA",
+            "tzm_MA",
+            "zgh_MA"
+        ],
+        "MC": [
+            "fr_MC"
+        ],
+        "MD": [
+            "ro_MD",
+            "ru_MD"
+        ],
+        "ME": [
+            "sr_Cyrl_ME",
+            "sr_Latn_ME"
+        ],
+        "MF": [
+            "fr_MF"
+        ],
+        "MG": [
+            "en_MG",
+            "fr_MG",
+            "mg_MG"
+        ],
+        "MH": [
+            "en_MH"
+        ],
+        "MK": [
+            "mk_MK",
+            "sq_MK"
+        ],
+        "ML": [
+            "bm_ML",
+            "fr_ML",
+            "khq_ML",
+            "ses_ML"
+        ],
+        "MM": [
+            "my_MM"
+        ],
+        "MN": [
+            "mn_MN"
+        ],
+        "MO": [
+            "en_MO",
+            "pt_MO",
+            "zh_Hans_MO",
+            "zh_Hant_MO"
+        ],
+        "MP": [
+            "en_MP"
+        ],
+        "MQ": [
+            "fr_MQ"
+        ],
+        "MR": [
+            "ar_MR",
+            "ff_Adlm_MR",
+            "ff_Latn_MR",
+            "fr_MR"
+        ],
+        "MS": [
+            "en_MS"
+        ],
+        "MT": [
+            "en_MT",
+            "mt_MT"
+        ],
+        "MU": [
+            "en_MU",
+            "fr_MU",
+            "mfe_MU"
+        ],
+        "MV": [
+            "en_MV"
+        ],
+        "MW": [
+            "en_MW"
+        ],
+        "MX": [
+            "es_MX"
+        ],
+        "MY": [
+            "en_MY",
+            "ms_MY",
+            "ta_MY",
+            "zh_Hans_MY",
+            "zh_Hant_MY"
+        ],
+        "MZ": [
+            "mgh_MZ",
+            "pt_MZ",
+            "seh_MZ",
+            "vmw_MZ"
+        ],
+        "NA": [
+            "af_NA",
+            "en_NA",
+            "naq_NA"
+        ],
+        "NC": [
+            "fr_NC"
+        ],
+        "NE": [
+            "dje_NE",
+            "ff_Adlm_NE",
+            "ff_Latn_NE",
+            "fr_NE",
+            "ha_NE",
+            "twq_NE"
+        ],
+        "NF": [
+            "en_NF"
+        ],
+        "NG": [
+            "en_NG",
+            "ff_Adlm_NG",
+            "ff_Latn_NG",
+            "ha_NG",
+            "ig_NG",
+            "pcm_NG",
+            "yo_NG"
+        ],
+        "NI": [
+            "es_NI"
+        ],
+        "NL": [
+            "en_NL",
+            "fy_NL",
+            "nds_NL",
+            "nl_NL"
+        ],
+        "NO": [
+            "nb_NO",
+            "nn_NO",
+            "se_NO"
+        ],
+        "NP": [
+            "ne_NP"
+        ],
+        "NR": [
+            "en_NR"
+        ],
+        "NU": [
+            "en_NU"
+        ],
+        "NZ": [
+            "en_NZ",
+            "mi_NZ"
+        ],
+        "OM": [
+            "ar_OM"
+        ],
+        "PA": [
+            "es_PA"
+        ],
+        "PE": [
+            "es_PE",
+            "qu_PE"
+        ],
+        "PF": [
+            "fr_PF"
+        ],
+        "PG": [
+            "en_PG"
+        ],
+        "PH": [
+            "ceb_PH",
+            "en_PH",
+            "es_PH",
+            "fil_PH"
+        ],
+        "PK": [
+            "en_PK",
+            "pa_Arab_PK",
+            "ps_PK",
+            "sd_Arab_PK",
+            "ur_PK"
+        ],
+        "PL": [
+            "pl_PL",
+            "prg_PL",
+            "szl_PL"
+        ],
+        "PM": [
+            "fr_PM"
+        ],
+        "PN": [
+            "en_PN"
+        ],
+        "PR": [
+            "en_PR",
+            "es_PR"
+        ],
+        "PS": [
+            "ar_PS"
+        ],
+        "PT": [
+            "pt_PT"
+        ],
+        "PW": [
+            "en_PW"
+        ],
+        "PY": [
+            "es_PY"
+        ],
+        "QA": [
+            "ar_QA"
+        ],
+        "RE": [
+            "fr_RE"
+        ],
+        "RO": [
+            "ro_RO"
+        ],
+        "RS": [
+            "sr_Cyrl_RS",
+            "sr_Latn_RS"
+        ],
+        "RU": [
+            "ce_RU",
+            "cv_RU",
+            "os_RU",
+            "ru_RU",
+            "sah_RU",
+            "tt_RU"
+        ],
+        "RW": [
+            "en_RW",
+            "fr_RW",
+            "rw_RW"
+        ],
+        "SA": [
+            "ar_SA"
+        ],
+        "SB": [
+            "en_SB"
+        ],
+        "SC": [
+            "en_SC",
+            "fr_SC"
+        ],
+        "SD": [
+            "ar_SD",
+            "en_SD"
+        ],
+        "SE": [
+            "en_SE",
+            "se_SE",
+            "sv_SE"
+        ],
+        "SG": [
+            "en_SG",
+            "ms_SG",
+            "ta_SG",
+            "zh_Hans_SG"
+        ],
+        "SH": [
+            "en_SH"
+        ],
+        "SI": [
+            "en_SI",
+            "sl_SI"
+        ],
+        "SJ": [
+            "nb_SJ"
+        ],
+        "SK": [
+            "sk_SK"
+        ],
+        "SL": [
+            "en_SL",
+            "ff_Adlm_SL",
+            "ff_Latn_SL"
+        ],
+        "SM": [
+            "it_SM"
+        ],
+        "SN": [
+            "dyo_SN",
+            "ff_Adlm_SN",
+            "ff_Latn_SN",
+            "fr_SN",
+            "wo_SN"
+        ],
+        "SO": [
+            "ar_SO",
+            "so_SO"
+        ],
+        "SR": [
+            "nl_SR"
+        ],
+        "SS": [
+            "ar_SS",
+            "en_SS",
+            "nus_SS"
+        ],
+        "ST": [
+            "pt_ST"
+        ],
+        "SV": [
+            "es_SV"
+        ],
+        "SX": [
+            "en_SX",
+            "nl_SX"
+        ],
+        "SY": [
+            "ar_SY",
+            "fr_SY",
+            "syr_SY"
+        ],
+        "SZ": [
+            "en_SZ"
+        ],
+        "TC": [
+            "en_TC"
+        ],
+        "TD": [
+            "ar_TD",
+            "fr_TD"
+        ],
+        "TG": [
+            "ee_TG",
+            "fr_TG"
+        ],
+        "TH": [
+            "th_TH"
+        ],
+        "TJ": [
+            "tg_TJ"
+        ],
+        "TK": [
+            "en_TK"
+        ],
+        "TL": [
+            "pt_TL"
+        ],
+        "TM": [
+            "tk_TM"
+        ],
+        "TN": [
+            "ar_TN",
+            "fr_TN"
+        ],
+        "TO": [
+            "en_TO",
+            "to_TO"
+        ],
+        "TR": [
+            "ku_TR",
+            "tr_TR"
+        ],
+        "TT": [
+            "en_TT"
+        ],
+        "TV": [
+            "en_TV"
+        ],
+        "TW": [
+            "zh_Hant_TW"
+        ],
+        "TZ": [
+            "asa_TZ",
+            "bez_TZ",
+            "en_TZ",
+            "jmc_TZ",
+            "kde_TZ",
+            "ksb_TZ",
+            "lag_TZ",
+            "mas_TZ",
+            "rof_TZ",
+            "rwk_TZ",
+            "sbp_TZ",
+            "sw_TZ",
+            "vun_TZ"
+        ],
+        "UA": [
+            "ru_UA",
+            "uk_UA",
+            "yi_UA"
+        ],
+        "UG": [
+            "cgg_UG",
+            "en_UG",
+            "lg_UG",
+            "nyn_UG",
+            "sw_UG",
+            "teo_UG",
+            "xog_UG"
+        ],
+        "UM": [
+            "en_UM"
+        ],
+        "US": [
+            "chr_US",
+            "en_US",
+            "en_US_POSIX",
+            "es_US",
+            "haw_US",
+            "lkt_US"
+        ],
+        "UY": [
+            "es_UY"
+        ],
+        "UZ": [
+            "uz_Cyrl_UZ",
+            "uz_Latn_UZ"
+        ],
+        "VA": [
+            "it_VA"
+        ],
+        "VC": [
+            "en_VC"
+        ],
+        "VE": [
+            "es_VE",
+            "yrl_VE"
+        ],
+        "VG": [
+            "en_VG"
+        ],
+        "VI": [
+            "en_VI"
+        ],
+        "VN": [
+            "vi_VN"
+        ],
+        "VU": [
+            "en_VU",
+            "fr_VU"
+        ],
+        "WF": [
+            "fr_WF"
+        ],
+        "WS": [
+            "en_WS"
+        ],
+        "XK": [
+            "sq_XK",
+            "sr_Cyrl_XK",
+            "sr_Latn_XK"
+        ],
+        "YE": [
+            "ar_YE"
+        ],
+        "YT": [
+            "fr_YT"
+        ],
+        "ZA": [
+            "af_ZA",
+            "en_ZA",
+            "nso_ZA",
+            "st_ZA",
+            "tn_ZA",
+            "xh_ZA",
+            "zu_ZA"
+        ],
+        "ZM": [
+            "bem_ZM",
+            "en_ZM"
+        ],
+        "ZW": [
+            "en_ZW",
+            "nd_ZW",
+            "sn_ZW"
+        ]
+    }
 }

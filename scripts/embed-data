@@ -9,7 +9,8 @@ port decodes the JSON itself, as PHP's json_decode does.
 
 --resources is the `resources` folder of the pinned rinvex/countries release; the default is the
 one Composer installed for the conformance oracle (`conformance/generate.sh` installs it).
---fixtures is the oracle's output; the timezone and locale table is captured from it, because PHP
+--fixtures is the oracle's output; the time zone and locale tables are captured from it,
+because PHP
 computes both from the runtime (ICU and tzdata) rather than from the package. So regenerate the
 fixtures in the pinned image first (see parity.toml), then run this script and commit the bundles.
 """
@@ -62,16 +63,18 @@ def resource_bundle(resources: Path, folder: str) -> dict:
     return bundle
 
 
-def timezone_locale_table(fixtures: Path) -> dict:
-    """Per country, what PHP's getTimezones() and getLocales() returned in the pinned image."""
+def runtime_lists(fixtures: Path) -> dict:
+    """What PHP's getTimezones() returned per country in the pinned image, and what getLocales()
+    returned per region: ICU also has locales for UN M49 regions such as `001`."""
     manifest = json.loads((fixtures / "manifest.json").read_text("utf-8"))
-    timezones, locales = {}, {}
+    design = json.loads((fixtures / "timezones_locales.json").read_text("utf-8"))
+    timezones = {}
     with (fixtures / "getters_country.jsonl").open("r", encoding="utf-8") as sweep:
         for line in sweep:
             row = json.loads(line)
-            getters = row["getters"]
-            timezones[row["code"]] = getters["getTimezones"]["value"]
-            locales[row["code"]] = getters["getLocales"]["value"]
+            timezones[row["code"]] = row["getters"]["getTimezones"]["value"]
+    # Locales without a region, such as `en`, never match an alpha-2 code.
+    locales = {region: found for region, found in design["locales_by_region"].items() if region}
     return {
         "provenance": {
             key: manifest[key]
@@ -90,7 +93,7 @@ def main() -> None:
 
     for folder, name in FOLDERS.items():
         write_bundle(name, resource_bundle(args.resources, folder))
-    write_bundle("timezones_locales", timezone_locale_table(args.fixtures))
+    write_bundle("timezones_locales", runtime_lists(args.fixtures))
 
 
 if __name__ == "__main__":

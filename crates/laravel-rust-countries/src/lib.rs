@@ -46,7 +46,18 @@ mod rules;
 
 pub use crate::rules::{CountryRule, CurrencyRule, INVALID_COUNTRY_MESSAGE, INVALID_CURRENCY_MESSAGE};
 
-#[cfg(doctest)]
+// The README and the guides live in the repository, and their code blocks run as doctests, so
+// they can't go stale. The guides call the methods of every feature, so they run only when all
+// six are on.
+#[cfg(all(
+    doctest,
+    feature = "divisions",
+    feature = "flags",
+    feature = "geodata",
+    feature = "translations",
+    feature = "timezones",
+    feature = "locales"
+))]
 #[doc = include_str!("../../../README.md")]
 #[doc = include_str!("../../../docs/index.md")]
 #[doc = include_str!("../../../docs/getting-started.md")]
