@@ -47,6 +47,7 @@ mod rules;
 pub use crate::rules::{CountryRule, CurrencyRule, INVALID_COUNTRY_MESSAGE, INVALID_CURRENCY_MESSAGE};
 
 #[cfg(doctest)]
+#[doc = include_str!("../../../README.md")]
 #[doc = include_str!("../../../docs/index.md")]
 #[doc = include_str!("../../../docs/getting-started.md")]
 #[doc = include_str!("../../../docs/migrating-from-php.md")]

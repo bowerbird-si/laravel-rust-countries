@@ -51,3 +51,9 @@ pub use crate::where_eval::{WhereKey, WhereOp};
 
 // The public API uses this crate's map type, so callers don't have to depend on it themselves.
 pub use indexmap;
+
+// The README's example runs as a doctest, so it can't go stale.
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+#[allow(dead_code)]
+pub struct __Readme;
