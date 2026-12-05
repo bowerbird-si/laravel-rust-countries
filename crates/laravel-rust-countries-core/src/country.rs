@@ -125,8 +125,9 @@ impl Country {
     }
 
     /// `get("{$head}.{$code}.{$tail}")` as `getNativeName()`, `getLanguage()` and `getCurrency()`
-    /// build it: the code's case folded as PHP folds it, then the segments of `tail`. As in
-    /// `Country::get()`, a literal top-level key with the whole path wins over the walk.
+    /// build it. PHP interpolates the code into a dotted path, so a code with dots in it is
+    /// walked too. As in `Country::get()`, a literal top-level key with the whole path wins
+    /// over the walk.
     fn get_folded(&self, head: &str, code: &str, fold: Fold, tail: &[&str]) -> Option<&Value> {
         if self.has_dotted_literal_key()
             && let Some(literal) = self.attributes.get(&folded_path(head, code, fold, tail))
@@ -134,7 +135,7 @@ impl Country {
             return Some(literal);
         }
         self.walk_only(head.split('.'))
-            .and_then(|map| folded_entry(map, code, fold))
+            .and_then(|map| walk_folded(map, code, fold))
             .and_then(|entry| {
                 tail.iter()
                     .try_fold(entry, |value, segment| lookup(value, array_key(segment)))
@@ -592,11 +593,27 @@ impl Country {
     /// here; this returns the flat `calling_code` attribute instead.
     #[must_use]
     pub fn calling_code(&self) -> Option<&str> {
-        if let Some(code) = self.first_string_at("dialling.calling_code") {
-            return Some(code);
+        match self.current_entry("dialling.calling_code") {
+            // `current()` throws a TypeError on anything but an array: no fallback either.
+            None => None,
+            Some(Value::String(code)) if !is_falsy(Some(code)) => Some(code),
+            // A truthy value of another type makes PHP's typed getter throw: no fallback.
+            Some(value) if !is_falsy_value(value) => None,
+            Some(_) => self.flat_calling_code(),
         }
-        // `current(get('calling_code', []))`: on the short list's shape the attribute is the
-        // code itself.
+    }
+
+    /// `current(get($key, []))`: the first entry of the attribute, an empty list for an attribute
+    /// that is missing or empty. `None` when the attribute is `null` or a scalar, which PHP's
+    /// `current()` can't read.
+    fn current_entry(&self, key: &str) -> Option<&Value> {
+        self.current_source(key)
+            .map(|list| first_entry(list).unwrap_or(&EMPTY_ARRAY))
+    }
+
+    /// `current(get('calling_code', [])) ?: null`. On the short list's shape the attribute is
+    /// the code itself, where PHP throws a `TypeError`: the port returns the code.
+    fn flat_calling_code(&self) -> Option<&str> {
         match self.get("calling_code") {
             Some(Value::String(s)) => (!is_falsy(Some(s))).then_some(s.as_str()),
             Some(list @ (Value::Array(_) | Value::Object(_))) => first_entry(list)
@@ -854,7 +871,9 @@ impl Country {
 
     /// The ICU locale identifiers of the country, such as `ar_EG`.
     ///
-    /// Mirrors `Country::getLocales()`, under the same rules as [`Country::timezones`].
+    /// Mirrors `Country::getLocales()`. PHP compares the attribute with each locale's region,
+    /// exactly: a country's two letters match, and so does a UN M49 region such as `001`. The
+    /// lists are those of the pinned conformance runtime (`conformance/fixtures/manifest.json`).
     #[cfg(feature = "locales")]
     #[must_use]
     pub fn locales(&self) -> Option<&'static [String]> {
@@ -882,12 +901,31 @@ fn code_or_empty(code: Option<&str>) -> &str {
     code.filter(|code| !is_falsy(Some(code))).unwrap_or("")
 }
 
-/// The entry named `code` in a map, after PHP's `mb_strtolower` or `mb_strtoupper`.
-fn folded_entry<'v>(map: &'v Value, code: &str, fold: Fold) -> Option<&'v Value> {
-    let Value::Object(map) = map else {
-        return None;
+/// Walk the segments of the code through `map`, each looked up with PHP's case folding. A code
+/// that isn't ASCII is folded as a whole first, which keeps a word's final sigma.
+fn walk_folded<'v>(map: &'v Value, code: &str, fold: Fold) -> Option<&'v Value> {
+    if code.is_ascii() {
+        return code
+            .split('.')
+            .try_fold(map, |value, segment| folded_entry(value, segment, fold));
+    }
+    let folded = match fold {
+        Fold::Lower => code.to_lowercase(),
+        Fold::Upper => code.to_uppercase(),
     };
-    folded_in(map.iter().map(|(name, value)| (name.as_str(), value)), code, fold)
+    folded
+        .split('.')
+        .try_fold(map, |value, segment| folded_entry(value, segment, fold))
+}
+
+/// The entry named `code` in a map or a list, after PHP's `mb_strtolower` or `mb_strtoupper`.
+fn folded_entry<'v>(map: &'v Value, code: &str, fold: Fold) -> Option<&'v Value> {
+    match map {
+        Value::Object(map) => folded_in(map.iter().map(|(name, value)| (name.as_str(), value)), code, fold),
+        // A list has int keys only: a numeric segment is an index, as in array_key_exists().
+        Value::Array(_) => lookup(map, array_key(code)),
+        _ => None,
+    }
 }
 
 /// A path with a folded code in the middle, such as `name.native.eng.common`.
@@ -942,7 +980,7 @@ fn is_empty_array(value: &Value) -> bool {
     }
 }
 
-#[cfg(any(feature = "timezones", feature = "locales"))]
+#[cfg(feature = "timezones")]
 /// A code as PHP's `DateTimeZone::listIdentifiers(PER_COUNTRY, $code)` matches it: exactly two
 /// upper-case ASCII letters.
 fn is_region_code(code: &str) -> bool {

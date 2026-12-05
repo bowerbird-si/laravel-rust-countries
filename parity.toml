@@ -25,7 +25,7 @@ outputs = ["conformance/fixtures"]
 
 [fixtures]
 # The counting rule is in conformance/README.md.
-count = 6665
+count = 7250
 source = "self"
 
 [parity]
@@ -253,6 +253,7 @@ tests = [
     "crates/laravel-rust-countries-core/tests/conformance.rs::lookups_by_code_match_php",
     "conformance/fixtures/country.json#country-native-name-ch-deu",
     "conformance/fixtures/country.json#country-native-name-literal-dotted-key",
+    "conformance/fixtures/country.json#country-native-name-dotted-code",
 ]
 
 [[ability]]
@@ -332,6 +333,7 @@ tests = [
     "conformance/fixtures/country.json#country-currency-eg-lower",
     "conformance/fixtures/country.json#country-currency-named-second-of-two",
     "conformance/fixtures/country.json#country-currency-literal-dotted-key",
+    "conformance/fixtures/country.json#country-currency-dotted-code",
 ]
 core = true
 
@@ -381,6 +383,8 @@ tests = [
     "conformance/fixtures/country.json#country-language-ch-fra",
     "conformance/fixtures/country.json#country-language-final-sigma",
     "conformance/fixtures/country.json#country-language-literal-dotted-key",
+    "conformance/fixtures/country.json#country-language-dotted-code",
+    "conformance/fixtures/country.json#country-language-dotted-code-int",
 ]
 
 [[ability]]
@@ -614,6 +618,9 @@ status = "covered"
 tests = [
     "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
     "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+    "crates/laravel-rust-countries-core/tests/conformance.rs::lookups_by_code_match_php",
+    "conformance/fixtures/country.json#country-calling-code-truthy-int-first",
+    "conformance/fixtures/country.json#country-calling-code-falsy-first",
 ]
 core = true
 

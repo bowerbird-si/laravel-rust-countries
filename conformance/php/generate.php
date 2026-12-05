@@ -62,9 +62,13 @@ function j(mixed $value, int $flags = 0): string
     );
 }
 
+/** The files this run wrote, to count their cases and to delete anything left over. */
+$written = [];
+
 function writeJson(string $name, mixed $data): void
 {
     file_put_contents(dirname(__DIR__) . "/fixtures/{$name}", j($data, JSON_PRETTY_PRINT) . "\n");
+    $GLOBALS['written'][] = $name;
 }
 
 /** One case per line: stable, diffable and greppable by case id. */
@@ -75,6 +79,7 @@ function writeJsonl(string $name, iterable $rows): void
         $text .= j($row) . "\n";
     }
     file_put_contents(dirname(__DIR__) . "/fixtures/{$name}", $text);
+    $GLOBALS['written'][] = $name;
 }
 
 /**
@@ -398,6 +403,8 @@ $matrixValues = [
     ['a' => 1, 'b' => 2, 'c' => 3], ['c' => 3, 'b' => 2, 'a' => 1],
     // Int keys that don't start at 0 stay an object in JSON, with their order.
     ['1' => 'b', '0' => 'a'], ['2' => 1],
+    // Floats an int loses precision against: PHP compares an int with a float as a float.
+    9007199254740992.0, (float) PHP_INT_MAX, 4503599627370496.0, -(2.0 ** 63),
 ];
 $operators = ['=', '==', '!=', '<>', '<', '>', '<=', '>=', '===', '!==', 'unknown'];
 $matrix = [];
@@ -501,6 +508,24 @@ $literalCurrency = $modified('eg', ['currency.USD' => ['iso_4217_code' => 'USD',
 $literalCurrencyOtherCase = $modified('eg', ['currency.usd' => ['lower-case-literal']]);
 $finalSigma = $modified('be', ['languages' => ['fra' => 'fallback', 'ας' => 'final sigma', 'σ' => 'medial sigma', 'οδος' => 'street']]);
 $tldMap = $modified('be', ['tld' => ['first' => '.test']]);
+$dottedLanguage = $modified('be', ['languages' => ['first' => 'fallback', 'alt' => ['name' => 'path'], 'alt.name' => 'literal']]);
+$dottedLanguageInt = $modified('be', ['languages' => ['eng' => ['x' => 1], 'eng.x' => 'flat']]);
+$dottedLanguageScalar = $modified('be', ['languages' => ['eng' => 'plain', 'eng.x' => 'flat']]);
+$dottedLanguageTopLiteral = $modified('be', [
+    'languages' => ['first' => 'fallback', 'alt' => ['name' => 'path'], 'alt.name' => 'literal'],
+    'languages.alt.name' => 'top-literal',
+]);
+$dottedNative = $modified('be', ['name.native' => [
+    'deu' => ['common' => ['deep' => 'nested'], 'deu.common' => 'flat'],
+    'deu.common' => 'literal',
+]]);
+$dottedCurrency = $modified('eg', ['currency' => ['EGP' => ['iso_4217_code' => 'EGP', 'EGP.x' => 'flat'], 'EGP.x' => 'other']]);
+$dottedCurrencyArray = $modified('eg', ['currency' => ['EGP' => ['iso_4217_code' => ['deep' => 'd']]]]);
+$callingCodeIntFirst = $modified('be', ['dialling.calling_code' => [123], 'calling_code' => ['flat']]);
+$callingCodeFalsyFirst = $modified('be', ['dialling.calling_code' => ['0'], 'calling_code' => ['flat']]);
+$callingCodeNullDialling = $modified('be', ['dialling.calling_code' => null]);
+$callingCodeStringFlat = $modified('be', ['dialling.calling_code' => [], 'calling_code' => '20']);
+$callingCodeBoolFirst = $modified('be', ['dialling.calling_code' => [true]]);
 $byCode = [
     'native-name-eg-ara' => fn () => $egCountry->getNativeName('ara'),
     'native-name-eg-upper' => fn () => $egCountry->getNativeName('ARA'),
@@ -549,6 +574,22 @@ $byCode = [
     ],
     // A list getter on a map the application set itself: PHP returns the map.
     'tld-on-a-map' => fn () => [$tldMap->getTld(), $tldMap->getTlds()],
+    // PHP interpolates the code into a dotted path, so a code with dots in it walks on.
+    'language-dotted-code' => fn () => [
+        $dottedLanguage->getLanguage('ALT.NAME'), $dottedLanguageTopLiteral->getLanguage('ALT.NAME'),
+        $dottedLanguageScalar->getLanguage('ENG.X'),
+    ],
+    'language-dotted-code-int' => fn () => $dottedLanguageInt->getLanguage('ENG.X'),
+    'native-name-dotted-code' => fn () => $dottedNative->getNativeName('DEU.COMMON'),
+    'currency-dotted-code' => fn () => [
+        $dottedCurrency->getCurrency('EGP.X'), $dottedCurrencyArray->getCurrency('EGP.ISO_4217_CODE'),
+    ],
+    // `current(get('dialling.calling_code', [])) ?: ...`: a truthy value of another type throws.
+    'calling-code-truthy-int-first' => fn () => $callingCodeIntFirst->getCallingCode(),
+    'calling-code-falsy-first' => fn () => $callingCodeFalsyFirst->getCallingCode(),
+    'calling-code-null-dialling' => fn () => $callingCodeNullDialling->getCallingCode(),
+    'calling-code-string-flat' => fn () => $callingCodeStringFlat->getCallingCode(),
+    'calling-code-bool-first' => fn () => $callingCodeBoolFirst->getCallingCode(),
 ];
 foreach ($byCode as $id => $call) {
     $country['by_code'][] = ['id' => "country-{$id}", 'result' => outcome($call, mayFail: true)];
@@ -702,12 +743,19 @@ writeJson('validation.json', $validation);
 // ---------------------------------------------------------------------------
 $design = [];
 $caseCount = 0;
+// A file from an earlier run that this run didn't write is stale: it isn't a result of this oracle.
 foreach (glob($outDir . '/*') as $path) {
     $name = basename($path);
+    if (! in_array($name, [...$written, ...WITHOUT_CASES, 'manifest.json'], true)) {
+        unlink($path);
+    }
+}
+
+foreach ($written as $name) {
     if (in_array($name, WITHOUT_CASES, true)) {
         continue;
     }
-    $text = file_get_contents($path);
+    $text = file_get_contents("{$outDir}/{$name}");
     if (str_contains($text, '"kind": "design"')) {
         $design[] = $name;
         continue;

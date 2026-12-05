@@ -726,6 +726,60 @@ fn lookups_by_code_match_php() {
                 let c = modified("be", &[("tld", json!({"first": ".test"}))]);
                 json!([text(c.tld()), list(c.tlds())])
             }
+            // PHP interpolates the code into a dotted path, so a code with dots in it walks on.
+            "country-language-dotted-code" => {
+                let dotted = json!({"first": "fallback", "alt": {"name": "path"}, "alt.name": "literal"});
+                let walked = modified("be", &[("languages", dotted.clone())]);
+                let literal = modified("be", &[("languages", dotted), ("languages.alt.name", json!("top-literal"))]);
+                let scalar = modified("be", &[("languages", json!({"eng": "plain", "eng.x": "flat"}))]);
+                json!([
+                    text(walked.language(Some("ALT.NAME"))),
+                    text(literal.language(Some("ALT.NAME"))),
+                    text(scalar.language(Some("ENG.X"))),
+                ])
+            }
+            "country-language-dotted-code-int" => {
+                text(modified("be", &[("languages", json!({"eng": {"x": 1}, "eng.x": "flat"}))])
+                    .language(Some("ENG.X")))
+            }
+            "country-native-name-dotted-code" => text(
+                modified(
+                    "be",
+                    &[(
+                        "name.native",
+                        json!({"deu": {"common": {"deep": "nested"}, "deu.common": "flat"}, "deu.common": "literal"}),
+                    )],
+                )
+                .native_name(Some("DEU.COMMON")),
+            ),
+            "country-currency-dotted-code" => json!([
+                map(modified(
+                    "eg",
+                    &[("currency", json!({"EGP": {"iso_4217_code": "EGP", "EGP.x": "flat"}, "EGP.x": "other"}))],
+                )
+                .currency(Some("EGP.X"))),
+                map(modified("eg", &[("currency", json!({"EGP": {"iso_4217_code": {"deep": "d"}}}))])
+                    .currency(Some("EGP.ISO_4217_CODE"))),
+            ]),
+            // A truthy value of another type makes PHP throw: the getter doesn't fall back.
+            "country-calling-code-truthy-int-first" => text(
+                modified("be", &[("dialling.calling_code", json!([123])), ("calling_code", json!(["flat"]))])
+                    .calling_code(),
+            ),
+            "country-calling-code-falsy-first" => text(
+                modified("be", &[("dialling.calling_code", json!(["0"])), ("calling_code", json!(["flat"]))])
+                    .calling_code(),
+            ),
+            "country-calling-code-null-dialling" => {
+                text(modified("be", &[("dialling.calling_code", Value::Null)]).calling_code())
+            }
+            "country-calling-code-string-flat" => text(
+                modified("be", &[("dialling.calling_code", json!([])), ("calling_code", json!("20"))])
+                    .calling_code(),
+            ),
+            "country-calling-code-bool-first" => {
+                text(modified("be", &[("dialling.calling_code", json!([true]))]).calling_code())
+            }
             other => panic!("no lookup for {other}"),
         };
         if id == "country-tld-on-a-map" {
@@ -733,6 +787,10 @@ fn lookups_by_code_match_php() {
             // the map: a documented difference, the getter is typed for a list.
             assert_eq!(actual[0], expected["value"][0], "{id}");
             assert!(actual[1].is_null(), "{id}");
+        } else if id == "country-calling-code-string-flat" {
+            // The flat attribute holds the code itself, where PHP's `current()` throws. The port
+            // returns the code, its documented repair for the short list's shape.
+            assert_eq!(actual, json!("20"), "{id}: PHP threw {}", expected["error"]);
         } else if id == "country-calling-code-shortlist-shape" {
             assert_eq!(
                 actual,

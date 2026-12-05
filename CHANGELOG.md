@@ -18,4 +18,4 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
   to Laravel for Rust, as `CountryRule` and `CurrencyRule`.
 - Conformance fixtures that the PHP package and Laravel's validator generate, and tests that compare
   the port with them: every getter of every country, 61 `where` cases, and PHP's comparison operators on
-  4,900 pairs of values.
+  5,476 pairs of values.

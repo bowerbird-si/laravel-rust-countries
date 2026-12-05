@@ -76,10 +76,11 @@ The error messages are PHP's, word for word.
 ## Country methods
 
 Getters drop the `get` prefix and use snake case. Every getter returns an `Option`, except
-`translations()`, which returns a sorted map: `None` where PHP returns `null`, and where PHP would throw
-a `TypeError` on the data (see [Differences](#differences)). Strings are `Option<&str>`, booleans
-`Option<bool>`, whole numbers `Option<i64>`; lists are `Option<&[serde_json::Value]>` and maps
-`Option<&serde_json::Map<String, serde_json::Value>>`, borrowed from the country.
+`translations()` and `translation()`, which build and return an owned map. The `Option` is `None` where
+PHP returns `null`, and where PHP would throw a `TypeError` on the data (see [Differences](#differences)).
+Strings are `Option<&str>`, booleans `Option<bool>`, whole numbers `Option<i64>`; lists are
+`Option<&[serde_json::Value]>` and maps `Option<&serde_json::Map<String, serde_json::Value>>`, borrowed
+from the country.
 
 Where PHP takes an optional language or currency code, Rust takes an `Option<&str>`. `None` gives the
 first entry, as PHP does without an argument.
@@ -131,8 +132,8 @@ first entry, as PHP does without an argument.
 The README's [Differences from PHP](https://github.com/bowerbird-si/laravel-rust-countries#differences-from-php)
 gives each one in full. In short:
 
-- A code is only a lookup key. PHP builds a file path from it, so `country('../translations/eg')` reads
-  another file; here that is an unknown code.
+- A code is only a lookup key. PHP builds a file path from it, so `country('../translations/eg', false)`
+  reads another file; here that is an unknown code.
 - Where PHP throws a `TypeError` on the data, the getter returns a value or `None`: `area()` is a float, so
   Monaco, the US Minor Outlying Islands and Vatican City have an area; `edgar()`, `itu()`, `fifa()`,
   `marc()` and `international_prefix()` give `None` where the data holds `0`; Kosovo's

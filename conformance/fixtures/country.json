@@ -1442,6 +1442,88 @@
                     }
                 ]
             }
+        },
+        {
+            "id": "country-language-dotted-code",
+            "result": {
+                "ok": true,
+                "value": [
+                    "path",
+                    "top-literal",
+                    "plain"
+                ]
+            }
+        },
+        {
+            "id": "country-language-dotted-code-int",
+            "result": {
+                "ok": false,
+                "error": "TypeError",
+                "message": "Rinvex\\Country\\Country::getLanguage(): Return value must be of type ?string, int returned"
+            }
+        },
+        {
+            "id": "country-native-name-dotted-code",
+            "result": {
+                "ok": false,
+                "error": "TypeError",
+                "message": "Rinvex\\Country\\Country::getNativeName(): Return value must be of type ?string, array returned"
+            }
+        },
+        {
+            "id": "country-currency-dotted-code",
+            "result": {
+                "ok": true,
+                "value": [
+                    {
+                        "iso_4217_code": "EGP",
+                        "EGP.x": "flat"
+                    },
+                    {
+                        "iso_4217_code": {
+                            "deep": "d"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "id": "country-calling-code-truthy-int-first",
+            "result": {
+                "ok": false,
+                "error": "TypeError",
+                "message": "Rinvex\\Country\\Country::getCallingCode(): Return value must be of type ?string, int returned"
+            }
+        },
+        {
+            "id": "country-calling-code-falsy-first",
+            "result": {
+                "ok": true,
+                "value": "flat"
+            }
+        },
+        {
+            "id": "country-calling-code-null-dialling",
+            "result": {
+                "ok": true,
+                "value": null
+            }
+        },
+        {
+            "id": "country-calling-code-string-flat",
+            "result": {
+                "ok": false,
+                "error": "TypeError",
+                "message": "current(): Argument #1 ($array) must be of type array, string given"
+            }
+        },
+        {
+            "id": "country-calling-code-bool-first",
+            "result": {
+                "ok": false,
+                "error": "TypeError",
+                "message": "Rinvex\\Country\\Country::getCallingCode(): Return value must be of type ?string, true returned"
+            }
         }
     ],
     "translations": [
@@ -2373,7 +2455,7 @@
                     "en_001",
                     "eo_001",
                     "ia_001",
-                    "yi_001"
+                    "tok_001"
                 ]
             },
             "flag": null,

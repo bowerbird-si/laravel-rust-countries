@@ -41,11 +41,12 @@ fn main() -> Result<(), CountryError> {
 }
 ```
 
-Every getter returns an `Option`, except `translations()`, which builds a sorted map. The `Option` is
-`None` where PHP returns `null`, and also where the data holds a value of another type than the getter's,
-where PHP throws a `TypeError` (see [Migrating from PHP](migrating-from-php.md#differences)). Getters
-that take a language or currency code, such as `language` and `currency`, take an `Option<&str>`; `None`
-gives the first entry, as PHP does without an argument.
+Every getter returns an `Option`, except `translations()` and `translation()`, which build a map. The
+`Option` is `None` where PHP returns `null`, and also where the data holds a value of another type than
+the getter's, where PHP throws a `TypeError` (see
+[Migrating from PHP](migrating-from-php.md#differences)). Getters that take a language or currency
+code, such as `language` and `currency`, take an `Option<&str>`; `None` gives the first entry, as PHP
+does without an argument.
 
 Lists and maps come back as `serde_json` values, borrowed from the data:
 

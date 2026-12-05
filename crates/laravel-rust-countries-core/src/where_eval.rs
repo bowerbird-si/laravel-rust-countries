@@ -418,27 +418,10 @@ fn num_cmp(a: Num, b: Num) -> Ordering {
     }
 }
 
-/// PHP turns the float into an int when that is exact, so no precision is lost, and compares as
-/// floats otherwise.
+/// PHP compares an int with a float as floats, so an int beyond 2^53 equals the float it rounds to.
 fn int_float_cmp(int: i64, float: f64) -> Ordering {
-    const MAX_EXCLUSIVE: f64 = 9_223_372_036_854_775_808.0;
-    const MIN: f64 = -9_223_372_036_854_775_808.0;
-    if (MIN..MAX_EXCLUSIVE).contains(&float) {
-        let truncated = float as i64;
-        let ordering = int.cmp(&truncated);
-        if ordering != Ordering::Equal {
-            return ordering;
-        }
-        // Same integer part: the fraction decides.
-        return if float > truncated as f64 {
-            Ordering::Less
-        } else if float < truncated as f64 {
-            Ordering::Greater
-        } else {
-            Ordering::Equal
-        };
-    }
-    (int as f64).partial_cmp(&float).unwrap_or(Ordering::Greater)
+    // A NaN orders as equal, as PHP's subtraction-based comparison leaves it.
+    (int as f64).partial_cmp(&float).unwrap_or(Ordering::Equal)
 }
 
 /// PHP's `(string) $float` with the default precision of 14.
