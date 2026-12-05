@@ -1,38 +1,41 @@
-//! PHP-compatible dot-notation lookup and `where` comparison semantics.
+//! PHP's dot-notation lookup and comparison semantics, as `CountryLoader::where()` uses them.
 //!
-//! Mirrors `CountryLoader::where()`, `CountryLoader::operatorForWhere()`,
-//! `CountryLoader::get()`, `CountryLoader::pluck()`, and `CountryLoader::collapse()`.
+//! Mirrors `CountryLoader::get()`, `pluck()`, `collapse()` and `operatorForWhere()`. PHP 8's loose
+//! comparison has rules of its own: a numeric string compares as a number, anything else as text.
+//! They are implemented here and checked against `conformance/fixtures/comparison.jsonl`.
+
+use std::borrow::Cow;
+use std::cmp::Ordering;
 
 use serde_json::Value;
 
-/// Comparison operator for [`crate::where_countries`].
+/// A comparison operator for [`crate::where_countries`].
 ///
-/// Mirrors PHP's `CountryLoader::operatorForWhere()` operators.
-/// Unknown operator strings fall back to [`WhereOp::Eq`] (loose equality), matching PHP.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+/// Mirrors the operators `CountryLoader::operatorForWhere()` accepts.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[non_exhaustive]
 pub enum WhereOp {
-    /// Loose equality (`=` or `==`).
+    /// `=` or `==`: equal after PHP's loose conversion.
     Eq,
-    /// Loose inequality (`!=` or `<>`).
+    /// `!=` or `<>`.
     NotEq,
-    /// Less than (`<`).
+    /// `<`.
     Lt,
-    /// Greater than (`>`).
+    /// `>`.
     Gt,
-    /// Less than or equal (`<=`).
+    /// `<=`.
     Lte,
-    /// Greater than or equal (`>=`).
+    /// `>=`.
     Gte,
-    /// Strict equality (`===`).
+    /// `===`: equal and of the same type.
     StrictEq,
-    /// Strict inequality (`!==`).
+    /// `!==`.
     StrictNotEq,
 }
 
 impl From<&str> for WhereOp {
-    fn from(s: &str) -> Self {
-        match s {
+    fn from(operator: &str) -> Self {
+        match operator {
             "!=" | "<>" => Self::NotEq,
             "<" => Self::Lt,
             ">" => Self::Gt,
@@ -40,286 +43,532 @@ impl From<&str> for WhereOp {
             ">=" => Self::Gte,
             "===" => Self::StrictEq,
             "!==" => Self::StrictNotEq,
+            // PHP's switch has no case for anything else, so it falls through to `=`.
             _ => Self::Eq,
         }
     }
 }
 
-/// Key path for [`crate::where_countries`].
+/// What [`crate::where_countries`] reads from each country before comparing it.
 ///
-/// Supports dot-notation strings (`"geo.region"`, `"currency.*.iso_4217_code"`),
-/// explicit segment arrays (`&["geo", "region"]`), or `Null` (returns the whole item).
-#[derive(Debug, Clone, PartialEq, Eq)]
+/// Mirrors the `$key` argument of `CountryLoader::where()`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[non_exhaustive]
-pub enum WhereKey {
-    /// A dot-separated key path.
-    Dot(String),
-    /// Pre-split path segments.
-    Segments(Vec<String>),
-    /// `null` key: returns the target itself.
-    Null,
+pub enum WhereKey<'a> {
+    /// A dotted path such as `geo.region`. A segment may be a list index (`tld.0`) or `*`, which
+    /// maps the rest of the path over every element and compares the resulting list.
+    Dot(&'a str),
+    /// A path given as segments, each used as it is: `["currency", "EUR.iso_4217_code"]` looks
+    /// up the literal key `EUR.iso_4217_code`.
+    Segments(&'a [&'a str]),
+    /// No path: the whole country is compared.
+    All,
 }
 
-impl From<&str> for WhereKey {
-    fn from(s: &str) -> Self {
-        Self::Dot(s.to_owned())
+impl<'a> From<&'a str> for WhereKey<'a> {
+    fn from(key: &'a str) -> Self {
+        Self::Dot(key)
     }
 }
 
-impl From<String> for WhereKey {
-    fn from(s: String) -> Self {
-        Self::Dot(s)
+impl<'a> From<&'a [&'a str]> for WhereKey<'a> {
+    fn from(key: &'a [&'a str]) -> Self {
+        Self::Segments(key)
     }
 }
 
-impl From<Vec<String>> for WhereKey {
-    fn from(v: Vec<String>) -> Self {
-        Self::Segments(v)
-    }
-}
-
-impl From<&[&str]> for WhereKey {
-    fn from(s: &[&str]) -> Self {
-        Self::Segments(s.iter().map(|part| (*part).to_owned()).collect())
-    }
-}
-
-impl<const N: usize> From<[&str; N]> for WhereKey {
-    fn from(arr: [&str; N]) -> Self {
-        Self::Segments(arr.into_iter().map(str::to_owned).collect())
-    }
-}
-
-impl From<Option<&str>> for WhereKey {
-    fn from(opt: Option<&str>) -> Self {
-        match opt {
-            Some(s) => Self::Dot(s.to_owned()),
-            None => Self::Null,
+impl<'a> From<Option<&'a str>> for WhereKey<'a> {
+    fn from(key: Option<&'a str>) -> Self {
+        match key {
+            Some(key) => Self::Dot(key),
+            None => Self::All,
         }
     }
 }
 
-/// Retrieve a value from `target` using PHP `CountryLoader::get()` dot + wildcard semantics.
-pub(crate) fn get_by_key(target: &Value, key: &WhereKey) -> Value {
-    match key {
-        WhereKey::Null => target.clone(),
-        WhereKey::Dot(s) => {
-            let segs: Vec<&str> = s.split('.').collect();
-            get_segments(target, &segs)
-        }
-        WhereKey::Segments(v) => {
-            let segs: Vec<&str> = v.iter().map(String::as_str).collect();
-            get_segments(target, &segs)
+impl WhereKey<'_> {
+    pub(crate) fn segments(&self) -> Option<Cow<'_, [&str]>> {
+        match self {
+            Self::Dot(key) => Some(Cow::Owned(key.split('.').collect::<Vec<_>>())),
+            Self::Segments(segments) => Some(Cow::Borrowed(segments)),
+            Self::All => None,
         }
     }
+}
+
+/// The key of an entry in a PHP array: an int or a string.
+#[derive(Clone, Copy)]
+pub(crate) enum Key<'a> {
+    Index(usize),
+    Name(&'a str),
+}
+
+/// A canonical decimal string such as `0` or `12`: PHP stores it as an int key.
+pub(crate) fn array_key(segment: &str) -> Key<'_> {
+    let canonical = match segment.as_bytes() {
+        [b'0'] => true,
+        [first, rest @ ..] => *first != b'0' && first.is_ascii_digit() && rest.iter().all(u8::is_ascii_digit),
+        _ => false,
+    };
+    match (canonical, segment.parse::<usize>()) {
+        (true, Ok(index)) => Key::Index(index),
+        _ => Key::Name(segment),
+    }
+}
+
+/// `array_key_exists($key, $array)`.
+pub(crate) fn lookup<'t>(target: &'t Value, key: Key<'_>) -> Option<&'t Value> {
+    match (target, key) {
+        (Value::Array(items), Key::Index(index)) => items.get(index),
+        (Value::Object(map), Key::Name(name)) => map.get(name),
+        // After json_decode, a JSON object can hold an int key and a list only int keys.
+        (Value::Object(map), Key::Index(index)) => map.get(&index.to_string()),
+        (Value::Array(_), Key::Name(_)) => None,
+        _ => None,
+    }
+}
+
+/// Read `segments` from `target` for a path without `*`: a borrowed view, nothing is copied.
+pub(crate) fn get_borrowed<'t>(target: &'t Value, segments: &[&str]) -> Option<&'t Value> {
+    let mut current = target;
+    for segment in segments {
+        current = lookup(current, array_key(segment))?;
+    }
+    Some(current)
+}
+
+/// Whether a path contains `*`.
+pub(crate) fn has_wildcard(segments: &[&str]) -> bool {
+    segments.contains(&"*")
+}
+
+/// Read `segments` from `target` as `CountryLoader::get()` does, with `null` as the default. A
+/// path without `*` returns a copy of what it found; a path with `*` builds a new list.
+pub(crate) fn get_path(target: &Value, segments: &[&str]) -> Value {
+    get_segments(target, segments)
 }
 
 fn get_segments(target: &Value, segments: &[&str]) -> Value {
-    let mut current = target;
-    for (idx, &seg) in segments.iter().enumerate() {
-        if seg == "*" {
-            let rest = &segments[idx + 1..];
-            let items: Vec<&Value> = match current {
-                Value::Array(arr) => arr.iter().collect(),
-                Value::Object(map) => map.values().collect(),
-                _ => return Value::Null,
-            };
-            let plucked: Vec<Value> = items
-                .into_iter()
-                .map(|item| {
-                    if rest.is_empty() {
-                        item.clone()
-                    } else {
-                        get_segments(item, rest)
-                    }
-                })
-                .collect();
-            if rest.contains(&"*") {
-                return Value::Array(collapse(plucked));
-            }
-            return Value::Array(plucked);
+    let Some((segment, rest)) = segments.split_first() else {
+        return target.clone();
+    };
+    if *segment == "*" {
+        if !is_array(target) {
+            return Value::Null;
         }
-
-        match current {
-            Value::Object(map) => {
-                if let Some(next) = map.get(seg) {
-                    current = next;
-                } else {
-                    return Value::Null;
-                }
-            }
-            Value::Array(arr) => {
-                if let Ok(i) = seg.parse::<usize>()
-                    && let Some(next) = arr.get(i)
-                {
-                    current = next;
-                } else {
-                    return Value::Null;
-                }
-            }
-            _ => return Value::Null,
-        }
+        let plucked: Vec<Value> = values(target).map(|item| get_segments(item, rest)).collect();
+        // With another `*` further on, PHP merges the lists it just built.
+        return if rest.contains(&"*") {
+            Value::Array(collapse(plucked))
+        } else {
+            Value::Array(plucked)
+        };
     }
-    current.clone()
+    match lookup(target, array_key(segment)) {
+        Some(next) => get_segments(next, rest),
+        None => Value::Null,
+    }
 }
 
 fn collapse(values: Vec<Value>) -> Vec<Value> {
-    let mut out = Vec::new();
-    for v in values {
-        if let Value::Array(inner) = v {
-            out.extend(inner);
+    let mut result = Vec::new();
+    for value in values {
+        if let Value::Array(inner) = value {
+            result.extend(inner);
         }
     }
-    out
+    result
 }
 
-/// Evaluate PHP comparison `lhs <op> rhs`.
-pub(crate) fn php_compare(lhs: &Value, op: WhereOp, rhs: &Value) -> bool {
-    match op {
-        WhereOp::StrictEq => php_strict_eq(lhs, rhs),
-        WhereOp::StrictNotEq => !php_strict_eq(lhs, rhs),
-        WhereOp::Eq => php_loose_eq(lhs, rhs),
-        WhereOp::NotEq => !php_loose_eq(lhs, rhs),
-        WhereOp::Lt => php_ord(lhs, rhs) == Some(std::cmp::Ordering::Less),
-        WhereOp::Gt => php_ord(lhs, rhs) == Some(std::cmp::Ordering::Greater),
-        WhereOp::Lte => matches!(
-            php_ord(lhs, rhs),
-            Some(std::cmp::Ordering::Less | std::cmp::Ordering::Equal)
-        ),
-        WhereOp::Gte => matches!(
-            php_ord(lhs, rhs),
-            Some(std::cmp::Ordering::Greater | std::cmp::Ordering::Equal)
-        ),
+/// After `json_decode($json, true)` a JSON array and a JSON object are both a PHP array.
+fn is_array(value: &Value) -> bool {
+    matches!(value, Value::Array(_) | Value::Object(_))
+}
+
+fn values(value: &Value) -> Box<dyn Iterator<Item = &Value> + '_> {
+    match value {
+        Value::Array(items) => Box::new(items.iter()),
+        Value::Object(map) => Box::new(map.values()),
+        _ => Box::new(std::iter::empty()),
     }
 }
 
-fn php_strict_eq(a: &Value, b: &Value) -> bool {
+fn pairs(value: &Value) -> Box<dyn Iterator<Item = (Key<'_>, &Value)> + '_> {
+    match value {
+        Value::Array(items) => Box::new(
+            items
+                .iter()
+                .enumerate()
+                .map(|(index, value)| (Key::Index(index), value)),
+        ),
+        Value::Object(map) => Box::new(map.iter().map(|(key, value)| (Key::Name(key.as_str()), value))),
+        _ => Box::new(std::iter::empty()),
+    }
+}
+
+/// Evaluate `$retrieved <operator> $value` as `CountryLoader::operatorForWhere()` does.
+pub(crate) fn evaluate(retrieved: &Value, operator: WhereOp, value: &Value) -> bool {
+    match operator {
+        WhereOp::Eq => compare(retrieved, value) == Some(Ordering::Equal),
+        WhereOp::NotEq => compare(retrieved, value) != Some(Ordering::Equal),
+        WhereOp::Lt => compare(retrieved, value) == Some(Ordering::Less),
+        WhereOp::Gt => compare(retrieved, value) == Some(Ordering::Greater),
+        WhereOp::Lte => matches!(compare(retrieved, value), Some(Ordering::Less | Ordering::Equal)),
+        WhereOp::Gte => matches!(
+            compare(retrieved, value),
+            Some(Ordering::Greater | Ordering::Equal)
+        ),
+        WhereOp::StrictEq => strict_eq(retrieved, value),
+        WhereOp::StrictNotEq => !strict_eq(retrieved, value),
+    }
+}
+
+/// PHP's loose comparison. `None` when PHP can't order the two values: then `<` and `>` are both
+/// false, and so is `==`.
+pub(crate) fn compare(a: &Value, b: &Value) -> Option<Ordering> {
+    match (a, b) {
+        // PHP compares null with a string as if it were the empty string.
+        (Value::Null, Value::String(string)) => Some("".cmp(string.as_str())),
+        (Value::String(string), Value::Null) => Some(string.as_str().cmp("")),
+        // A bool on either side, and null against anything but a string, compares as booleans.
+        (Value::Bool(_), _) | (_, Value::Bool(_)) | (Value::Null, _) | (_, Value::Null) => {
+            Some(to_bool(a).cmp(&to_bool(b)))
+        }
+        (Value::Number(x), Value::Number(y)) => Some(num_cmp(number(x), number(y))),
+        (Value::Number(x), Value::String(s)) => Some(match numeric_string(s) {
+            Some(s_num) => num_cmp(number(x), s_num),
+            None => number(x).string().as_str().cmp(s.as_str()),
+        }),
+        (Value::String(s), Value::Number(y)) => Some(match numeric_string(s) {
+            Some(s_num) => num_cmp(s_num, number(y)),
+            None => s.as_str().cmp(number(y).string().as_str()),
+        }),
+        (Value::String(x), Value::String(y)) => Some(match (numeric_string(x), numeric_string(y)) {
+            (Some(x_num), Some(y_num)) => num_cmp(x_num, y_num),
+            // Unless both are numeric, two strings compare as text.
+            _ => x.as_str().cmp(y.as_str()),
+        }),
+        (Value::Array(_) | Value::Object(_), Value::Array(_) | Value::Object(_)) => array_cmp(a, b),
+        // An array is greater than anything else.
+        (Value::Array(_) | Value::Object(_), _) => Some(Ordering::Greater),
+        (_, Value::Array(_) | Value::Object(_)) => Some(Ordering::Less),
+    }
+}
+
+/// PHP's `===`: the same type and the same value, in the same order.
+fn strict_eq(a: &Value, b: &Value) -> bool {
     match (a, b) {
         (Value::Null, Value::Null) => true,
         (Value::Bool(x), Value::Bool(y)) => x == y,
-        (Value::String(x), Value::String(y)) => x == y,
         (Value::Number(x), Value::Number(y)) => {
-            if let (Some(xi), Some(yi)) = (x.as_i64(), y.as_i64()) {
-                xi == yi
-            } else if x.is_f64() && y.is_f64() {
-                x.as_f64() == y.as_f64()
-            } else {
-                false
+            // PHP's `===` tells an int from a float: `0 === 0.0` is false.
+            match (x.as_i64(), y.as_i64()) {
+                (Some(x_int), Some(y_int)) => x_int == y_int,
+                (None, None) => x.as_f64() == y.as_f64(),
+                _ => false,
             }
         }
+        (Value::String(x), Value::String(y)) => x == y,
         (Value::Array(x), Value::Array(y)) => {
-            x.len() == y.len() && x.iter().zip(y.iter()).all(|(l, r)| php_strict_eq(l, r))
+            x.len() == y.len() && x.iter().zip(y).all(|(x, y)| strict_eq(x, y))
         }
         (Value::Object(x), Value::Object(y)) => {
             x.len() == y.len()
                 && x.iter()
-                    .zip(y.iter())
-                    .all(|((lk, lv), (rk, rv))| lk == rk && php_strict_eq(lv, rv))
+                    .zip(y)
+                    .all(|((x_key, x), (y_key, y))| x_key == y_key && strict_eq(x, y))
         }
         _ => false,
     }
 }
 
-fn php_to_bool(v: &Value) -> bool {
-    match v {
+/// PHP compares two arrays by count, then each entry of the first with the entry of the second
+/// that has the same key. A key the other array lacks makes the two incomparable.
+fn array_cmp(a: &Value, b: &Value) -> Option<Ordering> {
+    let (a_len, b_len) = (len(a), len(b));
+    if a_len != b_len {
+        return Some(a_len.cmp(&b_len));
+    }
+    for (key, a_value) in pairs(a) {
+        let ordering = compare(a_value, lookup(b, key)?)?;
+        if ordering != Ordering::Equal {
+            return Some(ordering);
+        }
+    }
+    Some(Ordering::Equal)
+}
+
+fn len(value: &Value) -> usize {
+    match value {
+        Value::Array(items) => items.len(),
+        Value::Object(map) => map.len(),
+        _ => 0,
+    }
+}
+
+/// `(bool) $value`.
+fn to_bool(value: &Value) -> bool {
+    match value {
         Value::Null => false,
         Value::Bool(b) => *b,
         Value::Number(n) => n.as_f64().is_some_and(|f| f != 0.0),
         Value::String(s) => !s.is_empty() && s != "0",
-        Value::Array(a) => !a.is_empty(),
-        Value::Object(m) => !m.is_empty(),
+        Value::Array(items) => !items.is_empty(),
+        Value::Object(map) => !map.is_empty(),
     }
 }
 
-fn parse_php_numeric(s: &str) -> Option<f64> {
-    let trimmed = s.trim();
-    if trimmed.is_empty() {
+/// A number as PHP holds it: an int, or a float.
+enum Num {
+    Int(i64),
+    Float(f64),
+}
+
+impl Num {
+    /// The number as `(string)` prints it: PHP gives a float 14 significant digits and drops the
+    /// trailing zeros.
+    fn string(self) -> String {
+        match self {
+            Self::Int(i) => i.to_string(),
+            Self::Float(f) => float_to_string(f),
+        }
+    }
+}
+
+fn number(n: &serde_json::Number) -> Num {
+    match n.as_i64() {
+        Some(i) => Num::Int(i),
+        // Anything above i64::MAX overflowed PHP's int too, where json_decode made it a float.
+        None => Num::Float(n.as_f64().unwrap_or(f64::NAN)),
+    }
+}
+
+/// `is_numeric($string)` and the number it stands for, in PHP 8: optional whitespace, a sign,
+/// digits with an optional fraction and an optional exponent. An integer that overflows is a float.
+fn numeric_string(s: &str) -> Option<Num> {
+    const WS: &[char] = &[' ', '\t', '\n', '\r', '\u{b}', '\u{c}'];
+    let t = s.trim_matches(|c: char| WS.contains(&c));
+    let bytes = t.as_bytes();
+    let mut i = usize::from(matches!(bytes.first(), Some(b'+' | b'-')));
+    let int_start = i;
+    while bytes.get(i).is_some_and(u8::is_ascii_digit) {
+        i += 1;
+    }
+    let int_digits = i - int_start;
+    let mut fraction_digits = 0;
+    let mut is_float = false;
+    if bytes.get(i) == Some(&b'.') {
+        i += 1;
+        while bytes.get(i).is_some_and(u8::is_ascii_digit) {
+            i += 1;
+            fraction_digits += 1;
+        }
+        is_float = fraction_digits > 0;
+    }
+    if int_digits == 0 && fraction_digits == 0 {
         return None;
     }
-    trimmed.parse::<f64>().ok().filter(|f| f.is_finite())
-}
-
-fn php_loose_eq(a: &Value, b: &Value) -> bool {
-    match (a, b) {
-        (Value::Null, Value::Null) => true,
-        (Value::Bool(x), other) | (other, Value::Bool(x)) => *x == php_to_bool(other),
-        (Value::Null, Value::String(s)) | (Value::String(s), Value::Null) => s.is_empty(),
-        (Value::Null, Value::Array(arr)) | (Value::Array(arr), Value::Null) => arr.is_empty(),
-        (Value::Null, Value::Object(map)) | (Value::Object(map), Value::Null) => map.is_empty(),
-        (Value::Null, Value::Number(n)) | (Value::Number(n), Value::Null) => {
-            n.as_f64().is_some_and(|f| f == 0.0)
+    if matches!(bytes.get(i), Some(b'e' | b'E')) {
+        i += 1;
+        if matches!(bytes.get(i), Some(b'+' | b'-')) {
+            i += 1;
         }
-        (Value::Number(x), Value::Number(y)) => x.as_f64() == y.as_f64(),
-        (Value::Number(n), Value::String(s)) | (Value::String(s), Value::Number(n)) => {
-            parse_php_numeric(s).is_some_and(|sf| n.as_f64() == Some(sf))
+        let exponent_start = i;
+        while bytes.get(i).is_some_and(u8::is_ascii_digit) {
+            i += 1;
         }
-        (Value::String(x), Value::String(y)) => {
-            if let (Some(xf), Some(yf)) = (parse_php_numeric(x), parse_php_numeric(y)) {
-                xf == yf
-            } else {
-                x == y
-            }
+        if i == exponent_start {
+            return None;
         }
-        (Value::Array(x), Value::Array(y)) => {
-            x.len() == y.len() && x.iter().zip(y.iter()).all(|(l, r)| php_loose_eq(l, r))
-        }
-        (Value::Object(x), Value::Object(y)) => {
-            x.len() == y.len()
-                && x.iter()
-                    .all(|(k, lv)| y.get(k).is_some_and(|rv| php_loose_eq(lv, rv)))
-        }
-        (Value::Array(a), Value::Object(o)) | (Value::Object(o), Value::Array(a)) => {
-            a.is_empty() && o.is_empty()
-        }
-        _ => false,
+        is_float = true;
+    }
+    if i != bytes.len() {
+        return None;
+    }
+    if is_float {
+        t.parse::<f64>().ok().map(Num::Float)
+    } else {
+        t.parse::<i64>()
+            .ok()
+            .map(Num::Int)
+            .or_else(|| t.parse::<f64>().ok().map(Num::Float))
     }
 }
 
-fn php_ord(a: &Value, b: &Value) -> Option<std::cmp::Ordering> {
+fn num_cmp(a: Num, b: Num) -> Ordering {
     match (a, b) {
-        (Value::Null, Value::Null) => Some(std::cmp::Ordering::Equal),
-        (Value::Bool(x), other) => Some(x.cmp(&php_to_bool(other))),
-        (other, Value::Bool(y)) => Some(php_to_bool(other).cmp(y)),
-        (Value::Number(x), Value::Number(y)) => x.as_f64()?.partial_cmp(&y.as_f64()?),
-        (Value::Number(n), Value::String(s)) => {
-            let nf = n.as_f64()?;
-            if let Some(sf) = parse_php_numeric(s) {
-                nf.partial_cmp(&sf)
+        (Num::Int(x), Num::Int(y)) => x.cmp(&y),
+        (Num::Float(x), Num::Float(y)) => {
+            // PHP: NaN is greater than anything.
+            if x.is_nan() {
+                Ordering::Greater
+            } else if y.is_nan() {
+                Ordering::Less
             } else {
-                Some(std::cmp::Ordering::Less)
+                x.partial_cmp(&y).unwrap_or(Ordering::Equal)
             }
         }
-        (Value::String(s), Value::Number(n)) => {
-            let nf = n.as_f64()?;
-            if let Some(sf) = parse_php_numeric(s) {
-                sf.partial_cmp(&nf)
+        (Num::Int(x), Num::Float(y)) => int_float_cmp(x, y),
+        (Num::Float(x), Num::Int(y)) => int_float_cmp(y, x).reverse(),
+    }
+}
+
+/// PHP turns the float into an int when that is exact, so no precision is lost, and compares as
+/// floats otherwise.
+fn int_float_cmp(int: i64, float: f64) -> Ordering {
+    const MAX_EXCLUSIVE: f64 = 9_223_372_036_854_775_808.0;
+    const MIN: f64 = -9_223_372_036_854_775_808.0;
+    if (MIN..MAX_EXCLUSIVE).contains(&float) {
+        let truncated = float as i64;
+        let ordering = int.cmp(&truncated);
+        if ordering != Ordering::Equal {
+            return ordering;
+        }
+        // Same integer part: the fraction decides.
+        return if float > truncated as f64 {
+            Ordering::Less
+        } else if float < truncated as f64 {
+            Ordering::Greater
+        } else {
+            Ordering::Equal
+        };
+    }
+    (int as f64).partial_cmp(&float).unwrap_or(Ordering::Greater)
+}
+
+/// PHP's `(string) $float` with the default precision of 14.
+fn float_to_string(float: f64) -> String {
+    if !float.is_finite() {
+        return if float.is_nan() {
+            "NAN".to_owned()
+        } else if float > 0.0 {
+            "INF".to_owned()
+        } else {
+            "-INF".to_owned()
+        };
+    }
+    let sign = if float.is_sign_negative() { "-" } else { "" };
+    if float == 0.0 {
+        return format!("{sign}0");
+    }
+    // 14 significant digits in scientific form, then the decimal point goes back where it belongs.
+    let scientific = format!("{:.13e}", float.abs());
+    let Some((mantissa, exponent)) = scientific.split_once('e') else {
+        return format!("{sign}{float}");
+    };
+    let Ok(exponent) = exponent.parse::<i32>() else {
+        return format!("{sign}{float}");
+    };
+    let digits: String = mantissa
+        .bytes()
+        .filter(u8::is_ascii_digit)
+        .map(char::from)
+        .collect();
+    let digits = digits.trim_end_matches('0');
+    if !(-4..14).contains(&exponent) {
+        let (lead, rest) = digits.split_at(1);
+        let rest = if rest.is_empty() { "0" } else { rest };
+        let sign_of_exponent = if exponent < 0 { "-" } else { "+" };
+        return format!("{sign}{lead}.{rest}E{sign_of_exponent}{:02}", exponent.abs());
+    }
+    if exponent >= 0 {
+        let int_len = exponent as usize + 1;
+        return if digits.len() <= int_len {
+            format!("{sign}{digits}{}", "0".repeat(int_len - digits.len()))
+        } else {
+            format!("{sign}{}.{}", &digits[..int_len], &digits[int_len..])
+        };
+    }
+    format!("{sign}0.{}{digits}", "0".repeat((-exponent - 1) as usize))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn fixture(name: &str) -> Value {
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../conformance/fixtures")
+            .join(name);
+        let text =
+            std::fs::read_to_string(&path).unwrap_or_else(|error| panic!("{}: {error}", path.display()));
+        serde_json::from_str(&text).unwrap_or_else(|error| panic!("{name}: {error}"))
+    }
+
+    /// After PHP's json_decode an empty list and an empty map are one value.
+    fn normalized(value: &Value) -> Value {
+        match value {
+            Value::Object(map) if map.is_empty() => Value::Array(Vec::new()),
+            Value::Object(map) => Value::Object(
+                map.iter()
+                    .map(|(key, value)| (key.clone(), normalized(value)))
+                    .collect(),
+            ),
+            Value::Array(items) => Value::Array(items.iter().map(normalized).collect()),
+            other => other.clone(),
+        }
+    }
+
+    #[test]
+    fn get_follows_php_dot_and_wildcard_rules() {
+        let fixture = fixture("loader_get.json");
+        let target = &fixture["target"];
+        for case in fixture["cases"].as_array().into_iter().flatten() {
+            let id = case["id"].as_str().unwrap();
+            let spec = &case["value"];
+            let owned: Vec<String> = match &spec["key"] {
+                Value::Null => Vec::new(),
+                Value::String(key) => key.split('.').map(str::to_owned).collect(),
+                Value::Array(segments) => segments
+                    .iter()
+                    .map(|segment| match segment {
+                        Value::String(segment) => segment.clone(),
+                        // PHP accepts an int as a segment too, as in ['a', 0, 'b'].
+                        Value::Number(number) => number.to_string(),
+                        other => panic!("{id}: unexpected segment {other}"),
+                    })
+                    .collect(),
+                other => panic!("{id}: unexpected key {other}"),
+            };
+            let segments: Vec<&str> = owned.iter().map(String::as_str).collect();
+            let found = if spec["key"].is_null() {
+                target.clone()
             } else {
-                Some(std::cmp::Ordering::Greater)
+                get_path(target, &segments)
+            };
+            assert_eq!(normalized(&found), normalized(&spec["value"]), "{id}");
+
+            // PHP's default shows where the lookup failed: a path without `*` finds nothing there.
+            let default_used = spec["with-default"] != spec["value"];
+            if !spec["key"].is_null() && !has_wildcard(&segments) {
+                assert_eq!(get_borrowed(target, &segments).is_none(), default_used, "{id}");
             }
         }
-        (Value::String(x), Value::String(y)) => {
-            if let (Some(xf), Some(yf)) = (parse_php_numeric(x), parse_php_numeric(y)) {
-                xf.partial_cmp(&yf)
-            } else {
-                Some(x.cmp(y))
+    }
+
+    #[test]
+    fn comparisons_match_php_operator_matrix() {
+        let lines = std::fs::read_to_string(
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("../../conformance/fixtures/comparison.jsonl"),
+        )
+        .unwrap_or_else(|error| panic!("comparison.jsonl: {error}"));
+        let mut checked = 0;
+        for line in lines.lines() {
+            let row: Value = serde_json::from_str(line).unwrap_or_else(|error| panic!("{error}"));
+            for (operator, expected) in row["results"].as_object().into_iter().flatten() {
+                let got = evaluate(&row["a"], WhereOp::from(operator.as_str()), &row["b"]);
+                assert_eq!(
+                    got,
+                    expected.as_bool().unwrap(),
+                    "{}: {} {operator} {}",
+                    row["id"],
+                    row["a"],
+                    row["b"]
+                );
+                checked += 1;
             }
         }
-        (Value::Null, Value::Number(n)) => 0.0_f64.partial_cmp(&n.as_f64()?),
-        (Value::Number(n), Value::Null) => n.as_f64()?.partial_cmp(&0.0_f64),
-        (Value::Null, Value::String(s)) => Some("".cmp(s.as_str())),
-        (Value::String(s), Value::Null) => Some(s.as_str().cmp("")),
-        (Value::Array(x), Value::Array(y)) => {
-            if x.len() != y.len() {
-                return Some(x.len().cmp(&y.len()));
-            }
-            for (l, r) in x.iter().zip(y.iter()) {
-                let ord = php_ord(l, r)?;
-                if ord != std::cmp::Ordering::Equal {
-                    return Some(ord);
-                }
-            }
-            Some(std::cmp::Ordering::Equal)
-        }
-        _ => None,
+        assert!(checked > 10_000, "only {checked} comparisons checked");
     }
 }

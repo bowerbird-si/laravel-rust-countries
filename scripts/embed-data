@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Rebuild the data bundles that laravel-rust-countries-core embeds.
+
+Each bundle is one gzip-compressed JSON object: every file of one upstream resource folder, keyed
+by the ISO 3166-1 alpha-2 code in its name and stored as the file's raw text, byte for byte. The
+port decodes the JSON itself, as PHP's json_decode does.
+
+    scripts/embed-data [--resources DIR] [--fixtures DIR]
+
+--resources is the `resources` folder of the pinned rinvex/countries release; the default is the
+one Composer installed for the conformance oracle (`conformance/generate.sh` installs it).
+--fixtures is the oracle's output; the timezone and locale table is captured from it, because PHP
+computes both from the runtime (ICU and tzdata) rather than from the package. So regenerate the
+fixtures in the pinned image first (see parity.toml), then run this script and commit the bundles.
+"""
+
+import argparse
+import gzip
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "crates" / "laravel-rust-countries-core" / "data"
+
+# folder inside resources/ -> bundle name -> Cargo feature that includes it
+FOLDERS = {
+    "data": "countries",
+    "translations": "translations",
+    "divisions": "divisions",
+    "flags": "flags",
+    "geodata": "geodata",
+}
+
+
+def read_text(path: Path) -> str:
+    """The file's bytes as text; every upstream file is UTF-8."""
+    return path.read_bytes().decode("utf-8")
+
+
+def write_bundle(name: str, payload: dict) -> None:
+    """Write one deterministic bundle: fixed key order, no timestamps, maximum compression."""
+    target = DATA / f"{name}.json.gz"
+    raw = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    target.write_bytes(gzip.compress(raw, compresslevel=9, mtime=0))
+    print(f"{target.relative_to(ROOT)}: {len(payload)} entries, {len(raw):,} bytes -> {target.stat().st_size:,}")
+
+
+def resource_bundle(resources: Path, folder: str) -> dict:
+    files = sorted((resources / folder).iterdir())
+    if not files:
+        sys.exit(f"{resources / folder} is empty; point --resources at the release's resources folder")
+    bundle = {}
+    for file in files:
+        text = read_text(file)
+        if file.suffix == ".json":
+            json.loads(text)
+        # The key is the file's stem: each folder holds one extension, the ISO alpha-2 code.
+        if file.stem in bundle:
+            sys.exit(f"{folder}: two files named {file.stem}")
+        bundle[file.stem] = text
+    return bundle
+
+
+def timezone_locale_table(fixtures: Path) -> dict:
+    """Per country, what PHP's getTimezones() and getLocales() returned in the pinned image."""
+    manifest = json.loads((fixtures / "manifest.json").read_text("utf-8"))
+    timezones, locales = {}, {}
+    with (fixtures / "getters_country.jsonl").open("r", encoding="utf-8") as sweep:
+        for line in sweep:
+            row = json.loads(line)
+            getters = row["getters"]
+            timezones[row["code"]] = getters["getTimezones"]["value"]
+            locales[row["code"]] = getters["getLocales"]["value"]
+    return {
+        "provenance": {
+            key: manifest[key]
+            for key in ("php", "icu", "tzdata", "os_tzdata", "upstream_commit")
+        },
+        "timezones": timezones,
+        "locales": locales,
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--resources", type=Path, default=ROOT / "conformance/php/vendor/rinvex/countries/resources")
+    parser.add_argument("--fixtures", type=Path, default=ROOT / "conformance/fixtures")
+    args = parser.parse_args()
+
+    for folder, name in FOLDERS.items():
+        write_bundle(name, resource_bundle(args.resources, folder))
+    write_bundle("timezones_locales", timezone_locale_table(args.fixtures))
+
+
+if __name__ == "__main__":
+    main()

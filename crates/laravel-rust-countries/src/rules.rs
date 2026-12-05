@@ -1,31 +1,47 @@
-//! Validation rules for Laravel for Rust.
-//!
-//! Mirrors PHP's `country` and `currency` rules registered in `CountryServiceProvider::boot()`.
+//! The validation rules. PHP: the `country` and `currency` rules of `CountryServiceProvider::boot()`.
 
 use laravel::validation::{Field, InputValue, Rule, RuleError, ValidationRule};
+use laravel_rust_countries_core::{is_valid_country, is_valid_currency};
 
-use crate::{is_valid_country, is_valid_currency};
-
-/// Default validation message key for an invalid country code (`validation.invalid_country`).
+/// The message of a failed [`CountryRule`]. The validator fills in `:attribute`.
+///
+/// PHP asks the translator for `validation.invalid_country`, a line the package doesn't ship, so
+/// without it an application shows the key itself. The port ships this message instead.
 pub const INVALID_COUNTRY_MESSAGE: &str = "The :attribute must be a valid ISO 3166-1 alpha-2 country code.";
 
-/// Default validation message key for an invalid currency code (`validation.invalid_currency`).
+/// The message of a failed [`CurrencyRule`]. The validator fills in `:attribute`.
+///
+/// PHP asks the translator for `validation.invalid_currency`, a line the package doesn't ship.
 pub const INVALID_CURRENCY_MESSAGE: &str = "The :attribute must be a valid ISO 4217 currency code.";
 
-/// Validation rule for ISO 3166-1 alpha-2 country codes.
+/// Accepts a two-letter ISO 3166-1 alpha-2 country code, in any case.
 ///
-/// Mirrors PHP's `country` validation rule registered by `CountryServiceProvider::boot()`.
-#[derive(Debug, Clone, Copy, Default)]
+/// PHP: the `country` rule. As in PHP, it counts characters and never trims, so `"us "` is not a
+/// country; and it isn't implicit, so a missing or blank field passes unless `required` comes first.
+/// A submitted `null`, a number or a list fails.
+///
+/// ```
+/// use laravel::validation::{Rule, Rules};
+/// use laravel_rust_countries::CountryRule;
+///
+/// # async fn example() {
+/// let rules = Rules::new().field("country", [Rule::from(CountryRule::new())]);
+/// let mut input = serde_json::Map::new();
+/// input.insert("country".to_owned(), serde_json::json!("BE"));
+/// assert!(rules.validate(&input).await.is_ok());
+/// # }
+/// ```
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct CountryRule;
 
 impl CountryRule {
-    /// Create a new [`CountryRule`].
+    /// The rule with its default message.
     #[must_use]
     pub const fn new() -> Self {
         Self
     }
 
-    /// Override the validation failure message.
+    /// The rule with another message. `:attribute` stands for the field's name.
     #[must_use]
     pub fn message(self, message: impl Into<String>) -> Rule {
         Rule::custom(self).message(message)
@@ -41,26 +57,38 @@ impl From<CountryRule> for Rule {
 impl ValidationRule for CountryRule {
     async fn validate(&self, field: &Field<'_>) -> Result<(), RuleError> {
         match field.value {
-            Some(InputValue::String(s)) if is_valid_country(s) => Ok(()),
+            Some(InputValue::String(code)) if is_valid_country(code) => Ok(()),
             _ => Err(field.reject(INVALID_COUNTRY_MESSAGE)),
         }
     }
 }
 
-/// Validation rule for ISO 4217 currency codes.
+/// Accepts a three-letter ISO 4217 currency code, in any case.
 ///
-/// Mirrors PHP's `currency` validation rule registered by `CountryServiceProvider::boot()`.
-#[derive(Debug, Clone, Copy, Default)]
+/// PHP: the `currency` rule, with the same behaviour as [`CountryRule`].
+///
+/// ```
+/// use laravel::validation::{Rule, Rules};
+/// use laravel_rust_countries::CurrencyRule;
+///
+/// # async fn example() {
+/// let rules = Rules::new().field("currency", [Rule::from(CurrencyRule::new())]);
+/// let mut input = serde_json::Map::new();
+/// input.insert("currency".to_owned(), serde_json::json!("EUR"));
+/// assert!(rules.validate(&input).await.is_ok());
+/// # }
+/// ```
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct CurrencyRule;
 
 impl CurrencyRule {
-    /// Create a new [`CurrencyRule`].
+    /// The rule with its default message.
     #[must_use]
     pub const fn new() -> Self {
         Self
     }
 
-    /// Override the validation failure message.
+    /// The rule with another message. `:attribute` stands for the field's name.
     #[must_use]
     pub fn message(self, message: impl Into<String>) -> Rule {
         Rule::custom(self).message(message)
@@ -76,7 +104,7 @@ impl From<CurrencyRule> for Rule {
 impl ValidationRule for CurrencyRule {
     async fn validate(&self, field: &Field<'_>) -> Result<(), RuleError> {
         match field.value {
-            Some(InputValue::String(s)) if is_valid_currency(s) => Ok(()),
+            Some(InputValue::String(code)) if is_valid_currency(code) => Ok(()),
             _ => Err(field.reject(INVALID_CURRENCY_MESSAGE)),
         }
     }

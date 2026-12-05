@@ -1,0 +1,764 @@
+{
+    "target": {
+        "a": [
+            {
+                "b": 1
+            },
+            {
+                "b": 2
+            }
+        ],
+        "c": "x",
+        "d": 5,
+        "e": null,
+        "": "empty-key",
+        "0": "zero-key",
+        "list": [
+            "p",
+            "q"
+        ],
+        "deep": {
+            "*": "star-key",
+            "u": {
+                "v": {
+                    "w": 9
+                }
+            }
+        },
+        "mixed": {
+            "s": [
+                1
+            ],
+            "t": [
+                2
+            ],
+            "u": 3,
+            "v": null
+        }
+    },
+    "cases": [
+        {
+            "id": "loader-get-0",
+            "value": {
+                "key": null,
+                "value": {
+                    "a": [
+                        {
+                            "b": 1
+                        },
+                        {
+                            "b": 2
+                        }
+                    ],
+                    "c": "x",
+                    "d": 5,
+                    "e": null,
+                    "": "empty-key",
+                    "0": "zero-key",
+                    "list": [
+                        "p",
+                        "q"
+                    ],
+                    "deep": {
+                        "*": "star-key",
+                        "u": {
+                            "v": {
+                                "w": 9
+                            }
+                        }
+                    },
+                    "mixed": {
+                        "s": [
+                            1
+                        ],
+                        "t": [
+                            2
+                        ],
+                        "u": 3,
+                        "v": null
+                    }
+                },
+                "with-default": {
+                    "a": [
+                        {
+                            "b": 1
+                        },
+                        {
+                            "b": 2
+                        }
+                    ],
+                    "c": "x",
+                    "d": 5,
+                    "e": null,
+                    "": "empty-key",
+                    "0": "zero-key",
+                    "list": [
+                        "p",
+                        "q"
+                    ],
+                    "deep": {
+                        "*": "star-key",
+                        "u": {
+                            "v": {
+                                "w": 9
+                            }
+                        }
+                    },
+                    "mixed": {
+                        "s": [
+                            1
+                        ],
+                        "t": [
+                            2
+                        ],
+                        "u": 3,
+                        "v": null
+                    }
+                }
+            }
+        },
+        {
+            "id": "loader-get-1",
+            "value": {
+                "key": "",
+                "value": "empty-key",
+                "with-default": "empty-key"
+            }
+        },
+        {
+            "id": "loader-get-2",
+            "value": {
+                "key": "a",
+                "value": [
+                    {
+                        "b": 1
+                    },
+                    {
+                        "b": 2
+                    }
+                ],
+                "with-default": [
+                    {
+                        "b": 1
+                    },
+                    {
+                        "b": 2
+                    }
+                ]
+            }
+        },
+        {
+            "id": "loader-get-3",
+            "value": {
+                "key": "a.0.b",
+                "value": 1,
+                "with-default": 1
+            }
+        },
+        {
+            "id": "loader-get-4",
+            "value": {
+                "key": "a.00.b",
+                "value": null,
+                "with-default": "DEFAULT"
+            }
+        },
+        {
+            "id": "loader-get-5",
+            "value": {
+                "key": "a.*.b",
+                "value": [
+                    1,
+                    2
+                ],
+                "with-default": [
+                    1,
+                    2
+                ]
+            }
+        },
+        {
+            "id": "loader-get-6",
+            "value": {
+                "key": "a.*",
+                "value": [
+                    {
+                        "b": 1
+                    },
+                    {
+                        "b": 2
+                    }
+                ],
+                "with-default": [
+                    {
+                        "b": 1
+                    },
+                    {
+                        "b": 2
+                    }
+                ]
+            }
+        },
+        {
+            "id": "loader-get-7",
+            "value": {
+                "key": "*",
+                "value": [
+                    [
+                        {
+                            "b": 1
+                        },
+                        {
+                            "b": 2
+                        }
+                    ],
+                    "x",
+                    5,
+                    null,
+                    "empty-key",
+                    "zero-key",
+                    [
+                        "p",
+                        "q"
+                    ],
+                    {
+                        "*": "star-key",
+                        "u": {
+                            "v": {
+                                "w": 9
+                            }
+                        }
+                    },
+                    {
+                        "s": [
+                            1
+                        ],
+                        "t": [
+                            2
+                        ],
+                        "u": 3,
+                        "v": null
+                    }
+                ],
+                "with-default": [
+                    [
+                        {
+                            "b": 1
+                        },
+                        {
+                            "b": 2
+                        }
+                    ],
+                    "x",
+                    5,
+                    null,
+                    "empty-key",
+                    "zero-key",
+                    [
+                        "p",
+                        "q"
+                    ],
+                    {
+                        "*": "star-key",
+                        "u": {
+                            "v": {
+                                "w": 9
+                            }
+                        }
+                    },
+                    {
+                        "s": [
+                            1
+                        ],
+                        "t": [
+                            2
+                        ],
+                        "u": 3,
+                        "v": null
+                    }
+                ]
+            }
+        },
+        {
+            "id": "loader-get-8",
+            "value": {
+                "key": "*.b",
+                "value": [
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null
+                ],
+                "with-default": [
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null
+                ]
+            }
+        },
+        {
+            "id": "loader-get-9",
+            "value": {
+                "key": "c.*",
+                "value": null,
+                "with-default": "DEFAULT"
+            }
+        },
+        {
+            "id": "loader-get-10",
+            "value": {
+                "key": "e",
+                "value": null,
+                "with-default": null
+            }
+        },
+        {
+            "id": "loader-get-11",
+            "value": {
+                "key": "e.x",
+                "value": null,
+                "with-default": "DEFAULT"
+            }
+        },
+        {
+            "id": "loader-get-12",
+            "value": {
+                "key": "list.0",
+                "value": "p",
+                "with-default": "p"
+            }
+        },
+        {
+            "id": "loader-get-13",
+            "value": {
+                "key": "list.1",
+                "value": "q",
+                "with-default": "q"
+            }
+        },
+        {
+            "id": "loader-get-14",
+            "value": {
+                "key": "list.2",
+                "value": null,
+                "with-default": "DEFAULT"
+            }
+        },
+        {
+            "id": "loader-get-15",
+            "value": {
+                "key": "list.00",
+                "value": null,
+                "with-default": "DEFAULT"
+            }
+        },
+        {
+            "id": "loader-get-16",
+            "value": {
+                "key": "list.*",
+                "value": [
+                    "p",
+                    "q"
+                ],
+                "with-default": [
+                    "p",
+                    "q"
+                ]
+            }
+        },
+        {
+            "id": "loader-get-17",
+            "value": {
+                "key": "list.*.*",
+                "value": [],
+                "with-default": []
+            }
+        },
+        {
+            "id": "loader-get-18",
+            "value": {
+                "key": "deep.*.u.v.w",
+                "value": [
+                    null,
+                    null
+                ],
+                "with-default": [
+                    null,
+                    null
+                ]
+            }
+        },
+        {
+            "id": "loader-get-19",
+            "value": {
+                "key": "deep.*.*.w",
+                "value": [
+                    9
+                ],
+                "with-default": [
+                    9
+                ]
+            }
+        },
+        {
+            "id": "loader-get-20",
+            "value": {
+                "key": "mixed.*.*",
+                "value": [
+                    1,
+                    2
+                ],
+                "with-default": [
+                    1,
+                    2
+                ]
+            }
+        },
+        {
+            "id": "loader-get-21",
+            "value": {
+                "key": "mixed.*.*.*",
+                "value": [],
+                "with-default": []
+            }
+        },
+        {
+            "id": "loader-get-22",
+            "value": {
+                "key": "*.x",
+                "value": [
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null
+                ],
+                "with-default": [
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null
+                ]
+            }
+        },
+        {
+            "id": "loader-get-23",
+            "value": {
+                "key": "nonexistent",
+                "value": null,
+                "with-default": "DEFAULT"
+            }
+        },
+        {
+            "id": "loader-get-24",
+            "value": {
+                "key": "d",
+                "value": 5,
+                "with-default": 5
+            }
+        },
+        {
+            "id": "loader-get-25",
+            "value": {
+                "key": "d.x",
+                "value": null,
+                "with-default": "DEFAULT"
+            }
+        },
+        {
+            "id": "loader-get-26",
+            "value": {
+                "key": "0",
+                "value": "zero-key",
+                "with-default": "zero-key"
+            }
+        },
+        {
+            "id": "loader-get-27",
+            "value": {
+                "key": [
+                    "a",
+                    0,
+                    "b"
+                ],
+                "value": 1,
+                "with-default": 1
+            }
+        },
+        {
+            "id": "loader-get-28",
+            "value": {
+                "key": [
+                    "a",
+                    "*",
+                    "b"
+                ],
+                "value": [
+                    1,
+                    2
+                ],
+                "with-default": [
+                    1,
+                    2
+                ]
+            }
+        },
+        {
+            "id": "loader-get-29",
+            "value": {
+                "key": [],
+                "value": {
+                    "a": [
+                        {
+                            "b": 1
+                        },
+                        {
+                            "b": 2
+                        }
+                    ],
+                    "c": "x",
+                    "d": 5,
+                    "e": null,
+                    "": "empty-key",
+                    "0": "zero-key",
+                    "list": [
+                        "p",
+                        "q"
+                    ],
+                    "deep": {
+                        "*": "star-key",
+                        "u": {
+                            "v": {
+                                "w": 9
+                            }
+                        }
+                    },
+                    "mixed": {
+                        "s": [
+                            1
+                        ],
+                        "t": [
+                            2
+                        ],
+                        "u": 3,
+                        "v": null
+                    }
+                },
+                "with-default": {
+                    "a": [
+                        {
+                            "b": 1
+                        },
+                        {
+                            "b": 2
+                        }
+                    ],
+                    "c": "x",
+                    "d": 5,
+                    "e": null,
+                    "": "empty-key",
+                    "0": "zero-key",
+                    "list": [
+                        "p",
+                        "q"
+                    ],
+                    "deep": {
+                        "*": "star-key",
+                        "u": {
+                            "v": {
+                                "w": 9
+                            }
+                        }
+                    },
+                    "mixed": {
+                        "s": [
+                            1
+                        ],
+                        "t": [
+                            2
+                        ],
+                        "u": 3,
+                        "v": null
+                    }
+                }
+            }
+        },
+        {
+            "id": "loader-get-30",
+            "value": {
+                "key": [
+                    "*"
+                ],
+                "value": [
+                    [
+                        {
+                            "b": 1
+                        },
+                        {
+                            "b": 2
+                        }
+                    ],
+                    "x",
+                    5,
+                    null,
+                    "empty-key",
+                    "zero-key",
+                    [
+                        "p",
+                        "q"
+                    ],
+                    {
+                        "*": "star-key",
+                        "u": {
+                            "v": {
+                                "w": 9
+                            }
+                        }
+                    },
+                    {
+                        "s": [
+                            1
+                        ],
+                        "t": [
+                            2
+                        ],
+                        "u": 3,
+                        "v": null
+                    }
+                ],
+                "with-default": [
+                    [
+                        {
+                            "b": 1
+                        },
+                        {
+                            "b": 2
+                        }
+                    ],
+                    "x",
+                    5,
+                    null,
+                    "empty-key",
+                    "zero-key",
+                    [
+                        "p",
+                        "q"
+                    ],
+                    {
+                        "*": "star-key",
+                        "u": {
+                            "v": {
+                                "w": 9
+                            }
+                        }
+                    },
+                    {
+                        "s": [
+                            1
+                        ],
+                        "t": [
+                            2
+                        ],
+                        "u": 3,
+                        "v": null
+                    }
+                ]
+            }
+        },
+        {
+            "id": "loader-get-31",
+            "value": {
+                "key": [
+                    "*",
+                    "*"
+                ],
+                "value": [
+                    {
+                        "b": 1
+                    },
+                    {
+                        "b": 2
+                    },
+                    "p",
+                    "q",
+                    "star-key",
+                    {
+                        "v": {
+                            "w": 9
+                        }
+                    },
+                    [
+                        1
+                    ],
+                    [
+                        2
+                    ],
+                    3,
+                    null
+                ],
+                "with-default": [
+                    {
+                        "b": 1
+                    },
+                    {
+                        "b": 2
+                    },
+                    "p",
+                    "q",
+                    "star-key",
+                    {
+                        "v": {
+                            "w": 9
+                        }
+                    },
+                    [
+                        1
+                    ],
+                    [
+                        2
+                    ],
+                    3,
+                    null
+                ]
+            }
+        },
+        {
+            "id": "loader-get-32",
+            "value": {
+                "key": [
+                    "mixed",
+                    "*",
+                    "*"
+                ],
+                "value": [
+                    1,
+                    2
+                ],
+                "with-default": [
+                    1,
+                    2
+                ]
+            }
+        }
+    ]
+}

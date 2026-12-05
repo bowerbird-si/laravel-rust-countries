@@ -1,106 +1,605 @@
 {
-    "country": [
+    "rules": {
+        "country": [
+            {
+                "id": "validation-country-lower",
+                "value": "us",
+                "passes": true,
+                "messages": [],
+                "translated-messages": []
+            },
+            {
+                "id": "validation-country-upper",
+                "value": "US",
+                "passes": true,
+                "messages": [],
+                "translated-messages": []
+            },
+            {
+                "id": "validation-country-mixed",
+                "value": "Eg",
+                "passes": true,
+                "messages": [],
+                "translated-messages": []
+            },
+            {
+                "id": "validation-country-unknown",
+                "value": "xx",
+                "passes": false,
+                "messages": [
+                    "validation.invalid_country"
+                ],
+                "translated-messages": [
+                    "The x is not a valid country."
+                ]
+            },
+            {
+                "id": "validation-country-alpha3",
+                "value": "USA",
+                "passes": false,
+                "messages": [
+                    "validation.invalid_country"
+                ],
+                "translated-messages": [
+                    "The x is not a valid country."
+                ]
+            },
+            {
+                "id": "validation-country-one-letter",
+                "value": "u",
+                "passes": false,
+                "messages": [
+                    "validation.invalid_country"
+                ],
+                "translated-messages": [
+                    "The x is not a valid country."
+                ]
+            },
+            {
+                "id": "validation-country-empty",
+                "value": "",
+                "passes": true,
+                "messages": [],
+                "translated-messages": []
+            },
+            {
+                "id": "validation-country-blank",
+                "value": " ",
+                "passes": true,
+                "messages": [],
+                "translated-messages": []
+            },
+            {
+                "id": "validation-country-null",
+                "value": null,
+                "passes": false,
+                "messages": [
+                    "validation.invalid_country"
+                ],
+                "translated-messages": [
+                    "The x is not a valid country."
+                ]
+            },
+            {
+                "id": "validation-country-integer",
+                "value": 12,
+                "passes": false,
+                "messages": [
+                    "validation.invalid_country"
+                ],
+                "translated-messages": [
+                    "The x is not a valid country."
+                ]
+            },
+            {
+                "id": "validation-country-float",
+                "value": 1.5,
+                "passes": false,
+                "messages": [
+                    "validation.invalid_country"
+                ],
+                "translated-messages": [
+                    "The x is not a valid country."
+                ]
+            },
+            {
+                "id": "validation-country-empty-list",
+                "value": [],
+                "passes": false,
+                "messages": [
+                    "validation.invalid_country"
+                ],
+                "translated-messages": [
+                    "The x is not a valid country."
+                ]
+            },
+            {
+                "id": "validation-country-list",
+                "value": [
+                    "us"
+                ],
+                "passes": false,
+                "messages": [
+                    "validation.invalid_country"
+                ],
+                "translated-messages": [
+                    "The x is not a valid country."
+                ]
+            },
+            {
+                "id": "validation-country-list-of-letters",
+                "value": [
+                    "u",
+                    "s"
+                ],
+                "passes": false,
+                "messages": [
+                    "validation.invalid_country"
+                ],
+                "translated-messages": [
+                    "The x is not a valid country."
+                ]
+            },
+            {
+                "id": "validation-country-true",
+                "value": true,
+                "passes": false,
+                "messages": [
+                    "validation.invalid_country"
+                ],
+                "translated-messages": [
+                    "The x is not a valid country."
+                ]
+            },
+            {
+                "id": "validation-country-false",
+                "value": false,
+                "passes": false,
+                "messages": [
+                    "validation.invalid_country"
+                ],
+                "translated-messages": [
+                    "The x is not a valid country."
+                ]
+            },
+            {
+                "id": "validation-country-kelvin-sign",
+                "value": "KR",
+                "passes": true,
+                "messages": [],
+                "translated-messages": []
+            },
+            {
+                "id": "validation-country-long-s",
+                "value": "uſd",
+                "passes": false,
+                "messages": [
+                    "validation.invalid_country"
+                ],
+                "translated-messages": [
+                    "The x is not a valid country."
+                ]
+            },
+            {
+                "id": "validation-country-capital-i-with-dot",
+                "value": "İT",
+                "passes": false,
+                "messages": [
+                    "validation.invalid_country"
+                ],
+                "translated-messages": [
+                    "The x is not a valid country."
+                ]
+            },
+            {
+                "id": "validation-country-dotless-i",
+                "value": "ıdr",
+                "passes": false,
+                "messages": [
+                    "validation.invalid_country"
+                ],
+                "translated-messages": [
+                    "The x is not a valid country."
+                ]
+            },
+            {
+                "id": "validation-country-trailing-space",
+                "value": "us ",
+                "passes": false,
+                "messages": [
+                    "validation.invalid_country"
+                ],
+                "translated-messages": [
+                    "The x is not a valid country."
+                ]
+            },
+            {
+                "id": "validation-country-leading-space",
+                "value": " us",
+                "passes": false,
+                "messages": [
+                    "validation.invalid_country"
+                ],
+                "translated-messages": [
+                    "The x is not a valid country."
+                ]
+            },
+            {
+                "id": "validation-country-flag-emoji",
+                "value": "🇺🇸",
+                "passes": false,
+                "messages": [
+                    "validation.invalid_country"
+                ],
+                "translated-messages": [
+                    "The x is not a valid country."
+                ]
+            },
+            {
+                "id": "validation-country-digit",
+                "value": "U1",
+                "passes": false,
+                "messages": [
+                    "validation.invalid_country"
+                ],
+                "translated-messages": [
+                    "The x is not a valid country."
+                ]
+            },
+            {
+                "id": "validation-country-hyphen",
+                "value": "US-",
+                "passes": false,
+                "messages": [
+                    "validation.invalid_country"
+                ],
+                "translated-messages": [
+                    "The x is not a valid country."
+                ]
+            },
+            {
+                "id": "validation-country-newline",
+                "value": "US\n",
+                "passes": false,
+                "messages": [
+                    "validation.invalid_country"
+                ],
+                "translated-messages": [
+                    "The x is not a valid country."
+                ]
+            },
+            {
+                "id": "validation-country-combining-mark",
+                "value": "UŚ",
+                "passes": false,
+                "messages": [
+                    "validation.invalid_country"
+                ],
+                "translated-messages": [
+                    "The x is not a valid country."
+                ]
+            },
+            {
+                "id": "validation-country-missing",
+                "value": null,
+                "passes": true,
+                "messages": [],
+                "translated-messages": []
+            }
+        ],
+        "currency": [
+            {
+                "id": "validation-currency-lower",
+                "value": "us",
+                "passes": false,
+                "messages": [
+                    "validation.invalid_currency"
+                ],
+                "translated-messages": [
+                    "The x is not a valid currency."
+                ]
+            },
+            {
+                "id": "validation-currency-upper",
+                "value": "US",
+                "passes": false,
+                "messages": [
+                    "validation.invalid_currency"
+                ],
+                "translated-messages": [
+                    "The x is not a valid currency."
+                ]
+            },
+            {
+                "id": "validation-currency-mixed",
+                "value": "Eg",
+                "passes": false,
+                "messages": [
+                    "validation.invalid_currency"
+                ],
+                "translated-messages": [
+                    "The x is not a valid currency."
+                ]
+            },
+            {
+                "id": "validation-currency-unknown",
+                "value": "xx",
+                "passes": false,
+                "messages": [
+                    "validation.invalid_currency"
+                ],
+                "translated-messages": [
+                    "The x is not a valid currency."
+                ]
+            },
+            {
+                "id": "validation-currency-alpha3",
+                "value": "USA",
+                "passes": false,
+                "messages": [
+                    "validation.invalid_currency"
+                ],
+                "translated-messages": [
+                    "The x is not a valid currency."
+                ]
+            },
+            {
+                "id": "validation-currency-one-letter",
+                "value": "u",
+                "passes": false,
+                "messages": [
+                    "validation.invalid_currency"
+                ],
+                "translated-messages": [
+                    "The x is not a valid currency."
+                ]
+            },
+            {
+                "id": "validation-currency-empty",
+                "value": "",
+                "passes": true,
+                "messages": [],
+                "translated-messages": []
+            },
+            {
+                "id": "validation-currency-blank",
+                "value": " ",
+                "passes": true,
+                "messages": [],
+                "translated-messages": []
+            },
+            {
+                "id": "validation-currency-null",
+                "value": null,
+                "passes": false,
+                "messages": [
+                    "validation.invalid_currency"
+                ],
+                "translated-messages": [
+                    "The x is not a valid currency."
+                ]
+            },
+            {
+                "id": "validation-currency-integer",
+                "value": 12,
+                "passes": false,
+                "messages": [
+                    "validation.invalid_currency"
+                ],
+                "translated-messages": [
+                    "The x is not a valid currency."
+                ]
+            },
+            {
+                "id": "validation-currency-float",
+                "value": 1.5,
+                "passes": false,
+                "messages": [
+                    "validation.invalid_currency"
+                ],
+                "translated-messages": [
+                    "The x is not a valid currency."
+                ]
+            },
+            {
+                "id": "validation-currency-empty-list",
+                "value": [],
+                "passes": false,
+                "messages": [
+                    "validation.invalid_currency"
+                ],
+                "translated-messages": [
+                    "The x is not a valid currency."
+                ]
+            },
+            {
+                "id": "validation-currency-list",
+                "value": [
+                    "us"
+                ],
+                "passes": false,
+                "messages": [
+                    "validation.invalid_currency"
+                ],
+                "translated-messages": [
+                    "The x is not a valid currency."
+                ]
+            },
+            {
+                "id": "validation-currency-list-of-letters",
+                "value": [
+                    "u",
+                    "s"
+                ],
+                "passes": false,
+                "messages": [
+                    "validation.invalid_currency"
+                ],
+                "translated-messages": [
+                    "The x is not a valid currency."
+                ]
+            },
+            {
+                "id": "validation-currency-true",
+                "value": true,
+                "passes": false,
+                "messages": [
+                    "validation.invalid_currency"
+                ],
+                "translated-messages": [
+                    "The x is not a valid currency."
+                ]
+            },
+            {
+                "id": "validation-currency-false",
+                "value": false,
+                "passes": false,
+                "messages": [
+                    "validation.invalid_currency"
+                ],
+                "translated-messages": [
+                    "The x is not a valid currency."
+                ]
+            },
+            {
+                "id": "validation-currency-kelvin-sign",
+                "value": "KR",
+                "passes": false,
+                "messages": [
+                    "validation.invalid_currency"
+                ],
+                "translated-messages": [
+                    "The x is not a valid currency."
+                ]
+            },
+            {
+                "id": "validation-currency-long-s",
+                "value": "uſd",
+                "passes": true,
+                "messages": [],
+                "translated-messages": []
+            },
+            {
+                "id": "validation-currency-capital-i-with-dot",
+                "value": "İT",
+                "passes": false,
+                "messages": [
+                    "validation.invalid_currency"
+                ],
+                "translated-messages": [
+                    "The x is not a valid currency."
+                ]
+            },
+            {
+                "id": "validation-currency-dotless-i",
+                "value": "ıdr",
+                "passes": true,
+                "messages": [],
+                "translated-messages": []
+            },
+            {
+                "id": "validation-currency-trailing-space",
+                "value": "us ",
+                "passes": false,
+                "messages": [
+                    "validation.invalid_currency"
+                ],
+                "translated-messages": [
+                    "The x is not a valid currency."
+                ]
+            },
+            {
+                "id": "validation-currency-leading-space",
+                "value": " us",
+                "passes": false,
+                "messages": [
+                    "validation.invalid_currency"
+                ],
+                "translated-messages": [
+                    "The x is not a valid currency."
+                ]
+            },
+            {
+                "id": "validation-currency-flag-emoji",
+                "value": "🇺🇸",
+                "passes": false,
+                "messages": [
+                    "validation.invalid_currency"
+                ],
+                "translated-messages": [
+                    "The x is not a valid currency."
+                ]
+            },
+            {
+                "id": "validation-currency-digit",
+                "value": "U1",
+                "passes": false,
+                "messages": [
+                    "validation.invalid_currency"
+                ],
+                "translated-messages": [
+                    "The x is not a valid currency."
+                ]
+            },
+            {
+                "id": "validation-currency-hyphen",
+                "value": "US-",
+                "passes": false,
+                "messages": [
+                    "validation.invalid_currency"
+                ],
+                "translated-messages": [
+                    "The x is not a valid currency."
+                ]
+            },
+            {
+                "id": "validation-currency-newline",
+                "value": "US\n",
+                "passes": false,
+                "messages": [
+                    "validation.invalid_currency"
+                ],
+                "translated-messages": [
+                    "The x is not a valid currency."
+                ]
+            },
+            {
+                "id": "validation-currency-combining-mark",
+                "value": "UŚ",
+                "passes": false,
+                "messages": [
+                    "validation.invalid_currency"
+                ],
+                "translated-messages": [
+                    "The x is not a valid currency."
+                ]
+            },
+            {
+                "id": "validation-currency-missing",
+                "value": null,
+                "passes": true,
+                "messages": [],
+                "translated-messages": []
+            }
+        ]
+    },
+    "provider": [
         {
-            "id": "valid_lower",
-            "value": "us",
-            "valid": true
-        },
-        {
-            "id": "valid_upper",
-            "value": "US",
-            "valid": true
-        },
-        {
-            "id": "valid_mixed",
-            "value": "Eg",
-            "valid": true
-        },
-        {
-            "id": "invalid_unknown",
-            "value": "xx",
-            "valid": false
-        },
-        {
-            "id": "invalid_alpha3",
-            "value": "USA",
-            "valid": false
-        },
-        {
-            "id": "invalid_short",
-            "value": "u",
-            "valid": false
-        },
-        {
-            "id": "invalid_empty",
-            "value": "",
-            "valid": false
-        },
-        {
-            "id": "invalid_whitespace",
-            "value": "US ",
-            "valid": false
-        },
-        {
-            "id": "invalid_int",
-            "value": 12,
-            "valid": false
-        },
-        {
-            "id": "invalid_null",
-            "value": null,
-            "valid": false
-        },
-        {
-            "id": "unicode_kelvin_kr",
-            "value": "KR",
-            "valid": true
+            "id": "validation-registered-by-the-provider",
+            "value": {
+                "country": true,
+                "currency": true
+            }
         }
     ],
-    "currency": [
+    "implicit": [
         {
-            "id": "valid_upper",
-            "value": "USD",
-            "valid": true
-        },
-        {
-            "id": "valid_lower",
-            "value": "usd",
-            "valid": true
-        },
-        {
-            "id": "valid_mixed",
-            "value": "EgP",
-            "valid": true
-        },
-        {
-            "id": "invalid_unknown",
-            "value": "XXX",
-            "valid": false
-        },
-        {
-            "id": "invalid_short",
-            "value": "US",
-            "valid": false
-        },
-        {
-            "id": "invalid_empty",
-            "value": "",
-            "valid": false
-        },
-        {
-            "id": "invalid_int",
-            "value": 840,
-            "valid": false
-        },
-        {
-            "id": "invalid_null",
-            "value": null,
-            "valid": false
-        },
-        {
-            "id": "unicode_long_s_usd",
-            "value": "uſd",
-            "valid": true
+            "id": "validation-rules-are-not-implicit",
+            "value": {
+                "blank-passes-without-required": true,
+                "blank-fails-with-required": true,
+                "missing-fails-with-required": true
+            }
         }
     ]
 }

@@ -1,0 +1,627 @@
+{
+    "methods": [
+        {
+            "method": "Rinvex\\Country\\Country::__construct",
+            "parameters": [
+                "$attributes"
+            ],
+            "return": ""
+        },
+        {
+            "method": "Rinvex\\Country\\Country::setAttributes",
+            "parameters": [
+                "$attributes"
+            ],
+            "return": "static"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getAttributes",
+            "parameters": [],
+            "return": "?array"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::set",
+            "parameters": [
+                "$key",
+                "$value"
+            ],
+            "return": "static"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::get",
+            "parameters": [
+                "$key",
+                "$default"
+            ],
+            "return": ""
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getName",
+            "parameters": [],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getOfficialName",
+            "parameters": [],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getNativeName",
+            "parameters": [
+                "$languageCode"
+            ],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getNativeOfficialName",
+            "parameters": [
+                "$languageCode"
+            ],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getNativeNames",
+            "parameters": [],
+            "return": "?array"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getDemonym",
+            "parameters": [],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getCapital",
+            "parameters": [],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getIsoAlpha2",
+            "parameters": [],
+            "return": ""
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getIsoAlpha3",
+            "parameters": [],
+            "return": ""
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getIsoNumeric",
+            "parameters": [],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getCurrency",
+            "parameters": [
+                "$currency"
+            ],
+            "return": "?array"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getCurrencies",
+            "parameters": [],
+            "return": "?array"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getTld",
+            "parameters": [],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getTlds",
+            "parameters": [],
+            "return": "?array"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getAltSpellings",
+            "parameters": [],
+            "return": "?array"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getLanguage",
+            "parameters": [
+                "$languageCode"
+            ],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getLanguages",
+            "parameters": [],
+            "return": "?array"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getTranslations",
+            "parameters": [],
+            "return": "array"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getTranslation",
+            "parameters": [
+                "$languageCode"
+            ],
+            "return": "array"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getGeodata",
+            "parameters": [],
+            "return": "?array"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getContinent",
+            "parameters": [],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::usesPostalCode",
+            "parameters": [],
+            "return": ""
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getLatitude",
+            "parameters": [],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getLongitude",
+            "parameters": [],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getLatitudeDesc",
+            "parameters": [],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getLongitudeDesc",
+            "parameters": [],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getMaxLatitude",
+            "parameters": [],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getMaxLongitude",
+            "parameters": [],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getMinLatitude",
+            "parameters": [],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getMinLongitude",
+            "parameters": [],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getArea",
+            "parameters": [],
+            "return": "?int"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getRegion",
+            "parameters": [],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getSubregion",
+            "parameters": [],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getWorldRegion",
+            "parameters": [],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getRegionCode",
+            "parameters": [],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getSubregionCode",
+            "parameters": [],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::isLandlocked",
+            "parameters": [],
+            "return": ""
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getBorders",
+            "parameters": [],
+            "return": "?array"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::isIndependent",
+            "parameters": [],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getCallingCode",
+            "parameters": [],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getCallingCodes",
+            "parameters": [],
+            "return": "?array"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getNationalPrefix",
+            "parameters": [],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getNationalNumberLength",
+            "parameters": [],
+            "return": "?int"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getNationalNumberLengths",
+            "parameters": [],
+            "return": "?array"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getNationalDestinationCodeLength",
+            "parameters": [],
+            "return": "?int"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getnationaldestinationcodelengths",
+            "parameters": [],
+            "return": "?array"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getInternationalPrefix",
+            "parameters": [],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getExtra",
+            "parameters": [],
+            "return": "?array"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getGeonameid",
+            "parameters": [],
+            "return": "?int"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getEdgar",
+            "parameters": [],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getItu",
+            "parameters": [],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getMarc",
+            "parameters": [],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getWmo",
+            "parameters": [],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getDs",
+            "parameters": [],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getFifa",
+            "parameters": [],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getFips",
+            "parameters": [],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getGaul",
+            "parameters": [],
+            "return": "?int"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getIoc",
+            "parameters": [],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getCowc",
+            "parameters": [],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getCown",
+            "parameters": [],
+            "return": "?int"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getFao",
+            "parameters": [],
+            "return": "?int"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getImf",
+            "parameters": [],
+            "return": "?int"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getAr5",
+            "parameters": [],
+            "return": ""
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getAddressFormat",
+            "parameters": [],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::isEuMember",
+            "parameters": [],
+            "return": ""
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getDataProtection",
+            "parameters": [],
+            "return": ""
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getVatRates",
+            "parameters": [],
+            "return": "?array"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getEmoji",
+            "parameters": [],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getGeoJson",
+            "parameters": [],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getFlag",
+            "parameters": [],
+            "return": "?string"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getDivisions",
+            "parameters": [],
+            "return": "?array"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getDivision",
+            "parameters": [
+                "$division"
+            ],
+            "return": "?array"
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getTimezones",
+            "parameters": [],
+            "return": ""
+        },
+        {
+            "method": "Rinvex\\Country\\Country::getLocales",
+            "parameters": [],
+            "return": ""
+        },
+        {
+            "method": "Rinvex\\Country\\CountryLoader::country",
+            "parameters": [
+                "$code",
+                "$hydrate"
+            ],
+            "return": ""
+        },
+        {
+            "method": "Rinvex\\Country\\CountryLoader::countries",
+            "parameters": [
+                "$longlist",
+                "$hydrate"
+            ],
+            "return": ""
+        },
+        {
+            "method": "Rinvex\\Country\\CountryLoader::where",
+            "parameters": [
+                "$key",
+                "$operator",
+                "$value"
+            ],
+            "return": "array"
+        },
+        {
+            "method": "Rinvex\\Country\\CurrencyLoader::currencies",
+            "parameters": [
+                "$longlist"
+            ],
+            "return": "array"
+        },
+        {
+            "method": "Rinvex\\Country\\Providers\\CountryServiceProvider::boot",
+            "parameters": [],
+            "return": "void"
+        },
+        {
+            "method": "Rinvex\\Country\\CountryLoaderException::invalidCountry",
+            "parameters": [],
+            "return": "static"
+        }
+    ],
+    "helpers": [
+        "countries",
+        "country",
+        "currencies"
+    ],
+    "inherited": [
+        {
+            "method": "Rinvex\\Country\\Providers\\CountryServiceProvider::__construct",
+            "parameters": [
+                "$app"
+            ],
+            "return": ""
+        },
+        {
+            "method": "Rinvex\\Country\\Providers\\CountryServiceProvider::register",
+            "parameters": [],
+            "return": ""
+        },
+        {
+            "method": "Rinvex\\Country\\Providers\\CountryServiceProvider::booting",
+            "parameters": [
+                "$callback"
+            ],
+            "return": ""
+        },
+        {
+            "method": "Rinvex\\Country\\Providers\\CountryServiceProvider::booted",
+            "parameters": [
+                "$callback"
+            ],
+            "return": ""
+        },
+        {
+            "method": "Rinvex\\Country\\Providers\\CountryServiceProvider::callBootingCallbacks",
+            "parameters": [],
+            "return": ""
+        },
+        {
+            "method": "Rinvex\\Country\\Providers\\CountryServiceProvider::callBootedCallbacks",
+            "parameters": [],
+            "return": ""
+        },
+        {
+            "method": "Rinvex\\Country\\Providers\\CountryServiceProvider::pathsToPublish",
+            "parameters": [
+                "$provider",
+                "$group"
+            ],
+            "return": ""
+        },
+        {
+            "method": "Rinvex\\Country\\Providers\\CountryServiceProvider::publishableProviders",
+            "parameters": [],
+            "return": ""
+        },
+        {
+            "method": "Rinvex\\Country\\Providers\\CountryServiceProvider::publishableMigrationPaths",
+            "parameters": [],
+            "return": ""
+        },
+        {
+            "method": "Rinvex\\Country\\Providers\\CountryServiceProvider::publishableGroups",
+            "parameters": [],
+            "return": ""
+        },
+        {
+            "method": "Rinvex\\Country\\Providers\\CountryServiceProvider::commands",
+            "parameters": [
+                "$commands"
+            ],
+            "return": ""
+        },
+        {
+            "method": "Rinvex\\Country\\Providers\\CountryServiceProvider::provides",
+            "parameters": [],
+            "return": ""
+        },
+        {
+            "method": "Rinvex\\Country\\Providers\\CountryServiceProvider::when",
+            "parameters": [],
+            "return": ""
+        },
+        {
+            "method": "Rinvex\\Country\\Providers\\CountryServiceProvider::isDeferred",
+            "parameters": [],
+            "return": ""
+        },
+        {
+            "method": "Rinvex\\Country\\Providers\\CountryServiceProvider::defaultProviders",
+            "parameters": [],
+            "return": ""
+        },
+        {
+            "method": "Rinvex\\Country\\Providers\\CountryServiceProvider::addProviderToBootstrapFile",
+            "parameters": [
+                "$provider",
+                "$path"
+            ],
+            "return": ""
+        },
+        {
+            "method": "Rinvex\\Country\\Providers\\CountryServiceProvider::removeProviderFromBootstrapFile",
+            "parameters": [
+                "$providersToRemove",
+                "$path",
+                "$strict"
+            ],
+            "return": ""
+        },
+        {
+            "method": "Rinvex\\Country\\CountryLoaderException::__construct",
+            "parameters": [
+                "$message",
+                "$code",
+                "$previous"
+            ],
+            "return": ""
+        },
+        {
+            "method": "Rinvex\\Country\\CountryLoaderException::__wakeup",
+            "parameters": [],
+            "return": ""
+        },
+        {
+            "method": "Rinvex\\Country\\CountryLoaderException::getMessage",
+            "parameters": [],
+            "return": "string"
+        },
+        {
+            "method": "Rinvex\\Country\\CountryLoaderException::getCode",
+            "parameters": [],
+            "return": ""
+        },
+        {
+            "method": "Rinvex\\Country\\CountryLoaderException::getFile",
+            "parameters": [],
+            "return": "string"
+        },
+        {
+            "method": "Rinvex\\Country\\CountryLoaderException::getLine",
+            "parameters": [],
+            "return": "int"
+        },
+        {
+            "method": "Rinvex\\Country\\CountryLoaderException::getTrace",
+            "parameters": [],
+            "return": "array"
+        },
+        {
+            "method": "Rinvex\\Country\\CountryLoaderException::getPrevious",
+            "parameters": [],
+            "return": "?Throwable"
+        },
+        {
+            "method": "Rinvex\\Country\\CountryLoaderException::getTraceAsString",
+            "parameters": [],
+            "return": "string"
+        },
+        {
+            "method": "Rinvex\\Country\\CountryLoaderException::__toString",
+            "parameters": [],
+            "return": "string"
+        }
+    ]
+}

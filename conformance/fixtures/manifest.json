@@ -1,0 +1,18 @@
+{
+    "generator": "conformance/php/generate.php",
+    "php": "8.5.12",
+    "packages": {
+        "rinvex/countries": "v9.1.0",
+        "laravel/framework": "v13.45.0"
+    },
+    "upstream_commit": "7ece458023997be0a1ea2b547b3919818b70a6c1",
+    "icu": "76.1",
+    "tzdata": "0.system",
+    "os_tzdata": "2025b-4",
+    "mbstring": "8.5.12",
+    "format_version": 2,
+    "cases": 5590,
+    "design": [
+        "timezones_locales.json"
+    ]
+}

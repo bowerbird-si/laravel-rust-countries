@@ -89,20 +89,20 @@ let details = currencies_long();   // BTreeMap: code => ISO 4217 name, numeric c
 case. Both implement Laravel for Rust's `ValidationRule`:
 
 ```rust
-use std::collections::BTreeMap;
-
-use laravel::validation::{InputValue, Rule, Validator};
+use laravel::validation::{Rule, Rules};
 use laravel_rust_countries::{CountryRule, CurrencyRule};
+use serde_json::json;
 
-let mut data = BTreeMap::new();
-data.insert("country".to_owned(), InputValue::String("BE".to_owned()));
-data.insert("currency".to_owned(), InputValue::String("eur".to_owned()));
+let rules = Rules::new()
+    .field("country", [Rule::from(CountryRule::new())])
+    .field("currency", [Rule::from(CurrencyRule::new())]);
 
-let mut rules = BTreeMap::new();
-rules.insert("country".to_owned(), vec![Rule::from(CountryRule::new())]);
-rules.insert("currency".to_owned(), vec![Rule::from(CurrencyRule::new())]);
+let input = serde_json::from_value(json!({
+    "country": "BE",
+    "currency": "eur",
+}))?;
 
-Validator::new(data, rules).validate().await?;
+rules.validate(&input).await?;
 ```
 
 This runs inside an async handler. A failing field gets `INVALID_COUNTRY_MESSAGE` or
@@ -124,8 +124,7 @@ let app = Application::configure()
     .with_providers(|providers| {
         providers.add(CountryServiceProvider::new());
     })
-    .create()
-    .await?;
+    .create();
 ```
 
 Next: [Migrating from PHP](migrating-from-php.md) maps each PHP call to its Rust equivalent.

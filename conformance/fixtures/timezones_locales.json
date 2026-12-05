@@ -1,1978 +1,2553 @@
 {
-    "provenance": {
-        "upstream": {
-            "package": "rinvex/countries",
-            "version": "v9.1.0"
-        },
-        "php": "8.5.12",
-        "icu": "72.1",
-        "tzdb": "2026.5",
-        "os_tzdata": "2026c-0+deb12u1",
-        "extensions": {
-            "intl": true,
-            "mbstring": true
-        }
-    },
-    "timezones": {
-        "ad": [
-            "Europe/Andorra"
-        ],
-        "ae": [
-            "Asia/Dubai"
-        ],
-        "af": [
-            "Asia/Kabul"
-        ],
-        "ag": [
-            "America/Antigua"
-        ],
-        "ai": [
-            "America/Anguilla"
-        ],
-        "al": [
-            "Europe/Tirane"
-        ],
-        "am": [
-            "Asia/Yerevan"
-        ],
-        "ao": [
-            "Africa/Luanda"
-        ],
-        "aq": [
-            "Antarctica/Casey",
-            "Antarctica/Davis",
-            "Antarctica/DumontDUrville",
-            "Antarctica/Mawson",
-            "Antarctica/McMurdo",
-            "Antarctica/Palmer",
-            "Antarctica/Rothera",
-            "Antarctica/Syowa",
-            "Antarctica/Troll",
-            "Antarctica/Vostok"
-        ],
-        "ar": [
-            "America/Argentina/Buenos_Aires",
-            "America/Argentina/Catamarca",
-            "America/Argentina/Cordoba",
-            "America/Argentina/Jujuy",
-            "America/Argentina/La_Rioja",
-            "America/Argentina/Mendoza",
-            "America/Argentina/Rio_Gallegos",
-            "America/Argentina/Salta",
-            "America/Argentina/San_Juan",
-            "America/Argentina/San_Luis",
-            "America/Argentina/Tucuman",
-            "America/Argentina/Ushuaia"
-        ],
-        "as": [
-            "Pacific/Pago_Pago"
-        ],
-        "at": [
-            "Europe/Vienna"
-        ],
-        "au": [
-            "Antarctica/Macquarie",
-            "Australia/Adelaide",
-            "Australia/Brisbane",
-            "Australia/Broken_Hill",
-            "Australia/Darwin",
-            "Australia/Eucla",
-            "Australia/Hobart",
-            "Australia/Lindeman",
-            "Australia/Lord_Howe",
-            "Australia/Melbourne",
-            "Australia/Perth",
-            "Australia/Sydney"
-        ],
-        "aw": [
-            "America/Aruba"
-        ],
-        "ax": [
-            "Europe/Mariehamn"
-        ],
-        "az": [
-            "Asia/Baku"
-        ],
-        "ba": [
-            "Europe/Sarajevo"
-        ],
-        "bb": [
-            "America/Barbados"
-        ],
-        "bd": [
-            "Asia/Dhaka"
-        ],
-        "be": [
-            "Europe/Brussels"
-        ],
-        "bf": [
-            "Africa/Ouagadougou"
-        ],
-        "bg": [
-            "Europe/Sofia"
-        ],
-        "bh": [
-            "Asia/Bahrain"
-        ],
-        "bi": [
-            "Africa/Bujumbura"
-        ],
-        "bj": [
-            "Africa/Porto-Novo"
-        ],
-        "bl": [
-            "America/St_Barthelemy"
-        ],
-        "bm": [
-            "Atlantic/Bermuda"
-        ],
-        "bn": [
-            "Asia/Brunei"
-        ],
-        "bo": [
-            "America/La_Paz"
-        ],
-        "bq": [
-            "America/Kralendijk"
-        ],
-        "br": [
-            "America/Araguaina",
-            "America/Bahia",
-            "America/Belem",
-            "America/Boa_Vista",
-            "America/Campo_Grande",
-            "America/Cuiaba",
-            "America/Eirunepe",
-            "America/Fortaleza",
-            "America/Maceio",
-            "America/Manaus",
-            "America/Noronha",
-            "America/Porto_Velho",
-            "America/Recife",
-            "America/Rio_Branco",
-            "America/Santarem",
-            "America/Sao_Paulo"
-        ],
-        "bs": [
-            "America/Nassau"
-        ],
-        "bt": [
-            "Asia/Thimphu"
-        ],
-        "bv": [],
-        "bw": [
-            "Africa/Gaborone"
-        ],
-        "by": [
-            "Europe/Minsk"
-        ],
-        "bz": [
-            "America/Belize"
-        ],
-        "ca": [
-            "America/Atikokan",
-            "America/Blanc-Sablon",
-            "America/Cambridge_Bay",
-            "America/Creston",
-            "America/Dawson",
-            "America/Dawson_Creek",
-            "America/Edmonton",
-            "America/Fort_Nelson",
-            "America/Glace_Bay",
-            "America/Goose_Bay",
-            "America/Halifax",
-            "America/Inuvik",
-            "America/Iqaluit",
-            "America/Moncton",
-            "America/Rankin_Inlet",
-            "America/Regina",
-            "America/Resolute",
-            "America/St_Johns",
-            "America/Swift_Current",
-            "America/Toronto",
-            "America/Vancouver",
-            "America/Whitehorse",
-            "America/Winnipeg"
-        ],
-        "cc": [
-            "Indian/Cocos"
-        ],
-        "cd": [
-            "Africa/Kinshasa",
-            "Africa/Lubumbashi"
-        ],
-        "cf": [
-            "Africa/Bangui"
-        ],
-        "cg": [
-            "Africa/Brazzaville"
-        ],
-        "ch": [
-            "Europe/Zurich"
-        ],
-        "ci": [
-            "Africa/Abidjan"
-        ],
-        "ck": [
-            "Pacific/Rarotonga"
-        ],
-        "cl": [
-            "America/Coyhaique",
-            "America/Punta_Arenas",
-            "America/Santiago",
-            "Pacific/Easter"
-        ],
-        "cm": [
-            "Africa/Douala"
-        ],
-        "cn": [
-            "Asia/Shanghai",
-            "Asia/Urumqi"
-        ],
-        "co": [
-            "America/Bogota"
-        ],
-        "cr": [
-            "America/Costa_Rica"
-        ],
-        "cu": [
-            "America/Havana"
-        ],
-        "cv": [
-            "Atlantic/Cape_Verde"
-        ],
-        "cw": [
-            "America/Curacao"
-        ],
-        "cx": [
-            "Indian/Christmas"
-        ],
-        "cy": [
-            "Asia/Famagusta",
-            "Asia/Nicosia"
-        ],
-        "cz": [
-            "Europe/Prague"
-        ],
-        "de": [
-            "Europe/Berlin",
-            "Europe/Busingen"
-        ],
-        "dj": [
-            "Africa/Djibouti"
-        ],
-        "dk": [
-            "Europe/Copenhagen"
-        ],
-        "dm": [
-            "America/Dominica"
-        ],
-        "do": [
-            "America/Santo_Domingo"
-        ],
-        "dz": [
-            "Africa/Algiers"
-        ],
-        "ec": [
-            "America/Guayaquil",
-            "Pacific/Galapagos"
-        ],
-        "ee": [
-            "Europe/Tallinn"
-        ],
-        "eg": [
-            "Africa/Cairo"
-        ],
-        "eh": [
-            "Africa/El_Aaiun"
-        ],
-        "er": [
-            "Africa/Asmara"
-        ],
-        "es": [
+    "id": "timezone-locale-environment",
+    "kind": "design",
+    "all_zones": [
+        [
+            "Africa/Abidjan",
+            "CI"
+        ],
+        [
+            "Africa/Accra",
+            "GH"
+        ],
+        [
+            "Africa/Addis_Ababa",
+            "ET"
+        ],
+        [
+            "Africa/Algiers",
+            "DZ"
+        ],
+        [
+            "Africa/Asmara",
+            "ER"
+        ],
+        [
+            "Africa/Bamako",
+            "ML"
+        ],
+        [
+            "Africa/Bangui",
+            "CF"
+        ],
+        [
+            "Africa/Banjul",
+            "GM"
+        ],
+        [
+            "Africa/Bissau",
+            "GW"
+        ],
+        [
+            "Africa/Blantyre",
+            "MW"
+        ],
+        [
+            "Africa/Brazzaville",
+            "CG"
+        ],
+        [
+            "Africa/Bujumbura",
+            "BI"
+        ],
+        [
+            "Africa/Cairo",
+            "EG"
+        ],
+        [
+            "Africa/Casablanca",
+            "MA"
+        ],
+        [
             "Africa/Ceuta",
-            "Atlantic/Canary",
-            "Europe/Madrid"
+            "ES"
+        ],
+        [
+            "Africa/Conakry",
+            "GN"
+        ],
+        [
+            "Africa/Dakar",
+            "SN"
+        ],
+        [
+            "Africa/Dar_es_Salaam",
+            "TZ"
+        ],
+        [
+            "Africa/Djibouti",
+            "DJ"
+        ],
+        [
+            "Africa/Douala",
+            "CM"
+        ],
+        [
+            "Africa/El_Aaiun",
+            "EH"
+        ],
+        [
+            "Africa/Freetown",
+            "SL"
+        ],
+        [
+            "Africa/Gaborone",
+            "BW"
+        ],
+        [
+            "Africa/Harare",
+            "ZW"
+        ],
+        [
+            "Africa/Johannesburg",
+            "ZA"
+        ],
+        [
+            "Africa/Juba",
+            "SS"
+        ],
+        [
+            "Africa/Kampala",
+            "UG"
+        ],
+        [
+            "Africa/Khartoum",
+            "SD"
         ],
-        "et": [
-            "Africa/Addis_Ababa"
+        [
+            "Africa/Kigali",
+            "RW"
         ],
-        "fi": [
-            "Europe/Helsinki"
+        [
+            "Africa/Kinshasa",
+            "CD"
         ],
-        "fj": [
-            "Pacific/Fiji"
+        [
+            "Africa/Lagos",
+            "NG"
         ],
-        "fk": [
-            "Atlantic/Stanley"
+        [
+            "Africa/Libreville",
+            "GA"
         ],
-        "fm": [
-            "Pacific/Chuuk",
-            "Pacific/Kosrae",
-            "Pacific/Pohnpei"
+        [
+            "Africa/Lome",
+            "TG"
         ],
-        "fo": [
-            "Atlantic/Faroe"
+        [
+            "Africa/Luanda",
+            "AO"
         ],
-        "fr": [
-            "Europe/Paris"
+        [
+            "Africa/Lubumbashi",
+            "CD"
         ],
-        "ga": [
-            "Africa/Libreville"
+        [
+            "Africa/Lusaka",
+            "ZM"
         ],
-        "gb": [
-            "Europe/London"
+        [
+            "Africa/Malabo",
+            "GQ"
         ],
-        "gd": [
-            "America/Grenada"
+        [
+            "Africa/Maputo",
+            "MZ"
         ],
-        "ge": [
-            "Asia/Tbilisi"
+        [
+            "Africa/Maseru",
+            "LS"
         ],
-        "gf": [
-            "America/Cayenne"
+        [
+            "Africa/Mbabane",
+            "SZ"
         ],
-        "gg": [
-            "Europe/Guernsey"
+        [
+            "Africa/Mogadishu",
+            "SO"
         ],
-        "gh": [
-            "Africa/Accra"
+        [
+            "Africa/Monrovia",
+            "LR"
         ],
-        "gi": [
-            "Europe/Gibraltar"
+        [
+            "Africa/Nairobi",
+            "KE"
         ],
-        "gl": [
-            "America/Danmarkshavn",
-            "America/Nuuk",
-            "America/Scoresbysund",
-            "America/Thule"
+        [
+            "Africa/Ndjamena",
+            "TD"
         ],
-        "gm": [
-            "Africa/Banjul"
+        [
+            "Africa/Niamey",
+            "NE"
         ],
-        "gn": [
-            "Africa/Conakry"
+        [
+            "Africa/Nouakchott",
+            "MR"
         ],
-        "gp": [
-            "America/Guadeloupe"
+        [
+            "Africa/Ouagadougou",
+            "BF"
         ],
-        "gq": [
-            "Africa/Malabo"
+        [
+            "Africa/Porto-Novo",
+            "BJ"
         ],
-        "gr": [
-            "Europe/Athens"
+        [
+            "Africa/Sao_Tome",
+            "ST"
         ],
-        "gs": [
-            "Atlantic/South_Georgia"
+        [
+            "Africa/Tripoli",
+            "LY"
         ],
-        "gt": [
-            "America/Guatemala"
+        [
+            "Africa/Tunis",
+            "TN"
         ],
-        "gu": [
-            "Pacific/Guam"
+        [
+            "Africa/Windhoek",
+            "NA"
         ],
-        "gw": [
-            "Africa/Bissau"
-        ],
-        "gy": [
-            "America/Guyana"
-        ],
-        "hk": [
-            "Asia/Hong_Kong"
-        ],
-        "hm": [],
-        "hn": [
-            "America/Tegucigalpa"
-        ],
-        "hr": [
-            "Europe/Zagreb"
-        ],
-        "ht": [
-            "America/Port-au-Prince"
-        ],
-        "hu": [
-            "Europe/Budapest"
-        ],
-        "id": [
-            "Asia/Jakarta",
-            "Asia/Jayapura",
-            "Asia/Makassar",
-            "Asia/Pontianak"
-        ],
-        "ie": [
-            "Europe/Dublin"
-        ],
-        "il": [
-            "Asia/Jerusalem"
-        ],
-        "im": [
-            "Europe/Isle_of_Man"
-        ],
-        "in": [
-            "Asia/Kolkata"
-        ],
-        "io": [
-            "Indian/Chagos"
-        ],
-        "iq": [
-            "Asia/Baghdad"
-        ],
-        "ir": [
-            "Asia/Tehran"
-        ],
-        "is": [
-            "Atlantic/Reykjavik"
-        ],
-        "it": [
-            "Europe/Rome"
-        ],
-        "je": [
-            "Europe/Jersey"
-        ],
-        "jm": [
-            "America/Jamaica"
-        ],
-        "jo": [
-            "Asia/Amman"
-        ],
-        "jp": [
-            "Asia/Tokyo"
-        ],
-        "ke": [
-            "Africa/Nairobi"
-        ],
-        "kg": [
-            "Asia/Bishkek"
-        ],
-        "kh": [
-            "Asia/Phnom_Penh"
-        ],
-        "ki": [
-            "Pacific/Kanton",
-            "Pacific/Kiritimati",
-            "Pacific/Tarawa"
-        ],
-        "km": [
-            "Indian/Comoro"
-        ],
-        "kn": [
-            "America/St_Kitts"
-        ],
-        "kp": [
-            "Asia/Pyongyang"
-        ],
-        "kr": [
-            "Asia/Seoul"
-        ],
-        "kw": [
-            "Asia/Kuwait"
-        ],
-        "ky": [
-            "America/Cayman"
-        ],
-        "kz": [
-            "Asia/Almaty",
-            "Asia/Aqtau",
-            "Asia/Aqtobe",
-            "Asia/Atyrau",
-            "Asia/Oral",
-            "Asia/Qostanay",
-            "Asia/Qyzylorda"
-        ],
-        "la": [
-            "Asia/Vientiane"
-        ],
-        "lb": [
-            "Asia/Beirut"
-        ],
-        "lc": [
-            "America/St_Lucia"
-        ],
-        "li": [
-            "Europe/Vaduz"
-        ],
-        "lk": [
-            "Asia/Colombo"
-        ],
-        "lr": [
-            "Africa/Monrovia"
-        ],
-        "ls": [
-            "Africa/Maseru"
-        ],
-        "lt": [
-            "Europe/Vilnius"
-        ],
-        "lu": [
-            "Europe/Luxembourg"
-        ],
-        "lv": [
-            "Europe/Riga"
-        ],
-        "ly": [
-            "Africa/Tripoli"
-        ],
-        "ma": [
-            "Africa/Casablanca"
-        ],
-        "mc": [
-            "Europe/Monaco"
-        ],
-        "md": [
-            "Europe/Chisinau"
-        ],
-        "me": [
-            "Europe/Podgorica"
-        ],
-        "mf": [
-            "America/Marigot"
-        ],
-        "mg": [
-            "Indian/Antananarivo"
-        ],
-        "mh": [
-            "Pacific/Kwajalein",
-            "Pacific/Majuro"
-        ],
-        "mk": [
-            "Europe/Skopje"
-        ],
-        "ml": [
-            "Africa/Bamako"
-        ],
-        "mm": [
-            "Asia/Yangon"
-        ],
-        "mn": [
-            "Asia/Hovd",
-            "Asia/Ulaanbaatar"
-        ],
-        "mo": [
-            "Asia/Macau"
-        ],
-        "mp": [
-            "Pacific/Saipan"
-        ],
-        "mq": [
-            "America/Martinique"
-        ],
-        "mr": [
-            "Africa/Nouakchott"
-        ],
-        "ms": [
-            "America/Montserrat"
-        ],
-        "mt": [
-            "Europe/Malta"
-        ],
-        "mu": [
-            "Indian/Mauritius"
-        ],
-        "mv": [
-            "Indian/Maldives"
-        ],
-        "mw": [
-            "Africa/Blantyre"
-        ],
-        "mx": [
-            "America/Bahia_Banderas",
-            "America/Cancun",
-            "America/Chihuahua",
-            "America/Ciudad_Juarez",
-            "America/Hermosillo",
-            "America/Matamoros",
-            "America/Mazatlan",
-            "America/Merida",
-            "America/Mexico_City",
-            "America/Monterrey",
-            "America/Ojinaga",
-            "America/Tijuana"
-        ],
-        "my": [
-            "Asia/Kuala_Lumpur",
-            "Asia/Kuching"
-        ],
-        "mz": [
-            "Africa/Maputo"
-        ],
-        "na": [
-            "Africa/Windhoek"
-        ],
-        "nc": [
-            "Pacific/Noumea"
-        ],
-        "ne": [
-            "Africa/Niamey"
-        ],
-        "nf": [
-            "Pacific/Norfolk"
-        ],
-        "ng": [
-            "Africa/Lagos"
-        ],
-        "ni": [
-            "America/Managua"
-        ],
-        "nl": [
-            "Europe/Amsterdam"
-        ],
-        "no": [
-            "Europe/Oslo"
-        ],
-        "np": [
-            "Asia/Kathmandu"
-        ],
-        "nr": [
-            "Pacific/Nauru"
-        ],
-        "nu": [
-            "Pacific/Niue"
-        ],
-        "nz": [
-            "Pacific/Auckland",
-            "Pacific/Chatham"
-        ],
-        "om": [
-            "Asia/Muscat"
-        ],
-        "pa": [
-            "America/Panama"
-        ],
-        "pe": [
-            "America/Lima"
-        ],
-        "pf": [
-            "Pacific/Gambier",
-            "Pacific/Marquesas",
-            "Pacific/Tahiti"
-        ],
-        "pg": [
-            "Pacific/Bougainville",
-            "Pacific/Port_Moresby"
-        ],
-        "ph": [
-            "Asia/Manila"
-        ],
-        "pk": [
-            "Asia/Karachi"
-        ],
-        "pl": [
-            "Europe/Warsaw"
-        ],
-        "pm": [
-            "America/Miquelon"
-        ],
-        "pn": [
-            "Pacific/Pitcairn"
-        ],
-        "pr": [
-            "America/Puerto_Rico"
-        ],
-        "ps": [
-            "Asia/Gaza",
-            "Asia/Hebron"
-        ],
-        "pt": [
-            "Atlantic/Azores",
-            "Atlantic/Madeira",
-            "Europe/Lisbon"
-        ],
-        "pw": [
-            "Pacific/Palau"
-        ],
-        "py": [
-            "America/Asuncion"
-        ],
-        "qa": [
-            "Asia/Qatar"
-        ],
-        "re": [
-            "Indian/Reunion"
-        ],
-        "ro": [
-            "Europe/Bucharest"
-        ],
-        "rs": [
-            "Europe/Belgrade"
-        ],
-        "ru": [
-            "Asia/Anadyr",
-            "Asia/Barnaul",
-            "Asia/Chita",
-            "Asia/Irkutsk",
-            "Asia/Kamchatka",
-            "Asia/Khandyga",
-            "Asia/Krasnoyarsk",
-            "Asia/Magadan",
-            "Asia/Novokuznetsk",
-            "Asia/Novosibirsk",
-            "Asia/Omsk",
-            "Asia/Sakhalin",
-            "Asia/Srednekolymsk",
-            "Asia/Tomsk",
-            "Asia/Ust-Nera",
-            "Asia/Vladivostok",
-            "Asia/Yakutsk",
-            "Asia/Yekaterinburg",
-            "Europe/Astrakhan",
-            "Europe/Kaliningrad",
-            "Europe/Kirov",
-            "Europe/Moscow",
-            "Europe/Samara",
-            "Europe/Saratov",
-            "Europe/Ulyanovsk",
-            "Europe/Volgograd"
-        ],
-        "rw": [
-            "Africa/Kigali"
-        ],
-        "sa": [
-            "Asia/Riyadh"
-        ],
-        "sb": [
-            "Pacific/Guadalcanal"
-        ],
-        "sc": [
-            "Indian/Mahe"
-        ],
-        "sd": [
-            "Africa/Khartoum"
-        ],
-        "se": [
-            "Europe/Stockholm"
-        ],
-        "sg": [
-            "Asia/Singapore"
-        ],
-        "sh": [
-            "Atlantic/St_Helena"
-        ],
-        "si": [
-            "Europe/Ljubljana"
-        ],
-        "sj": [
-            "Arctic/Longyearbyen"
-        ],
-        "sk": [
-            "Europe/Bratislava"
-        ],
-        "sl": [
-            "Africa/Freetown"
-        ],
-        "sm": [
-            "Europe/San_Marino"
-        ],
-        "sn": [
-            "Africa/Dakar"
-        ],
-        "so": [
-            "Africa/Mogadishu"
-        ],
-        "sr": [
-            "America/Paramaribo"
-        ],
-        "ss": [
-            "Africa/Juba"
-        ],
-        "st": [
-            "Africa/Sao_Tome"
-        ],
-        "sv": [
-            "America/El_Salvador"
-        ],
-        "sx": [
-            "America/Lower_Princes"
-        ],
-        "sy": [
-            "Asia/Damascus"
-        ],
-        "sz": [
-            "Africa/Mbabane"
-        ],
-        "tc": [
-            "America/Grand_Turk"
-        ],
-        "td": [
-            "Africa/Ndjamena"
-        ],
-        "tf": [
-            "Indian/Kerguelen"
-        ],
-        "tg": [
-            "Africa/Lome"
-        ],
-        "th": [
-            "Asia/Bangkok"
-        ],
-        "tj": [
-            "Asia/Dushanbe"
-        ],
-        "tk": [
-            "Pacific/Fakaofo"
-        ],
-        "tl": [
-            "Asia/Dili"
-        ],
-        "tm": [
-            "Asia/Ashgabat"
-        ],
-        "tn": [
-            "Africa/Tunis"
-        ],
-        "to": [
-            "Pacific/Tongatapu"
-        ],
-        "tr": [
-            "Europe/Istanbul"
-        ],
-        "tt": [
-            "America/Port_of_Spain"
-        ],
-        "tv": [
-            "Pacific/Funafuti"
-        ],
-        "tw": [
-            "Asia/Taipei"
-        ],
-        "tz": [
-            "Africa/Dar_es_Salaam"
-        ],
-        "ua": [
-            "Europe/Kyiv",
-            "Europe/Simferopol"
-        ],
-        "ug": [
-            "Africa/Kampala"
-        ],
-        "um": [
-            "Pacific/Midway",
-            "Pacific/Wake"
-        ],
-        "us": [
+        [
             "America/Adak",
+            "US"
+        ],
+        [
             "America/Anchorage",
+            "US"
+        ],
+        [
+            "America/Anguilla",
+            "AI"
+        ],
+        [
+            "America/Antigua",
+            "AG"
+        ],
+        [
+            "America/Araguaina",
+            "BR"
+        ],
+        [
+            "America/Argentina/Buenos_Aires",
+            "AR"
+        ],
+        [
+            "America/Argentina/Catamarca",
+            "AR"
+        ],
+        [
+            "America/Argentina/Cordoba",
+            "AR"
+        ],
+        [
+            "America/Argentina/Jujuy",
+            "AR"
+        ],
+        [
+            "America/Argentina/La_Rioja",
+            "AR"
+        ],
+        [
+            "America/Argentina/Mendoza",
+            "AR"
+        ],
+        [
+            "America/Argentina/Rio_Gallegos",
+            "AR"
+        ],
+        [
+            "America/Argentina/Salta",
+            "AR"
+        ],
+        [
+            "America/Argentina/San_Juan",
+            "AR"
+        ],
+        [
+            "America/Argentina/San_Luis",
+            "AR"
+        ],
+        [
+            "America/Argentina/Tucuman",
+            "AR"
+        ],
+        [
+            "America/Argentina/Ushuaia",
+            "AR"
+        ],
+        [
+            "America/Aruba",
+            "AW"
+        ],
+        [
+            "America/Asuncion",
+            "PY"
+        ],
+        [
+            "America/Atikokan",
+            "CA"
+        ],
+        [
+            "America/Bahia",
+            "BR"
+        ],
+        [
+            "America/Bahia_Banderas",
+            "MX"
+        ],
+        [
+            "America/Barbados",
+            "BB"
+        ],
+        [
+            "America/Belem",
+            "BR"
+        ],
+        [
+            "America/Belize",
+            "BZ"
+        ],
+        [
+            "America/Blanc-Sablon",
+            "CA"
+        ],
+        [
+            "America/Boa_Vista",
+            "BR"
+        ],
+        [
+            "America/Bogota",
+            "CO"
+        ],
+        [
             "America/Boise",
+            "US"
+        ],
+        [
+            "America/Cambridge_Bay",
+            "CA"
+        ],
+        [
+            "America/Campo_Grande",
+            "BR"
+        ],
+        [
+            "America/Cancun",
+            "MX"
+        ],
+        [
+            "America/Caracas",
+            "VE"
+        ],
+        [
+            "America/Cayenne",
+            "GF"
+        ],
+        [
+            "America/Cayman",
+            "KY"
+        ],
+        [
             "America/Chicago",
+            "US"
+        ],
+        [
+            "America/Chihuahua",
+            "MX"
+        ],
+        [
+            "America/Ciudad_Juarez",
+            "MX"
+        ],
+        [
+            "America/Costa_Rica",
+            "CR"
+        ],
+        [
+            "America/Coyhaique",
+            "CL"
+        ],
+        [
+            "America/Creston",
+            "CA"
+        ],
+        [
+            "America/Cuiaba",
+            "BR"
+        ],
+        [
+            "America/Curacao",
+            "CW"
+        ],
+        [
+            "America/Danmarkshavn",
+            "GL"
+        ],
+        [
+            "America/Dawson",
+            "CA"
+        ],
+        [
+            "America/Dawson_Creek",
+            "CA"
+        ],
+        [
             "America/Denver",
+            "US"
+        ],
+        [
             "America/Detroit",
+            "US"
+        ],
+        [
+            "America/Dominica",
+            "DM"
+        ],
+        [
+            "America/Edmonton",
+            "CA"
+        ],
+        [
+            "America/Eirunepe",
+            "BR"
+        ],
+        [
+            "America/El_Salvador",
+            "SV"
+        ],
+        [
+            "America/Fort_Nelson",
+            "CA"
+        ],
+        [
+            "America/Fortaleza",
+            "BR"
+        ],
+        [
+            "America/Glace_Bay",
+            "CA"
+        ],
+        [
+            "America/Goose_Bay",
+            "CA"
+        ],
+        [
+            "America/Grand_Turk",
+            "TC"
+        ],
+        [
+            "America/Grenada",
+            "GD"
+        ],
+        [
+            "America/Guadeloupe",
+            "GP"
+        ],
+        [
+            "America/Guatemala",
+            "GT"
+        ],
+        [
+            "America/Guayaquil",
+            "EC"
+        ],
+        [
+            "America/Guyana",
+            "GY"
+        ],
+        [
+            "America/Halifax",
+            "CA"
+        ],
+        [
+            "America/Havana",
+            "CU"
+        ],
+        [
+            "America/Hermosillo",
+            "MX"
+        ],
+        [
             "America/Indiana/Indianapolis",
+            "US"
+        ],
+        [
             "America/Indiana/Knox",
+            "US"
+        ],
+        [
             "America/Indiana/Marengo",
+            "US"
+        ],
+        [
             "America/Indiana/Petersburg",
+            "US"
+        ],
+        [
             "America/Indiana/Tell_City",
+            "US"
+        ],
+        [
             "America/Indiana/Vevay",
+            "US"
+        ],
+        [
             "America/Indiana/Vincennes",
+            "US"
+        ],
+        [
             "America/Indiana/Winamac",
+            "US"
+        ],
+        [
+            "America/Inuvik",
+            "CA"
+        ],
+        [
+            "America/Iqaluit",
+            "CA"
+        ],
+        [
+            "America/Jamaica",
+            "JM"
+        ],
+        [
             "America/Juneau",
+            "US"
+        ],
+        [
             "America/Kentucky/Louisville",
+            "US"
+        ],
+        [
             "America/Kentucky/Monticello",
+            "US"
+        ],
+        [
+            "America/Kralendijk",
+            "BQ"
+        ],
+        [
+            "America/La_Paz",
+            "BO"
+        ],
+        [
+            "America/Lima",
+            "PE"
+        ],
+        [
             "America/Los_Angeles",
+            "US"
+        ],
+        [
+            "America/Lower_Princes",
+            "SX"
+        ],
+        [
+            "America/Maceio",
+            "BR"
+        ],
+        [
+            "America/Managua",
+            "NI"
+        ],
+        [
+            "America/Manaus",
+            "BR"
+        ],
+        [
+            "America/Marigot",
+            "MF"
+        ],
+        [
+            "America/Martinique",
+            "MQ"
+        ],
+        [
+            "America/Matamoros",
+            "MX"
+        ],
+        [
+            "America/Mazatlan",
+            "MX"
+        ],
+        [
             "America/Menominee",
+            "US"
+        ],
+        [
+            "America/Merida",
+            "MX"
+        ],
+        [
             "America/Metlakatla",
+            "US"
+        ],
+        [
+            "America/Mexico_City",
+            "MX"
+        ],
+        [
+            "America/Miquelon",
+            "PM"
+        ],
+        [
+            "America/Moncton",
+            "CA"
+        ],
+        [
+            "America/Monterrey",
+            "MX"
+        ],
+        [
+            "America/Montevideo",
+            "UY"
+        ],
+        [
+            "America/Montserrat",
+            "MS"
+        ],
+        [
+            "America/Nassau",
+            "BS"
+        ],
+        [
             "America/New_York",
+            "US"
+        ],
+        [
             "America/Nome",
+            "US"
+        ],
+        [
+            "America/Noronha",
+            "BR"
+        ],
+        [
             "America/North_Dakota/Beulah",
+            "US"
+        ],
+        [
             "America/North_Dakota/Center",
+            "US"
+        ],
+        [
             "America/North_Dakota/New_Salem",
+            "US"
+        ],
+        [
+            "America/Nuuk",
+            "GL"
+        ],
+        [
+            "America/Ojinaga",
+            "MX"
+        ],
+        [
+            "America/Panama",
+            "PA"
+        ],
+        [
+            "America/Paramaribo",
+            "SR"
+        ],
+        [
             "America/Phoenix",
+            "US"
+        ],
+        [
+            "America/Port-au-Prince",
+            "HT"
+        ],
+        [
+            "America/Port_of_Spain",
+            "TT"
+        ],
+        [
+            "America/Porto_Velho",
+            "BR"
+        ],
+        [
+            "America/Puerto_Rico",
+            "PR"
+        ],
+        [
+            "America/Punta_Arenas",
+            "CL"
+        ],
+        [
+            "America/Rankin_Inlet",
+            "CA"
+        ],
+        [
+            "America/Recife",
+            "BR"
+        ],
+        [
+            "America/Regina",
+            "CA"
+        ],
+        [
+            "America/Resolute",
+            "CA"
+        ],
+        [
+            "America/Rio_Branco",
+            "BR"
+        ],
+        [
+            "America/Santarem",
+            "BR"
+        ],
+        [
+            "America/Santiago",
+            "CL"
+        ],
+        [
+            "America/Santo_Domingo",
+            "DO"
+        ],
+        [
+            "America/Sao_Paulo",
+            "BR"
+        ],
+        [
+            "America/Scoresbysund",
+            "GL"
+        ],
+        [
             "America/Sitka",
+            "US"
+        ],
+        [
+            "America/St_Barthelemy",
+            "BL"
+        ],
+        [
+            "America/St_Johns",
+            "CA"
+        ],
+        [
+            "America/St_Kitts",
+            "KN"
+        ],
+        [
+            "America/St_Lucia",
+            "LC"
+        ],
+        [
+            "America/St_Thomas",
+            "VI"
+        ],
+        [
+            "America/St_Vincent",
+            "VC"
+        ],
+        [
+            "America/Swift_Current",
+            "CA"
+        ],
+        [
+            "America/Tegucigalpa",
+            "HN"
+        ],
+        [
+            "America/Thule",
+            "GL"
+        ],
+        [
+            "America/Tijuana",
+            "MX"
+        ],
+        [
+            "America/Toronto",
+            "CA"
+        ],
+        [
+            "America/Tortola",
+            "VG"
+        ],
+        [
+            "America/Vancouver",
+            "CA"
+        ],
+        [
+            "America/Whitehorse",
+            "CA"
+        ],
+        [
+            "America/Winnipeg",
+            "CA"
+        ],
+        [
             "America/Yakutat",
-            "Pacific/Honolulu"
+            "US"
         ],
-        "uy": [
-            "America/Montevideo"
+        [
+            "Antarctica/Casey",
+            "AQ"
         ],
-        "uz": [
+        [
+            "Antarctica/Davis",
+            "AQ"
+        ],
+        [
+            "Antarctica/DumontDUrville",
+            "AQ"
+        ],
+        [
+            "Antarctica/Macquarie",
+            "AU"
+        ],
+        [
+            "Antarctica/Mawson",
+            "AQ"
+        ],
+        [
+            "Antarctica/McMurdo",
+            "AQ"
+        ],
+        [
+            "Antarctica/Palmer",
+            "AQ"
+        ],
+        [
+            "Antarctica/Rothera",
+            "AQ"
+        ],
+        [
+            "Antarctica/Syowa",
+            "AQ"
+        ],
+        [
+            "Antarctica/Troll",
+            "AQ"
+        ],
+        [
+            "Antarctica/Vostok",
+            "AQ"
+        ],
+        [
+            "Arctic/Longyearbyen",
+            "SJ"
+        ],
+        [
+            "Asia/Aden",
+            "YE"
+        ],
+        [
+            "Asia/Almaty",
+            "KZ"
+        ],
+        [
+            "Asia/Amman",
+            "JO"
+        ],
+        [
+            "Asia/Anadyr",
+            "RU"
+        ],
+        [
+            "Asia/Aqtau",
+            "KZ"
+        ],
+        [
+            "Asia/Aqtobe",
+            "KZ"
+        ],
+        [
+            "Asia/Ashgabat",
+            "TM"
+        ],
+        [
+            "Asia/Atyrau",
+            "KZ"
+        ],
+        [
+            "Asia/Baghdad",
+            "IQ"
+        ],
+        [
+            "Asia/Bahrain",
+            "BH"
+        ],
+        [
+            "Asia/Baku",
+            "AZ"
+        ],
+        [
+            "Asia/Bangkok",
+            "TH"
+        ],
+        [
+            "Asia/Barnaul",
+            "RU"
+        ],
+        [
+            "Asia/Beirut",
+            "LB"
+        ],
+        [
+            "Asia/Bishkek",
+            "KG"
+        ],
+        [
+            "Asia/Brunei",
+            "BN"
+        ],
+        [
+            "Asia/Chita",
+            "RU"
+        ],
+        [
+            "Asia/Colombo",
+            "LK"
+        ],
+        [
+            "Asia/Damascus",
+            "SY"
+        ],
+        [
+            "Asia/Dhaka",
+            "BD"
+        ],
+        [
+            "Asia/Dili",
+            "TL"
+        ],
+        [
+            "Asia/Dubai",
+            "AE"
+        ],
+        [
+            "Asia/Dushanbe",
+            "TJ"
+        ],
+        [
+            "Asia/Famagusta",
+            "CY"
+        ],
+        [
+            "Asia/Gaza",
+            "PS"
+        ],
+        [
+            "Asia/Hebron",
+            "PS"
+        ],
+        [
+            "Asia/Ho_Chi_Minh",
+            "VN"
+        ],
+        [
+            "Asia/Hong_Kong",
+            "HK"
+        ],
+        [
+            "Asia/Hovd",
+            "MN"
+        ],
+        [
+            "Asia/Irkutsk",
+            "RU"
+        ],
+        [
+            "Asia/Jakarta",
+            "ID"
+        ],
+        [
+            "Asia/Jayapura",
+            "ID"
+        ],
+        [
+            "Asia/Jerusalem",
+            "IL"
+        ],
+        [
+            "Asia/Kabul",
+            "AF"
+        ],
+        [
+            "Asia/Kamchatka",
+            "RU"
+        ],
+        [
+            "Asia/Karachi",
+            "PK"
+        ],
+        [
+            "Asia/Kathmandu",
+            "NP"
+        ],
+        [
+            "Asia/Khandyga",
+            "RU"
+        ],
+        [
+            "Asia/Kolkata",
+            "IN"
+        ],
+        [
+            "Asia/Krasnoyarsk",
+            "RU"
+        ],
+        [
+            "Asia/Kuala_Lumpur",
+            "MY"
+        ],
+        [
+            "Asia/Kuching",
+            "MY"
+        ],
+        [
+            "Asia/Kuwait",
+            "KW"
+        ],
+        [
+            "Asia/Macau",
+            "MO"
+        ],
+        [
+            "Asia/Magadan",
+            "RU"
+        ],
+        [
+            "Asia/Makassar",
+            "ID"
+        ],
+        [
+            "Asia/Manila",
+            "PH"
+        ],
+        [
+            "Asia/Muscat",
+            "OM"
+        ],
+        [
+            "Asia/Nicosia",
+            "CY"
+        ],
+        [
+            "Asia/Novokuznetsk",
+            "RU"
+        ],
+        [
+            "Asia/Novosibirsk",
+            "RU"
+        ],
+        [
+            "Asia/Omsk",
+            "RU"
+        ],
+        [
+            "Asia/Oral",
+            "KZ"
+        ],
+        [
+            "Asia/Phnom_Penh",
+            "KH"
+        ],
+        [
+            "Asia/Pontianak",
+            "ID"
+        ],
+        [
+            "Asia/Pyongyang",
+            "KP"
+        ],
+        [
+            "Asia/Qatar",
+            "QA"
+        ],
+        [
+            "Asia/Qostanay",
+            "KZ"
+        ],
+        [
+            "Asia/Qyzylorda",
+            "KZ"
+        ],
+        [
+            "Asia/Riyadh",
+            "SA"
+        ],
+        [
+            "Asia/Sakhalin",
+            "RU"
+        ],
+        [
             "Asia/Samarkand",
-            "Asia/Tashkent"
+            "UZ"
         ],
-        "va": [
-            "Europe/Vatican"
+        [
+            "Asia/Seoul",
+            "KR"
         ],
-        "vc": [
-            "America/St_Vincent"
+        [
+            "Asia/Shanghai",
+            "CN"
         ],
-        "ve": [
-            "America/Caracas"
+        [
+            "Asia/Singapore",
+            "SG"
         ],
-        "vg": [
-            "America/Tortola"
+        [
+            "Asia/Srednekolymsk",
+            "RU"
         ],
-        "vi": [
-            "America/St_Thomas"
+        [
+            "Asia/Taipei",
+            "TW"
         ],
-        "vn": [
-            "Asia/Ho_Chi_Minh"
+        [
+            "Asia/Tashkent",
+            "UZ"
         ],
-        "vu": [
-            "Pacific/Efate"
+        [
+            "Asia/Tbilisi",
+            "GE"
         ],
-        "wf": [
-            "Pacific/Wallis"
+        [
+            "Asia/Tehran",
+            "IR"
         ],
-        "ws": [
-            "Pacific/Apia"
+        [
+            "Asia/Thimphu",
+            "BT"
         ],
-        "xk": [],
-        "ye": [
-            "Asia/Aden"
+        [
+            "Asia/Tokyo",
+            "JP"
         ],
-        "yt": [
-            "Indian/Mayotte"
+        [
+            "Asia/Tomsk",
+            "RU"
         ],
-        "za": [
-            "Africa/Johannesburg"
+        [
+            "Asia/Ulaanbaatar",
+            "MN"
         ],
-        "zm": [
-            "Africa/Lusaka"
+        [
+            "Asia/Urumqi",
+            "CN"
         ],
-        "zw": [
-            "Africa/Harare"
+        [
+            "Asia/Ust-Nera",
+            "RU"
+        ],
+        [
+            "Asia/Vientiane",
+            "LA"
+        ],
+        [
+            "Asia/Vladivostok",
+            "RU"
+        ],
+        [
+            "Asia/Yakutsk",
+            "RU"
+        ],
+        [
+            "Asia/Yangon",
+            "MM"
+        ],
+        [
+            "Asia/Yekaterinburg",
+            "RU"
+        ],
+        [
+            "Asia/Yerevan",
+            "AM"
+        ],
+        [
+            "Atlantic/Azores",
+            "PT"
+        ],
+        [
+            "Atlantic/Bermuda",
+            "BM"
+        ],
+        [
+            "Atlantic/Canary",
+            "ES"
+        ],
+        [
+            "Atlantic/Cape_Verde",
+            "CV"
+        ],
+        [
+            "Atlantic/Faroe",
+            "FO"
+        ],
+        [
+            "Atlantic/Madeira",
+            "PT"
+        ],
+        [
+            "Atlantic/Reykjavik",
+            "IS"
+        ],
+        [
+            "Atlantic/South_Georgia",
+            "GS"
+        ],
+        [
+            "Atlantic/St_Helena",
+            "SH"
+        ],
+        [
+            "Atlantic/Stanley",
+            "FK"
+        ],
+        [
+            "Australia/Adelaide",
+            "AU"
+        ],
+        [
+            "Australia/Brisbane",
+            "AU"
+        ],
+        [
+            "Australia/Broken_Hill",
+            "AU"
+        ],
+        [
+            "Australia/Darwin",
+            "AU"
+        ],
+        [
+            "Australia/Eucla",
+            "AU"
+        ],
+        [
+            "Australia/Hobart",
+            "AU"
+        ],
+        [
+            "Australia/Lindeman",
+            "AU"
+        ],
+        [
+            "Australia/Lord_Howe",
+            "AU"
+        ],
+        [
+            "Australia/Melbourne",
+            "AU"
+        ],
+        [
+            "Australia/Perth",
+            "AU"
+        ],
+        [
+            "Australia/Sydney",
+            "AU"
+        ],
+        [
+            "Europe/Amsterdam",
+            "NL"
+        ],
+        [
+            "Europe/Andorra",
+            "AD"
+        ],
+        [
+            "Europe/Astrakhan",
+            "RU"
+        ],
+        [
+            "Europe/Athens",
+            "GR"
+        ],
+        [
+            "Europe/Belgrade",
+            "RS"
+        ],
+        [
+            "Europe/Berlin",
+            "DE"
+        ],
+        [
+            "Europe/Bratislava",
+            "SK"
+        ],
+        [
+            "Europe/Brussels",
+            "BE"
+        ],
+        [
+            "Europe/Bucharest",
+            "RO"
+        ],
+        [
+            "Europe/Budapest",
+            "HU"
+        ],
+        [
+            "Europe/Busingen",
+            "DE"
+        ],
+        [
+            "Europe/Chisinau",
+            "MD"
+        ],
+        [
+            "Europe/Copenhagen",
+            "DK"
+        ],
+        [
+            "Europe/Dublin",
+            "IE"
+        ],
+        [
+            "Europe/Gibraltar",
+            "GI"
+        ],
+        [
+            "Europe/Guernsey",
+            "GG"
+        ],
+        [
+            "Europe/Helsinki",
+            "FI"
+        ],
+        [
+            "Europe/Isle_of_Man",
+            "IM"
+        ],
+        [
+            "Europe/Istanbul",
+            "TR"
+        ],
+        [
+            "Europe/Jersey",
+            "JE"
+        ],
+        [
+            "Europe/Kaliningrad",
+            "RU"
+        ],
+        [
+            "Europe/Kirov",
+            "RU"
+        ],
+        [
+            "Europe/Kyiv",
+            "UA"
+        ],
+        [
+            "Europe/Lisbon",
+            "PT"
+        ],
+        [
+            "Europe/Ljubljana",
+            "SI"
+        ],
+        [
+            "Europe/London",
+            "GB"
+        ],
+        [
+            "Europe/Luxembourg",
+            "LU"
+        ],
+        [
+            "Europe/Madrid",
+            "ES"
+        ],
+        [
+            "Europe/Malta",
+            "MT"
+        ],
+        [
+            "Europe/Mariehamn",
+            "AX"
+        ],
+        [
+            "Europe/Minsk",
+            "BY"
+        ],
+        [
+            "Europe/Monaco",
+            "MC"
+        ],
+        [
+            "Europe/Moscow",
+            "RU"
+        ],
+        [
+            "Europe/Oslo",
+            "NO"
+        ],
+        [
+            "Europe/Paris",
+            "FR"
+        ],
+        [
+            "Europe/Podgorica",
+            "ME"
+        ],
+        [
+            "Europe/Prague",
+            "CZ"
+        ],
+        [
+            "Europe/Riga",
+            "LV"
+        ],
+        [
+            "Europe/Rome",
+            "IT"
+        ],
+        [
+            "Europe/Samara",
+            "RU"
+        ],
+        [
+            "Europe/San_Marino",
+            "SM"
+        ],
+        [
+            "Europe/Sarajevo",
+            "BA"
+        ],
+        [
+            "Europe/Saratov",
+            "RU"
+        ],
+        [
+            "Europe/Simferopol",
+            "UA"
+        ],
+        [
+            "Europe/Skopje",
+            "MK"
+        ],
+        [
+            "Europe/Sofia",
+            "BG"
+        ],
+        [
+            "Europe/Stockholm",
+            "SE"
+        ],
+        [
+            "Europe/Tallinn",
+            "EE"
+        ],
+        [
+            "Europe/Tirane",
+            "AL"
+        ],
+        [
+            "Europe/Ulyanovsk",
+            "RU"
+        ],
+        [
+            "Europe/Vaduz",
+            "LI"
+        ],
+        [
+            "Europe/Vatican",
+            "VA"
+        ],
+        [
+            "Europe/Vienna",
+            "AT"
+        ],
+        [
+            "Europe/Vilnius",
+            "LT"
+        ],
+        [
+            "Europe/Volgograd",
+            "RU"
+        ],
+        [
+            "Europe/Warsaw",
+            "PL"
+        ],
+        [
+            "Europe/Zagreb",
+            "HR"
+        ],
+        [
+            "Europe/Zurich",
+            "CH"
+        ],
+        [
+            "Indian/Antananarivo",
+            "MG"
+        ],
+        [
+            "Indian/Chagos",
+            "IO"
+        ],
+        [
+            "Indian/Christmas",
+            "CX"
+        ],
+        [
+            "Indian/Cocos",
+            "CC"
+        ],
+        [
+            "Indian/Comoro",
+            "KM"
+        ],
+        [
+            "Indian/Kerguelen",
+            "TF"
+        ],
+        [
+            "Indian/Mahe",
+            "SC"
+        ],
+        [
+            "Indian/Maldives",
+            "MV"
+        ],
+        [
+            "Indian/Mauritius",
+            "MU"
+        ],
+        [
+            "Indian/Mayotte",
+            "YT"
+        ],
+        [
+            "Indian/Reunion",
+            "RE"
+        ],
+        [
+            "Pacific/Apia",
+            "WS"
+        ],
+        [
+            "Pacific/Auckland",
+            "NZ"
+        ],
+        [
+            "Pacific/Bougainville",
+            "PG"
+        ],
+        [
+            "Pacific/Chatham",
+            "NZ"
+        ],
+        [
+            "Pacific/Chuuk",
+            "FM"
+        ],
+        [
+            "Pacific/Easter",
+            "CL"
+        ],
+        [
+            "Pacific/Efate",
+            "VU"
+        ],
+        [
+            "Pacific/Fakaofo",
+            "TK"
+        ],
+        [
+            "Pacific/Fiji",
+            "FJ"
+        ],
+        [
+            "Pacific/Funafuti",
+            "TV"
+        ],
+        [
+            "Pacific/Galapagos",
+            "EC"
+        ],
+        [
+            "Pacific/Gambier",
+            "PF"
+        ],
+        [
+            "Pacific/Guadalcanal",
+            "SB"
+        ],
+        [
+            "Pacific/Guam",
+            "GU"
+        ],
+        [
+            "Pacific/Honolulu",
+            "US"
+        ],
+        [
+            "Pacific/Kanton",
+            "KI"
+        ],
+        [
+            "Pacific/Kiritimati",
+            "KI"
+        ],
+        [
+            "Pacific/Kosrae",
+            "FM"
+        ],
+        [
+            "Pacific/Kwajalein",
+            "MH"
+        ],
+        [
+            "Pacific/Majuro",
+            "MH"
+        ],
+        [
+            "Pacific/Marquesas",
+            "PF"
+        ],
+        [
+            "Pacific/Midway",
+            "UM"
+        ],
+        [
+            "Pacific/Nauru",
+            "NR"
+        ],
+        [
+            "Pacific/Niue",
+            "NU"
+        ],
+        [
+            "Pacific/Norfolk",
+            "NF"
+        ],
+        [
+            "Pacific/Noumea",
+            "NC"
+        ],
+        [
+            "Pacific/Pago_Pago",
+            "AS"
+        ],
+        [
+            "Pacific/Palau",
+            "PW"
+        ],
+        [
+            "Pacific/Pitcairn",
+            "PN"
+        ],
+        [
+            "Pacific/Pohnpei",
+            "FM"
+        ],
+        [
+            "Pacific/Port_Moresby",
+            "PG"
+        ],
+        [
+            "Pacific/Rarotonga",
+            "CK"
+        ],
+        [
+            "Pacific/Saipan",
+            "MP"
+        ],
+        [
+            "Pacific/Tahiti",
+            "PF"
+        ],
+        [
+            "Pacific/Tarawa",
+            "KI"
+        ],
+        [
+            "Pacific/Tongatapu",
+            "TO"
+        ],
+        [
+            "Pacific/Wake",
+            "UM"
+        ],
+        [
+            "Pacific/Wallis",
+            "WF"
+        ],
+        [
+            "UTC",
+            "??"
         ]
-    },
-    "locales": {
-        "ad": [
-            "ca_AD"
-        ],
-        "ae": [
-            "ar_AE",
-            "en_AE"
-        ],
-        "af": [
-            "fa_AF",
-            "ps_AF",
-            "uz_Arab_AF"
-        ],
-        "ag": [
-            "en_AG"
-        ],
-        "ai": [
-            "en_AI"
-        ],
-        "al": [
-            "sq_AL"
-        ],
-        "am": [
-            "hy_AM"
-        ],
-        "ao": [
-            "ln_AO",
-            "pt_AO"
-        ],
-        "aq": [],
-        "ar": [
-            "es_AR"
-        ],
-        "as": [
-            "en_AS"
-        ],
-        "at": [
-            "de_AT",
-            "en_AT"
-        ],
-        "au": [
-            "en_AU"
-        ],
-        "aw": [
-            "nl_AW"
-        ],
-        "ax": [
-            "sv_AX"
-        ],
-        "az": [
-            "az_Cyrl_AZ",
-            "az_Latn_AZ"
-        ],
-        "ba": [
-            "bs_Cyrl_BA",
-            "bs_Latn_BA",
-            "hr_BA",
-            "sr_Cyrl_BA",
-            "sr_Latn_BA"
-        ],
-        "bb": [
-            "en_BB"
-        ],
-        "bd": [
-            "bn_BD",
-            "ccp_BD"
-        ],
-        "be": [
-            "de_BE",
-            "en_BE",
-            "fr_BE",
-            "nl_BE"
-        ],
-        "bf": [
-            "ff_Adlm_BF",
-            "ff_Latn_BF",
-            "fr_BF"
-        ],
-        "bg": [
-            "bg_BG"
-        ],
-        "bh": [
-            "ar_BH"
-        ],
-        "bi": [
-            "en_BI",
-            "fr_BI",
-            "rn_BI"
-        ],
-        "bj": [
-            "fr_BJ",
-            "yo_BJ"
-        ],
-        "bl": [
-            "fr_BL"
-        ],
-        "bm": [
-            "en_BM"
-        ],
-        "bn": [
-            "ms_BN"
-        ],
-        "bo": [
-            "es_BO",
-            "qu_BO"
-        ],
-        "bq": [
-            "nl_BQ"
-        ],
-        "br": [
-            "es_BR",
-            "kgp_BR",
-            "pt_BR",
-            "yrl_BR"
-        ],
-        "bs": [
-            "en_BS"
-        ],
-        "bt": [
-            "dz_BT"
-        ],
-        "bv": [],
-        "bw": [
-            "en_BW"
-        ],
-        "by": [
-            "be_BY",
-            "ru_BY"
-        ],
-        "bz": [
-            "en_BZ",
-            "es_BZ"
-        ],
-        "ca": [
-            "en_CA",
-            "fr_CA"
-        ],
-        "cc": [
-            "en_CC"
-        ],
-        "cd": [
-            "fr_CD",
-            "ln_CD",
-            "lu_CD",
-            "sw_CD"
-        ],
-        "cf": [
-            "fr_CF",
-            "ln_CF",
-            "sg_CF"
-        ],
-        "cg": [
-            "fr_CG",
-            "ln_CG"
-        ],
-        "ch": [
-            "de_CH",
-            "en_CH",
-            "fr_CH",
-            "gsw_CH",
-            "it_CH",
-            "pt_CH",
-            "rm_CH",
-            "wae_CH"
-        ],
-        "ci": [
-            "fr_CI"
-        ],
-        "ck": [
-            "en_CK"
-        ],
-        "cl": [
-            "es_CL"
-        ],
-        "cm": [
-            "agq_CM",
-            "bas_CM",
-            "dua_CM",
-            "en_CM",
-            "ewo_CM",
-            "ff_Adlm_CM",
-            "ff_Latn_CM",
-            "fr_CM",
-            "jgo_CM",
-            "kkj_CM",
-            "ksf_CM",
-            "mgo_CM",
-            "mua_CM",
-            "nmg_CM",
-            "nnh_CM",
-            "yav_CM"
-        ],
-        "cn": [
-            "bo_CN",
-            "ii_CN",
-            "ug_CN",
-            "yue_Hans_CN",
-            "zh_Hans_CN"
-        ],
-        "co": [
-            "es_CO",
-            "yrl_CO"
-        ],
-        "cr": [
-            "es_CR"
-        ],
-        "cu": [
-            "es_CU"
-        ],
-        "cv": [
-            "kea_CV",
-            "pt_CV"
-        ],
-        "cw": [
-            "nl_CW"
-        ],
-        "cx": [
-            "en_CX"
-        ],
-        "cy": [
-            "el_CY",
-            "en_CY",
-            "tr_CY"
-        ],
-        "cz": [
-            "cs_CZ"
-        ],
-        "de": [
-            "de_DE",
-            "dsb_DE",
-            "en_DE",
-            "hsb_DE",
-            "ksh_DE"
-        ],
-        "dj": [
-            "ar_DJ",
-            "fr_DJ",
-            "so_DJ"
-        ],
-        "dk": [
-            "da_DK",
-            "en_DK",
-            "fo_DK"
-        ],
-        "dm": [
-            "en_DM"
-        ],
-        "do": [
-            "es_DO"
-        ],
-        "dz": [
-            "ar_DZ",
-            "fr_DZ",
-            "kab_DZ"
-        ],
-        "ec": [
-            "es_EC",
-            "qu_EC"
-        ],
-        "ee": [
-            "et_EE"
-        ],
-        "eg": [
-            "ar_EG"
-        ],
-        "eh": [
-            "ar_EH"
-        ],
-        "er": [
-            "ar_ER",
-            "en_ER",
-            "ti_ER"
-        ],
-        "es": [
-            "ast_ES",
-            "ca_ES",
-            "es_ES",
-            "eu_ES",
-            "gl_ES"
-        ],
-        "et": [
-            "am_ET",
-            "om_ET",
-            "so_ET",
-            "ti_ET"
-        ],
-        "fi": [
-            "en_FI",
-            "fi_FI",
-            "se_FI",
-            "smn_FI",
-            "sv_FI"
-        ],
-        "fj": [
-            "en_FJ"
-        ],
-        "fk": [
-            "en_FK"
-        ],
-        "fm": [
-            "en_FM"
-        ],
-        "fo": [
-            "fo_FO"
-        ],
-        "fr": [
-            "br_FR",
-            "ca_FR",
-            "fr_FR",
-            "gsw_FR"
-        ],
-        "ga": [
-            "fr_GA"
-        ],
-        "gb": [
-            "cy_GB",
-            "en_GB",
-            "ga_GB",
-            "gd_GB",
-            "kw_GB"
-        ],
-        "gd": [
-            "en_GD"
-        ],
-        "ge": [
-            "ka_GE",
-            "os_GE"
-        ],
-        "gf": [
-            "fr_GF"
-        ],
-        "gg": [
-            "en_GG"
-        ],
-        "gh": [
-            "ak_GH",
-            "ee_GH",
-            "en_GH",
-            "ff_Adlm_GH",
-            "ff_Latn_GH",
-            "ha_GH"
-        ],
-        "gi": [
-            "en_GI"
-        ],
-        "gl": [
-            "da_GL",
-            "kl_GL"
-        ],
-        "gm": [
-            "en_GM",
-            "ff_Adlm_GM",
-            "ff_Latn_GM"
-        ],
-        "gn": [
-            "ff_Adlm_GN",
-            "ff_Latn_GN",
-            "fr_GN"
-        ],
-        "gp": [
-            "fr_GP"
-        ],
-        "gq": [
-            "es_GQ",
-            "fr_GQ",
-            "pt_GQ"
-        ],
-        "gr": [
-            "el_GR"
-        ],
-        "gs": [],
-        "gt": [
-            "es_GT"
-        ],
-        "gu": [
-            "en_GU"
-        ],
-        "gw": [
-            "ff_Adlm_GW",
-            "ff_Latn_GW",
-            "pt_GW"
-        ],
-        "gy": [
-            "en_GY"
-        ],
-        "hk": [
-            "en_HK",
-            "yue_Hant_HK",
-            "zh_Hans_HK",
-            "zh_Hant_HK"
-        ],
-        "hm": [],
-        "hn": [
-            "es_HN"
-        ],
-        "hr": [
-            "hr_HR"
-        ],
-        "ht": [
-            "fr_HT"
-        ],
-        "hu": [
-            "hu_HU"
-        ],
-        "id": [
-            "id_ID",
-            "jv_ID",
-            "ms_ID",
-            "su_Latn_ID"
-        ],
-        "ie": [
-            "en_IE",
-            "ga_IE"
-        ],
-        "il": [
-            "ar_IL",
-            "en_IL",
-            "he_IL"
-        ],
-        "im": [
-            "en_IM",
-            "gv_IM"
-        ],
-        "in": [
-            "as_IN",
-            "bgc_IN",
-            "bho_IN",
-            "bn_IN",
-            "bo_IN",
-            "brx_IN",
-            "ccp_IN",
-            "doi_IN",
-            "en_IN",
-            "gu_IN",
-            "hi_IN",
-            "hi_Latn_IN",
-            "kn_IN",
-            "kok_IN",
-            "ks_Arab_IN",
-            "ks_Deva_IN",
-            "mai_IN",
-            "ml_IN",
-            "mni_Beng_IN",
-            "mr_IN",
-            "ne_IN",
-            "or_IN",
-            "pa_Guru_IN",
-            "raj_IN",
-            "sa_IN",
-            "sat_Olck_IN",
-            "sd_Deva_IN",
-            "ta_IN",
-            "te_IN",
-            "ur_IN"
-        ],
-        "io": [
-            "en_IO"
-        ],
-        "iq": [
-            "ar_IQ",
-            "ckb_IQ",
-            "lrc_IQ"
-        ],
-        "ir": [
-            "ckb_IR",
-            "fa_IR",
-            "lrc_IR",
-            "mzn_IR"
-        ],
-        "is": [
-            "is_IS"
-        ],
-        "it": [
-            "ca_IT",
-            "de_IT",
-            "fur_IT",
-            "it_IT",
-            "sc_IT"
-        ],
-        "je": [
-            "en_JE"
-        ],
-        "jm": [
-            "en_JM"
-        ],
-        "jo": [
-            "ar_JO"
-        ],
-        "jp": [
-            "ja_JP"
-        ],
-        "ke": [
-            "dav_KE",
-            "ebu_KE",
-            "en_KE",
-            "guz_KE",
-            "kam_KE",
-            "ki_KE",
-            "kln_KE",
-            "luo_KE",
-            "luy_KE",
-            "mas_KE",
-            "mer_KE",
-            "om_KE",
-            "saq_KE",
-            "so_KE",
-            "sw_KE",
-            "teo_KE"
-        ],
-        "kg": [
-            "ky_KG",
-            "ru_KG"
-        ],
-        "kh": [
-            "km_KH"
-        ],
-        "ki": [
-            "en_KI"
-        ],
-        "km": [
-            "ar_KM",
-            "fr_KM"
-        ],
-        "kn": [
-            "en_KN"
-        ],
-        "kp": [
-            "ko_KP"
-        ],
-        "kr": [
-            "ko_KR"
-        ],
-        "kw": [
-            "ar_KW"
-        ],
-        "ky": [
-            "en_KY"
-        ],
-        "kz": [
-            "kk_KZ",
-            "ru_KZ"
-        ],
-        "la": [
-            "lo_LA"
-        ],
-        "lb": [
-            "ar_LB"
-        ],
-        "lc": [
-            "en_LC"
-        ],
-        "li": [
-            "de_LI",
-            "gsw_LI"
-        ],
-        "lk": [
-            "si_LK",
-            "ta_LK"
-        ],
-        "lr": [
-            "en_LR",
-            "ff_Adlm_LR",
-            "ff_Latn_LR",
-            "vai_Latn_LR",
-            "vai_Vaii_LR"
-        ],
-        "ls": [
-            "en_LS"
-        ],
-        "lt": [
-            "lt_LT"
-        ],
-        "lu": [
-            "de_LU",
-            "fr_LU",
-            "lb_LU",
-            "pt_LU"
-        ],
-        "lv": [
-            "lv_LV"
-        ],
-        "ly": [
-            "ar_LY"
-        ],
-        "ma": [
-            "ar_MA",
-            "fr_MA",
-            "shi_Latn_MA",
-            "shi_Tfng_MA",
-            "tzm_MA",
-            "zgh_MA"
-        ],
-        "mc": [
-            "fr_MC"
-        ],
-        "md": [
-            "ro_MD",
-            "ru_MD"
-        ],
-        "me": [
-            "sr_Cyrl_ME",
-            "sr_Latn_ME"
-        ],
-        "mf": [
-            "fr_MF"
-        ],
-        "mg": [
-            "en_MG",
-            "fr_MG",
-            "mg_MG"
-        ],
-        "mh": [
-            "en_MH"
-        ],
-        "mk": [
-            "mk_MK",
-            "sq_MK"
-        ],
-        "ml": [
-            "bm_ML",
-            "fr_ML",
-            "khq_ML",
-            "ses_ML"
-        ],
-        "mm": [
-            "my_MM"
-        ],
-        "mn": [
-            "mn_MN"
-        ],
-        "mo": [
-            "en_MO",
-            "pt_MO",
-            "zh_Hans_MO",
-            "zh_Hant_MO"
-        ],
-        "mp": [
-            "en_MP"
-        ],
-        "mq": [
-            "fr_MQ"
-        ],
-        "mr": [
-            "ar_MR",
-            "ff_Adlm_MR",
-            "ff_Latn_MR",
-            "fr_MR"
-        ],
-        "ms": [
-            "en_MS"
-        ],
-        "mt": [
-            "en_MT",
-            "mt_MT"
-        ],
-        "mu": [
-            "en_MU",
-            "fr_MU",
-            "mfe_MU"
-        ],
-        "mv": [
-            "en_MV"
-        ],
-        "mw": [
-            "en_MW"
-        ],
-        "mx": [
-            "es_MX"
-        ],
-        "my": [
-            "en_MY",
-            "ms_MY",
-            "ta_MY"
-        ],
-        "mz": [
-            "mgh_MZ",
-            "pt_MZ",
-            "seh_MZ"
-        ],
-        "na": [
-            "af_NA",
-            "en_NA",
-            "naq_NA"
-        ],
-        "nc": [
-            "fr_NC"
-        ],
-        "ne": [
-            "dje_NE",
-            "ff_Adlm_NE",
-            "ff_Latn_NE",
-            "fr_NE",
-            "ha_NE",
-            "twq_NE"
-        ],
-        "nf": [
-            "en_NF"
-        ],
-        "ng": [
-            "en_NG",
-            "ff_Adlm_NG",
-            "ff_Latn_NG",
-            "ha_NG",
-            "ig_NG",
-            "pcm_NG",
-            "yo_NG"
-        ],
-        "ni": [
-            "es_NI"
-        ],
-        "nl": [
-            "en_NL",
-            "fy_NL",
-            "nl_NL"
-        ],
-        "no": [
-            "nb_NO",
-            "nn_NO",
-            "se_NO"
-        ],
-        "np": [
-            "ne_NP"
-        ],
-        "nr": [
-            "en_NR"
-        ],
-        "nu": [
-            "en_NU"
-        ],
-        "nz": [
-            "en_NZ",
-            "mi_NZ"
-        ],
-        "om": [
-            "ar_OM"
-        ],
-        "pa": [
-            "es_PA"
-        ],
-        "pe": [
-            "es_PE",
-            "qu_PE"
-        ],
-        "pf": [
-            "fr_PF"
-        ],
-        "pg": [
-            "en_PG"
-        ],
-        "ph": [
-            "ceb_PH",
-            "en_PH",
-            "es_PH",
-            "fil_PH"
-        ],
-        "pk": [
-            "en_PK",
-            "pa_Arab_PK",
-            "ps_PK",
-            "sd_Arab_PK",
-            "ur_PK"
-        ],
-        "pl": [
-            "pl_PL"
-        ],
-        "pm": [
-            "fr_PM"
-        ],
-        "pn": [
-            "en_PN"
-        ],
-        "pr": [
-            "en_PR",
-            "es_PR"
-        ],
-        "ps": [
-            "ar_PS"
-        ],
-        "pt": [
-            "pt_PT"
-        ],
-        "pw": [
-            "en_PW"
-        ],
-        "py": [
-            "es_PY"
-        ],
-        "qa": [
-            "ar_QA"
-        ],
-        "re": [
-            "fr_RE"
-        ],
-        "ro": [
-            "ro_RO"
-        ],
-        "rs": [
-            "sr_Cyrl_RS",
-            "sr_Latn_RS"
-        ],
-        "ru": [
-            "ce_RU",
-            "cv_RU",
-            "os_RU",
-            "ru_RU",
-            "sah_RU",
-            "tt_RU"
-        ],
-        "rw": [
-            "en_RW",
-            "fr_RW",
-            "rw_RW"
-        ],
-        "sa": [
-            "ar_SA"
-        ],
-        "sb": [
-            "en_SB"
-        ],
-        "sc": [
-            "en_SC",
-            "fr_SC"
-        ],
-        "sd": [
-            "ar_SD",
-            "en_SD"
-        ],
-        "se": [
-            "en_SE",
-            "se_SE",
-            "sv_SE"
-        ],
-        "sg": [
-            "en_SG",
-            "ms_SG",
-            "ta_SG",
-            "zh_Hans_SG"
-        ],
-        "sh": [
-            "en_SH"
-        ],
-        "si": [
-            "en_SI",
-            "sl_SI"
-        ],
-        "sj": [
-            "nb_SJ"
-        ],
-        "sk": [
-            "sk_SK"
-        ],
-        "sl": [
-            "en_SL",
-            "ff_Adlm_SL",
-            "ff_Latn_SL"
-        ],
-        "sm": [
-            "it_SM"
-        ],
-        "sn": [
-            "dyo_SN",
-            "ff_Adlm_SN",
-            "ff_Latn_SN",
-            "fr_SN",
-            "wo_SN"
-        ],
-        "so": [
-            "ar_SO",
-            "so_SO"
-        ],
-        "sr": [
-            "nl_SR"
-        ],
-        "ss": [
-            "ar_SS",
-            "en_SS",
-            "nus_SS"
-        ],
-        "st": [
-            "pt_ST"
-        ],
-        "sv": [
-            "es_SV"
-        ],
-        "sx": [
-            "en_SX",
-            "nl_SX"
-        ],
-        "sy": [
-            "ar_SY",
-            "fr_SY"
-        ],
-        "sz": [
-            "en_SZ"
-        ],
-        "tc": [
-            "en_TC"
-        ],
-        "td": [
-            "ar_TD",
-            "fr_TD"
-        ],
-        "tf": [],
-        "tg": [
-            "ee_TG",
-            "fr_TG"
-        ],
-        "th": [
-            "th_TH"
-        ],
-        "tj": [
-            "tg_TJ"
-        ],
-        "tk": [
-            "en_TK"
-        ],
-        "tl": [
-            "pt_TL"
-        ],
-        "tm": [
-            "tk_TM"
-        ],
-        "tn": [
-            "ar_TN",
-            "fr_TN"
-        ],
-        "to": [
-            "en_TO",
-            "to_TO"
-        ],
-        "tr": [
-            "ku_TR",
-            "tr_TR"
-        ],
-        "tt": [
-            "en_TT"
-        ],
-        "tv": [
-            "en_TV"
-        ],
-        "tw": [
-            "zh_Hant_TW"
-        ],
-        "tz": [
-            "asa_TZ",
-            "bez_TZ",
-            "en_TZ",
-            "jmc_TZ",
-            "kde_TZ",
-            "ksb_TZ",
-            "lag_TZ",
-            "mas_TZ",
-            "rof_TZ",
-            "rwk_TZ",
-            "sbp_TZ",
-            "sw_TZ",
-            "vun_TZ"
-        ],
-        "ua": [
-            "ru_UA",
-            "uk_UA"
-        ],
-        "ug": [
-            "cgg_UG",
-            "en_UG",
-            "lg_UG",
-            "nyn_UG",
-            "sw_UG",
-            "teo_UG",
-            "xog_UG"
-        ],
-        "um": [
-            "en_UM"
-        ],
-        "us": [
-            "chr_US",
-            "en_US",
-            "en_US_POSIX",
-            "es_US",
-            "haw_US",
-            "lkt_US"
-        ],
-        "uy": [
-            "es_UY"
-        ],
-        "uz": [
-            "uz_Cyrl_UZ",
-            "uz_Latn_UZ"
-        ],
-        "va": [
-            "it_VA"
-        ],
-        "vc": [
-            "en_VC"
-        ],
-        "ve": [
-            "es_VE",
-            "yrl_VE"
-        ],
-        "vg": [
-            "en_VG"
-        ],
-        "vi": [
-            "en_VI"
-        ],
-        "vn": [
-            "vi_VN"
-        ],
-        "vu": [
-            "en_VU",
-            "fr_VU"
-        ],
-        "wf": [
-            "fr_WF"
-        ],
-        "ws": [
-            "en_WS"
-        ],
-        "xk": [
-            "sq_XK",
-            "sr_Cyrl_XK",
-            "sr_Latn_XK"
-        ],
-        "ye": [
-            "ar_YE"
-        ],
-        "yt": [
-            "fr_YT"
-        ],
-        "za": [
-            "af_ZA",
-            "en_ZA",
-            "xh_ZA",
-            "zu_ZA"
-        ],
-        "zm": [
-            "bem_ZM",
-            "en_ZM"
-        ],
-        "zw": [
-            "en_ZW",
-            "nd_ZW",
-            "sn_ZW"
-        ]
-    }
+    ],
+    "all_locales": [
+        "af",
+        "af_NA",
+        "af_ZA",
+        "agq",
+        "agq_CM",
+        "ak",
+        "ak_GH",
+        "am",
+        "am_ET",
+        "ar",
+        "ar_001",
+        "ar_AE",
+        "ar_BH",
+        "ar_DJ",
+        "ar_DZ",
+        "ar_EG",
+        "ar_EH",
+        "ar_ER",
+        "ar_IL",
+        "ar_IQ",
+        "ar_JO",
+        "ar_KM",
+        "ar_KW",
+        "ar_LB",
+        "ar_LY",
+        "ar_MA",
+        "ar_MR",
+        "ar_OM",
+        "ar_PS",
+        "ar_QA",
+        "ar_SA",
+        "ar_SD",
+        "ar_SO",
+        "ar_SS",
+        "ar_SY",
+        "ar_TD",
+        "ar_TN",
+        "ar_YE",
+        "as",
+        "as_IN",
+        "asa",
+        "asa_TZ",
+        "ast",
+        "ast_ES",
+        "az",
+        "az_Cyrl",
+        "az_Cyrl_AZ",
+        "az_Latn",
+        "az_Latn_AZ",
+        "bas",
+        "bas_CM",
+        "be",
+        "be_BY",
+        "bem",
+        "bem_ZM",
+        "bez",
+        "bez_TZ",
+        "bg",
+        "bg_BG",
+        "bgc",
+        "bgc_IN",
+        "bho",
+        "bho_IN",
+        "blo",
+        "blo_BJ",
+        "bm",
+        "bm_ML",
+        "bn",
+        "bn_BD",
+        "bn_IN",
+        "bo",
+        "bo_CN",
+        "bo_IN",
+        "br",
+        "br_FR",
+        "brx",
+        "brx_IN",
+        "bs",
+        "bs_Cyrl",
+        "bs_Cyrl_BA",
+        "bs_Latn",
+        "bs_Latn_BA",
+        "ca",
+        "ca_AD",
+        "ca_ES",
+        "ca_FR",
+        "ca_IT",
+        "ccp",
+        "ccp_BD",
+        "ccp_IN",
+        "ce",
+        "ce_RU",
+        "ceb",
+        "ceb_PH",
+        "cgg",
+        "cgg_UG",
+        "chr",
+        "chr_US",
+        "ckb",
+        "ckb_IQ",
+        "ckb_IR",
+        "cs",
+        "cs_CZ",
+        "csw",
+        "csw_CA",
+        "cv",
+        "cv_RU",
+        "cy",
+        "cy_GB",
+        "da",
+        "da_DK",
+        "da_GL",
+        "dav",
+        "dav_KE",
+        "de",
+        "de_AT",
+        "de_BE",
+        "de_CH",
+        "de_DE",
+        "de_IT",
+        "de_LI",
+        "de_LU",
+        "dje",
+        "dje_NE",
+        "doi",
+        "doi_IN",
+        "dsb",
+        "dsb_DE",
+        "dua",
+        "dua_CM",
+        "dyo",
+        "dyo_SN",
+        "dz",
+        "dz_BT",
+        "ebu",
+        "ebu_KE",
+        "ee",
+        "ee_GH",
+        "ee_TG",
+        "el",
+        "el_CY",
+        "el_GR",
+        "en",
+        "en_001",
+        "en_150",
+        "en_AE",
+        "en_AG",
+        "en_AI",
+        "en_AS",
+        "en_AT",
+        "en_AU",
+        "en_BB",
+        "en_BE",
+        "en_BI",
+        "en_BM",
+        "en_BS",
+        "en_BW",
+        "en_BZ",
+        "en_CA",
+        "en_CC",
+        "en_CH",
+        "en_CK",
+        "en_CM",
+        "en_CX",
+        "en_CY",
+        "en_DE",
+        "en_DG",
+        "en_DK",
+        "en_DM",
+        "en_ER",
+        "en_FI",
+        "en_FJ",
+        "en_FK",
+        "en_FM",
+        "en_GB",
+        "en_GD",
+        "en_GG",
+        "en_GH",
+        "en_GI",
+        "en_GM",
+        "en_GU",
+        "en_GY",
+        "en_HK",
+        "en_ID",
+        "en_IE",
+        "en_IL",
+        "en_IM",
+        "en_IN",
+        "en_IO",
+        "en_JE",
+        "en_JM",
+        "en_KE",
+        "en_KI",
+        "en_KN",
+        "en_KY",
+        "en_LC",
+        "en_LR",
+        "en_LS",
+        "en_MG",
+        "en_MH",
+        "en_MO",
+        "en_MP",
+        "en_MS",
+        "en_MT",
+        "en_MU",
+        "en_MV",
+        "en_MW",
+        "en_MY",
+        "en_NA",
+        "en_NF",
+        "en_NG",
+        "en_NL",
+        "en_NR",
+        "en_NU",
+        "en_NZ",
+        "en_PG",
+        "en_PH",
+        "en_PK",
+        "en_PN",
+        "en_PR",
+        "en_PW",
+        "en_RW",
+        "en_SB",
+        "en_SC",
+        "en_SD",
+        "en_SE",
+        "en_SG",
+        "en_SH",
+        "en_SI",
+        "en_SL",
+        "en_SS",
+        "en_SX",
+        "en_SZ",
+        "en_TC",
+        "en_TK",
+        "en_TO",
+        "en_TT",
+        "en_TV",
+        "en_TZ",
+        "en_UG",
+        "en_UM",
+        "en_US",
+        "en_US_POSIX",
+        "en_VC",
+        "en_VG",
+        "en_VI",
+        "en_VU",
+        "en_WS",
+        "en_ZA",
+        "en_ZM",
+        "en_ZW",
+        "eo",
+        "eo_001",
+        "es",
+        "es_419",
+        "es_AR",
+        "es_BO",
+        "es_BR",
+        "es_BZ",
+        "es_CL",
+        "es_CO",
+        "es_CR",
+        "es_CU",
+        "es_DO",
+        "es_EA",
+        "es_EC",
+        "es_ES",
+        "es_GQ",
+        "es_GT",
+        "es_HN",
+        "es_IC",
+        "es_MX",
+        "es_NI",
+        "es_PA",
+        "es_PE",
+        "es_PH",
+        "es_PR",
+        "es_PY",
+        "es_SV",
+        "es_US",
+        "es_UY",
+        "es_VE",
+        "et",
+        "et_EE",
+        "eu",
+        "eu_ES",
+        "ewo",
+        "ewo_CM",
+        "fa",
+        "fa_AF",
+        "fa_IR",
+        "ff",
+        "ff_Adlm",
+        "ff_Adlm_BF",
+        "ff_Adlm_CM",
+        "ff_Adlm_GH",
+        "ff_Adlm_GM",
+        "ff_Adlm_GN",
+        "ff_Adlm_GW",
+        "ff_Adlm_LR",
+        "ff_Adlm_MR",
+        "ff_Adlm_NE",
+        "ff_Adlm_NG",
+        "ff_Adlm_SL",
+        "ff_Adlm_SN",
+        "ff_Latn",
+        "ff_Latn_BF",
+        "ff_Latn_CM",
+        "ff_Latn_GH",
+        "ff_Latn_GM",
+        "ff_Latn_GN",
+        "ff_Latn_GW",
+        "ff_Latn_LR",
+        "ff_Latn_MR",
+        "ff_Latn_NE",
+        "ff_Latn_NG",
+        "ff_Latn_SL",
+        "ff_Latn_SN",
+        "fi",
+        "fi_FI",
+        "fil",
+        "fil_PH",
+        "fo",
+        "fo_DK",
+        "fo_FO",
+        "fr",
+        "fr_BE",
+        "fr_BF",
+        "fr_BI",
+        "fr_BJ",
+        "fr_BL",
+        "fr_CA",
+        "fr_CD",
+        "fr_CF",
+        "fr_CG",
+        "fr_CH",
+        "fr_CI",
+        "fr_CM",
+        "fr_DJ",
+        "fr_DZ",
+        "fr_FR",
+        "fr_GA",
+        "fr_GF",
+        "fr_GN",
+        "fr_GP",
+        "fr_GQ",
+        "fr_HT",
+        "fr_KM",
+        "fr_LU",
+        "fr_MA",
+        "fr_MC",
+        "fr_MF",
+        "fr_MG",
+        "fr_ML",
+        "fr_MQ",
+        "fr_MR",
+        "fr_MU",
+        "fr_NC",
+        "fr_NE",
+        "fr_PF",
+        "fr_PM",
+        "fr_RE",
+        "fr_RW",
+        "fr_SC",
+        "fr_SN",
+        "fr_SY",
+        "fr_TD",
+        "fr_TG",
+        "fr_TN",
+        "fr_VU",
+        "fr_WF",
+        "fr_YT",
+        "fur",
+        "fur_IT",
+        "fy",
+        "fy_NL",
+        "ga",
+        "ga_GB",
+        "ga_IE",
+        "gaa",
+        "gaa_GH",
+        "gd",
+        "gd_GB",
+        "gl",
+        "gl_ES",
+        "gsw",
+        "gsw_CH",
+        "gsw_FR",
+        "gsw_LI",
+        "gu",
+        "gu_IN",
+        "guz",
+        "guz_KE",
+        "gv",
+        "gv_IM",
+        "ha",
+        "ha_GH",
+        "ha_NE",
+        "ha_NG",
+        "haw",
+        "haw_US",
+        "he",
+        "he_IL",
+        "hi",
+        "hi_IN",
+        "hi_Latn",
+        "hi_Latn_IN",
+        "hr",
+        "hr_BA",
+        "hr_HR",
+        "hsb",
+        "hsb_DE",
+        "hu",
+        "hu_HU",
+        "hy",
+        "hy_AM",
+        "ia",
+        "ia_001",
+        "id",
+        "id_ID",
+        "ie",
+        "ie_EE",
+        "ig",
+        "ig_NG",
+        "ii",
+        "ii_CN",
+        "is",
+        "is_IS",
+        "it",
+        "it_CH",
+        "it_IT",
+        "it_SM",
+        "it_VA",
+        "ja",
+        "ja_JP",
+        "jgo",
+        "jgo_CM",
+        "jmc",
+        "jmc_TZ",
+        "jv",
+        "jv_ID",
+        "ka",
+        "ka_GE",
+        "kab",
+        "kab_DZ",
+        "kam",
+        "kam_KE",
+        "kde",
+        "kde_TZ",
+        "kea",
+        "kea_CV",
+        "kgp",
+        "kgp_BR",
+        "khq",
+        "khq_ML",
+        "ki",
+        "ki_KE",
+        "kk",
+        "kk_Cyrl",
+        "kk_Cyrl_KZ",
+        "kk_KZ",
+        "kkj",
+        "kkj_CM",
+        "kl",
+        "kl_GL",
+        "kln",
+        "kln_KE",
+        "km",
+        "km_KH",
+        "kn",
+        "kn_IN",
+        "ko",
+        "ko_CN",
+        "ko_KP",
+        "ko_KR",
+        "kok",
+        "kok_Deva",
+        "kok_Deva_IN",
+        "kok_Latn",
+        "kok_Latn_IN",
+        "ks",
+        "ks_Arab",
+        "ks_Arab_IN",
+        "ks_Deva",
+        "ks_Deva_IN",
+        "ksb",
+        "ksb_TZ",
+        "ksf",
+        "ksf_CM",
+        "ksh",
+        "ksh_DE",
+        "ku",
+        "ku_TR",
+        "kw",
+        "kw_GB",
+        "kxv",
+        "kxv_Deva",
+        "kxv_Deva_IN",
+        "kxv_Latn",
+        "kxv_Latn_IN",
+        "kxv_Orya",
+        "kxv_Orya_IN",
+        "kxv_Telu",
+        "kxv_Telu_IN",
+        "ky",
+        "ky_KG",
+        "lag",
+        "lag_TZ",
+        "lb",
+        "lb_LU",
+        "lg",
+        "lg_UG",
+        "lij",
+        "lij_IT",
+        "lkt",
+        "lkt_US",
+        "lmo",
+        "lmo_IT",
+        "ln",
+        "ln_AO",
+        "ln_CD",
+        "ln_CF",
+        "ln_CG",
+        "lo",
+        "lo_LA",
+        "lrc",
+        "lrc_IQ",
+        "lrc_IR",
+        "lt",
+        "lt_LT",
+        "lu",
+        "lu_CD",
+        "luo",
+        "luo_KE",
+        "luy",
+        "luy_KE",
+        "lv",
+        "lv_LV",
+        "mai",
+        "mai_IN",
+        "mas",
+        "mas_KE",
+        "mas_TZ",
+        "mer",
+        "mer_KE",
+        "mfe",
+        "mfe_MU",
+        "mg",
+        "mg_MG",
+        "mgh",
+        "mgh_MZ",
+        "mgo",
+        "mgo_CM",
+        "mi",
+        "mi_NZ",
+        "mk",
+        "mk_MK",
+        "ml",
+        "ml_IN",
+        "mn",
+        "mn_MN",
+        "mni",
+        "mni_Beng",
+        "mni_Beng_IN",
+        "mr",
+        "mr_IN",
+        "ms",
+        "ms_BN",
+        "ms_ID",
+        "ms_MY",
+        "ms_SG",
+        "mt",
+        "mt_MT",
+        "mua",
+        "mua_CM",
+        "my",
+        "my_MM",
+        "mzn",
+        "mzn_IR",
+        "naq",
+        "naq_NA",
+        "nb",
+        "nb_NO",
+        "nb_SJ",
+        "nd",
+        "nd_ZW",
+        "nds",
+        "nds_DE",
+        "nds_NL",
+        "ne",
+        "ne_IN",
+        "ne_NP",
+        "nl",
+        "nl_AW",
+        "nl_BE",
+        "nl_BQ",
+        "nl_CW",
+        "nl_NL",
+        "nl_SR",
+        "nl_SX",
+        "nmg",
+        "nmg_CM",
+        "nn",
+        "nn_NO",
+        "nnh",
+        "nnh_CM",
+        "no",
+        "nqo",
+        "nqo_GN",
+        "nso",
+        "nso_ZA",
+        "nus",
+        "nus_SS",
+        "nyn",
+        "nyn_UG",
+        "oc",
+        "oc_ES",
+        "oc_FR",
+        "om",
+        "om_ET",
+        "om_KE",
+        "or",
+        "or_IN",
+        "os",
+        "os_GE",
+        "os_RU",
+        "pa",
+        "pa_Arab",
+        "pa_Arab_PK",
+        "pa_Guru",
+        "pa_Guru_IN",
+        "pcm",
+        "pcm_NG",
+        "pl",
+        "pl_PL",
+        "prg",
+        "prg_PL",
+        "ps",
+        "ps_AF",
+        "ps_PK",
+        "pt",
+        "pt_AO",
+        "pt_BR",
+        "pt_CH",
+        "pt_CV",
+        "pt_GQ",
+        "pt_GW",
+        "pt_LU",
+        "pt_MO",
+        "pt_MZ",
+        "pt_PT",
+        "pt_ST",
+        "pt_TL",
+        "qu",
+        "qu_BO",
+        "qu_EC",
+        "qu_PE",
+        "raj",
+        "raj_IN",
+        "rm",
+        "rm_CH",
+        "rn",
+        "rn_BI",
+        "ro",
+        "ro_MD",
+        "ro_RO",
+        "rof",
+        "rof_TZ",
+        "ru",
+        "ru_BY",
+        "ru_KG",
+        "ru_KZ",
+        "ru_MD",
+        "ru_RU",
+        "ru_UA",
+        "rw",
+        "rw_RW",
+        "rwk",
+        "rwk_TZ",
+        "sa",
+        "sa_IN",
+        "sah",
+        "sah_RU",
+        "saq",
+        "saq_KE",
+        "sat",
+        "sat_Olck",
+        "sat_Olck_IN",
+        "sbp",
+        "sbp_TZ",
+        "sc",
+        "sc_IT",
+        "sd",
+        "sd_Arab",
+        "sd_Arab_PK",
+        "sd_Deva",
+        "sd_Deva_IN",
+        "se",
+        "se_FI",
+        "se_NO",
+        "se_SE",
+        "seh",
+        "seh_MZ",
+        "ses",
+        "ses_ML",
+        "sg",
+        "sg_CF",
+        "shi",
+        "shi_Latn",
+        "shi_Latn_MA",
+        "shi_Tfng",
+        "shi_Tfng_MA",
+        "si",
+        "si_LK",
+        "sk",
+        "sk_SK",
+        "sl",
+        "sl_SI",
+        "smn",
+        "smn_FI",
+        "sn",
+        "sn_ZW",
+        "so",
+        "so_DJ",
+        "so_ET",
+        "so_KE",
+        "so_SO",
+        "sq",
+        "sq_AL",
+        "sq_MK",
+        "sq_XK",
+        "sr",
+        "sr_Cyrl",
+        "sr_Cyrl_BA",
+        "sr_Cyrl_ME",
+        "sr_Cyrl_RS",
+        "sr_Cyrl_XK",
+        "sr_Latn",
+        "sr_Latn_BA",
+        "sr_Latn_ME",
+        "sr_Latn_RS",
+        "sr_Latn_XK",
+        "st",
+        "st_LS",
+        "st_ZA",
+        "su",
+        "su_Latn",
+        "su_Latn_ID",
+        "sv",
+        "sv_AX",
+        "sv_FI",
+        "sv_SE",
+        "sw",
+        "sw_CD",
+        "sw_KE",
+        "sw_TZ",
+        "sw_UG",
+        "syr",
+        "syr_IQ",
+        "syr_SY",
+        "szl",
+        "szl_PL",
+        "ta",
+        "ta_IN",
+        "ta_LK",
+        "ta_MY",
+        "ta_SG",
+        "te",
+        "te_IN",
+        "teo",
+        "teo_KE",
+        "teo_UG",
+        "tg",
+        "tg_TJ",
+        "th",
+        "th_TH",
+        "ti",
+        "ti_ER",
+        "ti_ET",
+        "tk",
+        "tk_TM",
+        "tn",
+        "tn_BW",
+        "tn_ZA",
+        "to",
+        "to_TO",
+        "tok",
+        "tok_001",
+        "tr",
+        "tr_CY",
+        "tr_TR",
+        "tt",
+        "tt_RU",
+        "twq",
+        "twq_NE",
+        "tzm",
+        "tzm_MA",
+        "ug",
+        "ug_CN",
+        "uk",
+        "uk_UA",
+        "ur",
+        "ur_IN",
+        "ur_PK",
+        "uz",
+        "uz_Arab",
+        "uz_Arab_AF",
+        "uz_Cyrl",
+        "uz_Cyrl_UZ",
+        "uz_Latn",
+        "uz_Latn_UZ",
+        "vai",
+        "vai_Latn",
+        "vai_Latn_LR",
+        "vai_Vaii",
+        "vai_Vaii_LR",
+        "vec",
+        "vec_IT",
+        "vi",
+        "vi_VN",
+        "vmw",
+        "vmw_MZ",
+        "vun",
+        "vun_TZ",
+        "wae",
+        "wae_CH",
+        "wo",
+        "wo_SN",
+        "xh",
+        "xh_ZA",
+        "xnr",
+        "xnr_IN",
+        "xog",
+        "xog_UG",
+        "yav",
+        "yav_CM",
+        "yi",
+        "yi_UA",
+        "yo",
+        "yo_BJ",
+        "yo_NG",
+        "yrl",
+        "yrl_BR",
+        "yrl_CO",
+        "yrl_VE",
+        "yue",
+        "yue_Hans",
+        "yue_Hans_CN",
+        "yue_Hant",
+        "yue_Hant_CN",
+        "yue_Hant_HK",
+        "za",
+        "za_CN",
+        "zgh",
+        "zgh_MA",
+        "zh",
+        "zh_Hans",
+        "zh_Hans_CN",
+        "zh_Hans_HK",
+        "zh_Hans_MO",
+        "zh_Hans_MY",
+        "zh_Hans_SG",
+        "zh_Hant",
+        "zh_Hant_HK",
+        "zh_Hant_MO",
+        "zh_Hant_MY",
+        "zh_Hant_TW",
+        "zu",
+        "zu_ZA"
+    ]
 }

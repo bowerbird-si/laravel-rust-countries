@@ -15,6 +15,7 @@ image = "dunglas/frankenphp:1.13.1-php8.5-bookworm@sha256:0e36938ef0ec00d872c1cb
 php = "8.5"
 
 [environment.packages]
+"laravel/framework" = "v13.45.0"
 "rinvex/countries" = "v9.1.0"
 
 [regenerate]
@@ -23,256 +24,982 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 6
+# The counting rule is in conformance/README.md.
+count = 5590
 source = "self"
 
 [parity]
 level = "full"
 verified = 2026-12-04
 
-# --- Loader & Helpers ---
+# Test paths, in full:
+#   core/tests = crates/laravel-rust-countries-core/tests/conformance.rs
+#   core/src   = crates/laravel-rust-countries-core/src
+#   adapter    = crates/laravel-rust-countries/tests/laravel_adapter.rs
+# A sweep case is `getters-<source>:<code>`: every getter of that country, from that list.
+
+# --- CountryLoader ---
 
 [[ability]]
 id = "countries.loader.country"
-upstream = "CountryLoader::country($code, true) / country($code)"
+upstream = "CountryLoader::country($code, $hydrate = true)"
 status = "covered"
-tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::loader_country_and_lists_match_php", "conformance/fixtures/loader.json#country_valid"]
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:nl",
+]
 core = true
 
 [[ability]]
 id = "countries.loader.country_raw"
-upstream = "CountryLoader::country($code, false) / country($code, false)"
+upstream = "CountryLoader::country($code, false)"
 status = "covered"
-tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::loader_country_and_lists_match_php", "conformance/fixtures/loader.json#country_valid"]
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::shortlist_longlist_and_country_files_match_php",
+    "conformance/fixtures/country_file.jsonl#country-file:nl",
+]
 
 [[ability]]
-id = "countries.loader.invalid_country_error"
+id = "countries.loader.country_path"
+upstream = "CountryLoader::country($code) and CountryLoader::getFile($filePath) with `..` in the code"
+status = "diverged"
+reason = "PHP concatenates the code into a file path, so a code such as `../translations/eg` makes it read and return another of the package's JSON files, or any other `*.json` it can reach. The port looks the code up in embedded data, so a path-like code is an unknown code."
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::loader_errors_currencies_and_helpers_match_php",
+    "conformance/fixtures/loader.json#country-traversal-translations-raw",
+]
+
+[[ability]]
+id = "countries.loader.invalid_country"
 upstream = "CountryLoaderException::invalidCountry()"
 status = "covered"
-tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::loader_country_and_lists_match_php", "conformance/fixtures/loader.json#country_invalid"]
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::loader_errors_currencies_and_helpers_match_php",
+    "conformance/fixtures/loader.json#country-unknown-xx",
+]
 core = true
 
 [[ability]]
-id = "countries.loader.countries_shortlist"
-upstream = "CountryLoader::countries(false, false) / countries()"
+id = "countries.loader.countries"
+upstream = "CountryLoader::countries($longlist = false, $hydrate = false)"
 status = "covered"
-tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::loader_country_and_lists_match_php", "conformance/fixtures/loader.json#shortlist"]
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::shortlist_longlist_and_country_files_match_php",
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/longlist.jsonl#longlist:sg",
+]
 core = true
 
 [[ability]]
 id = "countries.loader.countries_shortlist_hydrated"
-upstream = "CountryLoader::countries(false, true) / countries(false, true)"
-status = "covered"
-tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::loader_country_and_lists_match_php"]
-
-[[ability]]
-id = "countries.loader.countries_longlist"
-upstream = "CountryLoader::countries(true, false) / countries(true)"
-status = "covered"
-tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::loader_country_and_lists_match_php", "conformance/fixtures/loader.json#longlist"]
-core = true
-
-[[ability]]
-id = "countries.loader.countries_longlist_hydrated"
-upstream = "CountryLoader::countries(true, true) / countries(true, true)"
-status = "covered"
-tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::loader_country_and_lists_match_php"]
+upstream = "CountryLoader::countries(false, true): getCurrency(), getCurrencies() and getCallingCode() on a short-list record"
+status = "diverged"
+reason = "The short list stores the calling code and the currency as plain values, so these three getters throw a TypeError on every country in PHP. The port's hydrated short-list record returns the calling code, and no currency map."
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_shortlist.jsonl#getters-shortlist:eg",
+]
 
 [[ability]]
 id = "countries.loader.where"
-upstream = "CountryLoader::where($key, $operator, $value)"
+upstream = "CountryLoader::where($key, $operator, $value), with operatorForWhere(), get(), pluck() and collapse()"
 status = "covered"
-tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::where_queries_match_php", "conformance/fixtures/where.json#cases"]
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::where_matches_php",
+    "crates/laravel-rust-countries-core/src/where_eval.rs::comparisons_match_php_operator_matrix",
+    "crates/laravel-rust-countries-core/src/where_eval.rs::get_follows_php_dot_and_wildcard_rules",
+    "conformance/fixtures/where.json#where-lt-area-non-numeric-string",
+    "conformance/fixtures/where.json#where-two-arg-region-africa",
+]
+core = true
+
+# --- CurrencyLoader and the helper functions ---
+
+[[ability]]
+id = "countries.loader.currencies"
+upstream = "CurrencyLoader::currencies($longlist = false)"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::loader_errors_currencies_and_helpers_match_php",
+    "conformance/fixtures/loader.json#currency-loader-longlist",
+]
 core = true
 
 [[ability]]
-id = "countries.loader.currencies_shortlist"
-upstream = "CurrencyLoader::currencies(false) / currencies()"
+id = "countries.helpers.country"
+upstream = "the helper `country($code, $hydrate = true)`"
 status = "covered"
-tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::loader_country_and_lists_match_php", "conformance/fixtures/loader.json#currencies_shortlist"]
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::loader_errors_currencies_and_helpers_match_php",
+    "conformance/fixtures/loader.json#helper-country",
+]
 core = true
 
 [[ability]]
-id = "countries.loader.currencies_longlist"
-upstream = "CurrencyLoader::currencies(true) / currencies(true)"
+id = "countries.helpers.countries"
+upstream = "the helper `countries($longlist = false, $hydrate = false)`"
 status = "covered"
-tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::loader_country_and_lists_match_php", "conformance/fixtures/loader.json#currencies_longlist"]
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::loader_errors_currencies_and_helpers_match_php",
+    "conformance/fixtures/loader.json#helper-countries",
+]
 core = true
 
-# --- Country: Attributes & Construction ---
+[[ability]]
+id = "countries.helpers.currencies"
+upstream = "the helper `currencies($longlist = false)`"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::loader_errors_currencies_and_helpers_match_php",
+    "conformance/fixtures/loader.json#helper-currencies",
+]
+
+# --- Country: construction and attributes ---
 
 [[ability]]
 id = "countries.country.construct"
 upstream = "Country::__construct($attributes)"
 status = "covered"
-tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::country_getters_and_edge_cases_match_php", "conformance/fixtures/country_getters.json#construct_missing_mandatory"]
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::construction_matches_php",
+    "conformance/fixtures/country.json#construct-missing-iso-alpha3",
+]
 
 [[ability]]
-id = "countries.country.attributes"
-upstream = "Country::getAttributes() / setAttributes()"
-status = "covered"
-tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::loader_country_and_lists_match_php"]
+id = "countries.country.construct_mistyped"
+upstream = "Country::__construct($attributes) when a mandatory getter returns something other than a string"
+status = "diverged"
+reason = "PHP throws a TypeError from the getter. The port reports its MissingMandatoryAttributes error for every record it can't hydrate."
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::construction_matches_php",
+    "conformance/fixtures/country.json#construct-name-without-common-key",
+]
 
 [[ability]]
-id = "countries.country.get_set"
-upstream = "Country::get($key, $default) / set($key, $value)"
+id = "countries.country.set_attributes"
+upstream = "Country::setAttributes($attributes)"
 status = "covered"
-tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::country_getters_and_edge_cases_match_php", "conformance/fixtures/country_getters.json#edge_cases"]
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::attribute_access_matches_php",
+    "conformance/fixtures/country.json#country-set-attributes-replaces-without-validation",
+]
+
+[[ability]]
+id = "countries.country.get_attributes"
+upstream = "Country::getAttributes()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::attribute_access_matches_php",
+    "conformance/fixtures/country.json#country-get-attributes",
+]
+
+[[ability]]
+id = "countries.country.set"
+upstream = "Country::set($key, $value)"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::attribute_access_matches_php",
+    "conformance/fixtures/country.json#country-set-literal-dotted-key",
+]
+
+[[ability]]
+id = "countries.country.get"
+upstream = "Country::get($key, $default = null)"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::attribute_access_matches_php",
+    "conformance/fixtures/country.json#country-get:geo.borders.00",
+]
 core = true
 
-# --- Country: Names & Identity ---
+# --- Country: names and codes ---
 
 [[ability]]
-id = "countries.country.name"
+id = "countries.country.get_name"
 upstream = "Country::getName()"
 status = "covered"
-tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::country_getters_and_edge_cases_match_php", "conformance/fixtures/country_getters.json#samples"]
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
 core = true
 
 [[ability]]
-id = "countries.country.official_name"
+id = "countries.country.get_official_name"
 upstream = "Country::getOfficialName()"
 status = "covered"
-tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::country_getters_and_edge_cases_match_php", "conformance/fixtures/country_getters.json#samples"]
-core = true
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
 
 [[ability]]
-id = "countries.country.native_names"
-upstream = "Country::getNativeName($lang) / getNativeOfficialName($lang) / getNativeNames()"
+id = "countries.country.get_native_name"
+upstream = "Country::getNativeName($languageCode = null)"
 status = "covered"
-tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::country_getters_and_edge_cases_match_php", "conformance/fixtures/country_getters.json#native_name_specific_lang"]
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::lookups_by_code_match_php",
+    "conformance/fixtures/country.json#country-native-name-ch-deu",
+]
 
 [[ability]]
-id = "countries.country.demonym"
+id = "countries.country.get_native_official_name"
+upstream = "Country::getNativeOfficialName($languageCode = null)"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::lookups_by_code_match_php",
+    "conformance/fixtures/country.json#country-native-official-name-ch-fra",
+]
+
+[[ability]]
+id = "countries.country.get_native_names"
+upstream = "Country::getNativeNames()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:ch",
+]
+
+[[ability]]
+id = "countries.country.get_demonym"
 upstream = "Country::getDemonym()"
 status = "covered"
-tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::country_getters_and_edge_cases_match_php", "conformance/fixtures/country_getters.json#samples"]
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
 
 [[ability]]
-id = "countries.country.capital"
+id = "countries.country.get_capital"
 upstream = "Country::getCapital()"
 status = "covered"
-tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::country_getters_and_edge_cases_match_php", "conformance/fixtures/country_getters.json#samples"]
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
 core = true
 
 [[ability]]
-id = "countries.country.alt_spellings"
+id = "countries.country.get_iso_alpha2"
+upstream = "Country::getIsoAlpha2()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+core = true
+
+[[ability]]
+id = "countries.country.get_iso_alpha3"
+upstream = "Country::getIsoAlpha3()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+core = true
+
+[[ability]]
+id = "countries.country.get_iso_numeric"
+upstream = "Country::getIsoNumeric()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+# --- Country: currencies, domains, languages, translations ---
+
+[[ability]]
+id = "countries.country.get_currency"
+upstream = "Country::getCurrency($currency = null)"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::lookups_by_code_match_php",
+    "conformance/fixtures/country.json#country-currency-eg-lower",
+]
+core = true
+
+[[ability]]
+id = "countries.country.get_currencies"
+upstream = "Country::getCurrencies()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+core = true
+
+[[ability]]
+id = "countries.country.get_tld"
+upstream = "Country::getTld()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+[[ability]]
+id = "countries.country.get_tlds"
+upstream = "Country::getTlds()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:gb",
+]
+
+[[ability]]
+id = "countries.country.get_alt_spellings"
 upstream = "Country::getAltSpellings()"
 status = "covered"
-tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::country_getters_and_edge_cases_match_php", "conformance/fixtures/country_getters.json#samples"]
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
 
 [[ability]]
-id = "countries.country.iso_codes"
-upstream = "Country::getIsoAlpha2() / getIsoAlpha3() / getIsoNumeric()"
+id = "countries.country.get_language"
+upstream = "Country::getLanguage($languageCode = null)"
 status = "covered"
-tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::country_getters_and_edge_cases_match_php", "conformance/fixtures/country_getters.json#samples"]
-core = true
-
-# --- Country: Currencies, TLDs, Languages, Translations ---
-
-[[ability]]
-id = "countries.country.currencies"
-upstream = "Country::getCurrency($code) / getCurrencies()"
-status = "covered"
-tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::country_getters_and_edge_cases_match_php", "conformance/fixtures/country_getters.json#currency_specific"]
-core = true
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::lookups_by_code_match_php",
+    "conformance/fixtures/country.json#country-language-ch-fra",
+]
 
 [[ability]]
-id = "countries.country.tlds"
-upstream = "Country::getTld() / getTlds()"
+id = "countries.country.get_languages"
+upstream = "Country::getLanguages()"
 status = "covered"
-tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::country_getters_and_edge_cases_match_php", "conformance/fixtures/country_getters.json#samples"]
-
-[[ability]]
-id = "countries.country.languages"
-upstream = "Country::getLanguage($code) / getLanguages()"
-status = "covered"
-tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::country_getters_and_edge_cases_match_php", "conformance/fixtures/country_getters.json#language_specific"]
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:ch",
+]
 core = true
 
 [[ability]]
-id = "countries.country.translations"
-upstream = "Country::getTranslations() / getTranslation($code)"
+id = "countries.country.get_translations"
+upstream = "Country::getTranslations()"
 status = "covered"
-tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::country_getters_and_edge_cases_match_php", "conformance/fixtures/country_getters.json#translations_eg"]
-
-# --- Country: Geography ---
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::translations_match_php",
+    "conformance/fixtures/country.json#country-translations-ch",
+]
 
 [[ability]]
-id = "countries.country.geodata"
-upstream = "Country::getGeodata() / getContinent() / usesPostalCode() / coordinates / area / region / subregion / world_region / codes / isLandlocked() / getBorders() / isIndependent()"
+id = "countries.country.get_translation"
+upstream = "Country::getTranslation($languageCode = null)"
 status = "covered"
-tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::country_getters_and_edge_cases_match_php", "conformance/fixtures/country_getters.json#samples"]
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::translations_match_php",
+    "conformance/fixtures/country.json#country-translations-eg",
+]
+
+# --- Country: geography ---
+
+[[ability]]
+id = "countries.country.get_geodata"
+upstream = "Country::getGeodata()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+[[ability]]
+id = "countries.country.get_continent"
+upstream = "Country::getContinent()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
 core = true
 
-# --- Country: Dialling ---
+[[ability]]
+id = "countries.country.uses_postal_code"
+upstream = "Country::usesPostalCode()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
 
 [[ability]]
-id = "countries.country.dialling"
-upstream = "Country::getCallingCode() / getCallingCodes() / getNationalPrefix() / getNationalNumberLength(s) / getNationalDestinationCodeLength(s) / getInternationalPrefix()"
+id = "countries.country.get_latitude"
+upstream = "Country::getLatitude()"
 status = "covered"
-tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::country_getters_and_edge_cases_match_php", "conformance/fixtures/country_getters.json#samples"]
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+[[ability]]
+id = "countries.country.get_longitude"
+upstream = "Country::getLongitude()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+[[ability]]
+id = "countries.country.get_latitude_desc"
+upstream = "Country::getLatitudeDesc()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+[[ability]]
+id = "countries.country.get_longitude_desc"
+upstream = "Country::getLongitudeDesc()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+[[ability]]
+id = "countries.country.get_max_latitude"
+upstream = "Country::getMaxLatitude()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+[[ability]]
+id = "countries.country.get_max_longitude"
+upstream = "Country::getMaxLongitude()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+[[ability]]
+id = "countries.country.get_min_latitude"
+upstream = "Country::getMinLatitude()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+[[ability]]
+id = "countries.country.get_min_longitude"
+upstream = "Country::getMinLongitude()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+[[ability]]
+id = "countries.country.get_area"
+upstream = "Country::getArea()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+[[ability]]
+id = "countries.country.get_area_fraction"
+upstream = "Country::getArea() on a record with a fractional area (mc, um, va)"
+status = "diverged"
+reason = "PHP declares the area as ?int and throws a TypeError for the three countries whose area is a fraction. The port returns the fraction, as a float."
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:va",
+]
+
+[[ability]]
+id = "countries.country.get_region"
+upstream = "Country::getRegion()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
 core = true
 
-# --- Country: Extra ---
+[[ability]]
+id = "countries.country.get_subregion"
+upstream = "Country::getSubregion()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
 
 [[ability]]
-id = "countries.country.extra"
-upstream = "Country::getExtra() / getGeonameid() / getEdgar() / getItu() / getMarc() / getWmo() / getDs() / getFifa() / getFips() / getGaul() / getIoc() / getCowc() / getCown() / getFao() / getImf() / getAr5() / getAddressFormat() / isEuMember() / getDataProtection() / getVatRates() / getEmoji()"
+id = "countries.country.get_world_region"
+upstream = "Country::getWorldRegion()"
 status = "covered"
-tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::country_getters_and_edge_cases_match_php", "conformance/fixtures/country_getters.json#samples"]
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+[[ability]]
+id = "countries.country.get_region_code"
+upstream = "Country::getRegionCode()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+[[ability]]
+id = "countries.country.get_subregion_code"
+upstream = "Country::getSubregionCode()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+[[ability]]
+id = "countries.country.is_landlocked"
+upstream = "Country::isLandlocked()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:ch",
+]
+
+[[ability]]
+id = "countries.country.get_borders"
+upstream = "Country::getBorders()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+[[ability]]
+id = "countries.country.is_independent"
+upstream = "Country::isIndependent()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+# --- Country: dialling ---
+
+[[ability]]
+id = "countries.country.get_calling_code"
+upstream = "Country::getCallingCode()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
 core = true
 
-# --- Country: Heavy Resources & Runtime Oracles ---
+[[ability]]
+id = "countries.country.get_calling_codes"
+upstream = "Country::getCallingCodes()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:pr",
+]
 
 [[ability]]
-id = "countries.country.geojson"
+id = "countries.country.get_national_prefix"
+upstream = "Country::getNationalPrefix()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+[[ability]]
+id = "countries.country.get_national_number_length"
+upstream = "Country::getNationalNumberLength()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+[[ability]]
+id = "countries.country.get_national_number_lengths"
+upstream = "Country::getNationalNumberLengths()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+[[ability]]
+id = "countries.country.get_national_destination_code_length"
+upstream = "Country::getNationalDestinationCodeLength()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+[[ability]]
+id = "countries.country.get_national_destination_code_lengths"
+upstream = "Country::getnationaldestinationcodelengths()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+[[ability]]
+id = "countries.country.get_international_prefix"
+upstream = "Country::getInternationalPrefix()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+[[ability]]
+id = "countries.country.get_zero_valued_codes"
+upstream = "Country::getEdgar(), getItu(), getFifa(), getMarc() and getInternationalPrefix() on a record that holds 0 instead of a code"
+status = "diverged"
+reason = "PHP declares these getters as ?string and throws a TypeError where the data holds the integer 0. The port returns None."
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:us",
+]
+
+[[ability]]
+id = "countries.country.get_missing_dialling_lengths"
+upstream = "Country::getNationalNumberLength() and getNationalDestinationCodeLength() on a record whose lengths are null (xk)"
+status = "diverged"
+reason = "PHP passes null to current() and throws a TypeError. The port returns None."
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:xk",
+]
+
+# --- Country: extra ---
+
+[[ability]]
+id = "countries.country.get_extra"
+upstream = "Country::getExtra()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+[[ability]]
+id = "countries.country.get_geonameid"
+upstream = "Country::getGeonameid()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+[[ability]]
+id = "countries.country.get_edgar"
+upstream = "Country::getEdgar()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+[[ability]]
+id = "countries.country.get_itu"
+upstream = "Country::getItu()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+[[ability]]
+id = "countries.country.get_marc"
+upstream = "Country::getMarc()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+[[ability]]
+id = "countries.country.get_wmo"
+upstream = "Country::getWmo()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+[[ability]]
+id = "countries.country.get_ds"
+upstream = "Country::getDs()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+[[ability]]
+id = "countries.country.get_fifa"
+upstream = "Country::getFifa()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+[[ability]]
+id = "countries.country.get_fips"
+upstream = "Country::getFips()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+[[ability]]
+id = "countries.country.get_gaul"
+upstream = "Country::getGaul()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+[[ability]]
+id = "countries.country.get_ioc"
+upstream = "Country::getIoc()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+[[ability]]
+id = "countries.country.get_cowc"
+upstream = "Country::getCowc()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+[[ability]]
+id = "countries.country.get_cown"
+upstream = "Country::getCown()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+[[ability]]
+id = "countries.country.get_fao"
+upstream = "Country::getFao()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+[[ability]]
+id = "countries.country.get_imf"
+upstream = "Country::getImf()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+[[ability]]
+id = "countries.country.get_ar5"
+upstream = "Country::getAr5()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+[[ability]]
+id = "countries.country.get_address_format"
+upstream = "Country::getAddressFormat()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+
+[[ability]]
+id = "countries.country.is_eu_member"
+upstream = "Country::isEuMember()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:at",
+]
+
+[[ability]]
+id = "countries.country.get_data_protection"
+upstream = "Country::getDataProtection()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:at",
+]
+
+[[ability]]
+id = "countries.country.get_data_protection_false"
+upstream = "Country::getDataProtection() on the Maldives' own record"
+status = "diverged"
+reason = "That record holds false where the long list holds null, and PHP returns it. The port returns None, as for any other value that isn't a string."
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:mv",
+]
+
+[[ability]]
+id = "countries.country.get_vat_rates"
+upstream = "Country::getVatRates()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:nl",
+]
+
+[[ability]]
+id = "countries.country.get_emoji"
+upstream = "Country::getEmoji()"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "conformance/fixtures/getters_country.jsonl#getters-country:eg",
+]
+core = true
+
+# --- Country: files and runtime lists ---
+
+[[ability]]
+id = "countries.country.get_geo_json"
 upstream = "Country::getGeoJson()"
 status = "covered"
-tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::country_getters_and_edge_cases_match_php", "conformance/fixtures/country_getters.json#samples"]
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "crates/laravel-rust-countries-core/src/data.rs::every_upstream_file_is_embedded_and_undecoded_files_are_byte_for_byte",
+    "conformance/fixtures/getters_country.jsonl#getters-country:ad",
+]
 
 [[ability]]
-id = "countries.country.flag"
+id = "countries.country.get_flag"
 upstream = "Country::getFlag()"
 status = "covered"
-tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::country_getters_and_edge_cases_match_php", "conformance/fixtures/country_getters.json#samples"]
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "crates/laravel-rust-countries-core/src/data.rs::every_upstream_file_is_embedded_and_undecoded_files_are_byte_for_byte",
+    "conformance/fixtures/getters_country.jsonl#getters-country:ad",
+]
+core = true
 
 [[ability]]
-id = "countries.country.divisions"
-upstream = "Country::getDivisions() / getDivision($code)"
+id = "countries.country.get_divisions"
+upstream = "Country::getDivisions()"
 status = "covered"
-tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::country_getters_and_edge_cases_match_php", "conformance/fixtures/country_getters.json#divisions_eg"]
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::divisions_match_php",
+    "conformance/fixtures/country.json#country-divisions-is",
+]
 
 [[ability]]
-id = "countries.country.timezones"
+id = "countries.country.get_division"
+upstream = "Country::getDivision($division)"
+status = "covered"
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::divisions_match_php",
+    "conformance/fixtures/country.json#country-divisions-eg",
+]
+
+[[ability]]
+id = "countries.country.get_timezones"
 upstream = "Country::getTimezones()"
 status = "covered"
-tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::timezones_and_locales_match_php_oracle_for_all_250_countries", "conformance/fixtures/timezones_locales.json#timezones"]
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "crates/laravel-rust-countries-core/tests/conformance.rs::runtime_lists_and_assets_match_php",
+    "conformance/fixtures/getters_country.jsonl#getters-country:us",
+]
 
 [[ability]]
-id = "countries.country.locales"
+id = "countries.country.get_locales"
 upstream = "Country::getLocales()"
 status = "covered"
-tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::timezones_and_locales_match_php_oracle_for_all_250_countries", "conformance/fixtures/timezones_locales.json#locales"]
-
-# --- Laravel Integration ---
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country",
+    "crates/laravel-rust-countries-core/tests/conformance.rs::runtime_lists_and_assets_match_php",
+    "conformance/fixtures/getters_country.jsonl#getters-country:us",
+]
 
 [[ability]]
-id = "countries.laravel.service_provider_boot"
-upstream = "CountryServiceProvider::boot()"
-status = "covered"
-tests = ["crates/laravel-rust-countries/tests/laravel_adapter.rs::service_provider_registers_with_application"]
+id = "countries.country.runtime_lists_environment"
+upstream = "Country::getTimezones() and Country::getLocales() depend on the server"
+status = "diverged"
+reason = "PHP reads both lists from the server's tzdata and ICU, so they differ between servers. The port returns the lists of the pinned conformance runtime (see conformance/fixtures/manifest.json), the same on every server."
+tests = ["crates/laravel-rust-countries-core/tests/conformance.rs::every_getter_matches_php_on_every_country"]
+
+[[ability]]
+id = "countries.country.get_timezones_invalid_code"
+upstream = "Country::getTimezones() with an alpha-2 code of another length than two"
+status = "diverged"
+reason = "PHP throws a ValueError. The port gives an empty list, as it does for an unknown code."
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::runtime_lists_and_assets_match_php",
+    "conformance/fixtures/country.json#country-runtime-one-letter",
+]
+
+# --- Laravel ---
 
 [[ability]]
 id = "countries.laravel.validation_country"
-upstream = "country validation rule + validation.invalid_country"
+upstream = "the `country` validation rule of CountryServiceProvider::boot()"
 status = "covered"
-tests = ["crates/laravel-rust-countries/tests/laravel_adapter.rs::country_rule_validates_iso_alpha2_codes", "crates/laravel-rust-countries-core/tests/conformance.rs::validation_predicates_match_php"]
+tests = [
+    "crates/laravel-rust-countries/tests/laravel_adapter.rs::country_rule_agrees_with_laravel_on_every_case",
+    "crates/laravel-rust-countries-core/tests/conformance.rs::validation_predicates_match_php",
+    "conformance/fixtures/validation.json#validation-country-kelvin-sign",
+]
 core = true
 
 [[ability]]
 id = "countries.laravel.validation_currency"
-upstream = "currency validation rule + validation.invalid_currency"
+upstream = "the `currency` validation rule of CountryServiceProvider::boot()"
 status = "covered"
-tests = ["crates/laravel-rust-countries/tests/laravel_adapter.rs::currency_rule_validates_iso_4217_codes", "crates/laravel-rust-countries-core/tests/conformance.rs::validation_predicates_match_php"]
+tests = [
+    "crates/laravel-rust-countries/tests/laravel_adapter.rs::currency_rule_agrees_with_laravel_on_every_case",
+    "crates/laravel-rust-countries-core/tests/conformance.rs::validation_predicates_match_php",
+    "conformance/fixtures/validation.json#validation-currency-long-s",
+]
 core = true
+
+[[ability]]
+id = "countries.laravel.validation_messages"
+upstream = "the validation.invalid_country and validation.invalid_currency translation lines"
+status = "diverged"
+reason = "PHP passes these keys to the validator but ships no translations for them, so an application that doesn't define them shows the key itself as the error. The port ships an English message for each rule, and `message()` replaces it."
+tests = [
+    "crates/laravel-rust-countries/tests/laravel_adapter.rs::a_custom_message_gives_what_an_application_with_the_translations_gets",
+    "conformance/fixtures/validation.json#validation-country-unknown",
+]
+
+[[ability]]
+id = "countries.laravel.service_provider_boot"
+upstream = "CountryServiceProvider::boot()"
+status = "diverged"
+reason = "PHP's provider registers the two rules by name, for `'country'` in a rules array. Laravel for Rust has no registry of named rules: a rule is a type, CountryRule or CurrencyRule, placed on the field. There is nothing to register and no provider."
+tests = ["crates/laravel-rust-countries/tests/laravel_adapter.rs::the_rules_work_on_a_validated_input_type"]

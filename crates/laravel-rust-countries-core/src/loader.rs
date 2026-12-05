@@ -1,9 +1,10 @@
-//! Country and currency loaders and validators.
+//! The loaders.
 //!
-//! Mirrors `Rinvex\Country\CountryLoader`, `Rinvex\Country\CurrencyLoader`,
-//! `src/helpers.php`, and the validation predicates from `CountryServiceProvider`.
+//! Mirrors `Rinvex\Country\CountryLoader`, `Rinvex\Country\CurrencyLoader`, the helper functions
+//! of `src/helpers.php`, and the two validation rules `CountryServiceProvider` registers.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
+use std::sync::LazyLock;
 
 use indexmap::IndexMap;
 use serde_json::Value;
@@ -11,157 +12,213 @@ use serde_json::Value;
 use crate::country::Country;
 use crate::data;
 use crate::error::CountryError;
-use crate::where_eval::{WhereKey, WhereOp, get_by_key, php_compare};
+use crate::lookup::{Fold, folded_contains};
+use crate::where_eval::{WhereKey, WhereOp, evaluate, get_borrowed, get_path, has_wildcard};
 
-/// Look up a country by its ISO 3166-1 alpha-2 code (case-insensitive) and return a hydrated [`Country`].
+/// Hydrate the country with the ISO 3166-1 alpha-2 code `code`, in any case.
 ///
-/// Mirrors `CountryLoader::country($code, true)` and the global helper `country($code)`.
+/// Mirrors `CountryLoader::country($code, true)` and the helper `country($code)`. The attributes
+/// come from the country's own record, `data/<code>.json`, which differs from the long list for
+/// a few countries.
 ///
 /// # Errors
-/// Returns [`CountryError::InvalidCountry`] if `code` is not a known ISO 3166-1 alpha-2 code.
+/// Returns [`CountryError::InvalidCountry`] when no country has the code. Unlike PHP, a code is
+/// only ever looked up: PHP builds a file path from it, so `../translations/eg` makes it read
+/// another of the package's files.
 pub fn country(code: &str) -> Result<Country, CountryError> {
-    let raw = country_raw(code)?;
-    Country::new(raw)
+    Country::new(country_raw(code)?)
 }
 
-/// Look up a country by its ISO 3166-1 alpha-2 code (case-insensitive) and return its raw attribute map.
+/// The attributes of the country with the ISO 3166-1 alpha-2 code `code`, in any case.
 ///
-/// Mirrors `CountryLoader::country($code, false)` and `country($code, false)`.
+/// Mirrors `CountryLoader::country($code, false)` and the helper `country($code, false)`.
 ///
 /// # Errors
-/// Returns [`CountryError::InvalidCountry`] if `code` is not a known ISO 3166-1 alpha-2 code.
+/// Returns [`CountryError::InvalidCountry`] when no country has the code.
 pub fn country_raw(code: &str) -> Result<IndexMap<String, Value>, CountryError> {
-    let lower = code.to_lowercase();
-    let Some(Value::Object(map)) = data::per_country(&lower) else {
-        return Err(CountryError::invalid_country(code));
-    };
-    Ok(map.iter().map(|(k, v)| (k.clone(), v.clone())).collect())
+    data::country(code).ok_or_else(|| CountryError::invalid_country(code))
 }
 
-/// Return all 250 countries as the short-listed raw attribute map keyed by lowercase alpha-2 code.
+/// Every country of the short list, by lower-case alpha-2 code.
 ///
-/// Mirrors `CountryLoader::countries(false, false)` and `countries()`.
+/// Mirrors `CountryLoader::countries(false, false)` and the helper `countries()`. Each record
+/// holds the name, the ISO codes, the calling code, the currency and the emoji, nothing else.
 #[must_use]
-pub fn countries() -> IndexMap<String, Value> {
-    data::shortlist().clone()
+pub fn countries() -> &'static IndexMap<String, Value> {
+    data::shortlist()
 }
 
-/// Return all 250 countries from the shortlist hydrated as [`Country`] instances.
+/// Every country of the long list, by lower-case alpha-2 code.
 ///
-/// Mirrors `CountryLoader::countries(false, true)` and `countries(false, true)`.
+/// Mirrors `CountryLoader::countries(true, false)` and the helper `countries(true)`.
+#[must_use]
+pub fn countries_long() -> &'static IndexMap<String, Value> {
+    data::longlist()
+}
+
+/// Every country of the short list, hydrated.
+///
+/// Mirrors `CountryLoader::countries(false, true)`.
 ///
 /// # Errors
-/// Returns [`CountryError::MissingMandatoryAttributes`] if any record fails validation.
+/// Returns [`CountryError::MissingMandatoryAttributes`] when a record can't be hydrated.
 pub fn countries_hydrated() -> Result<IndexMap<String, Country>, CountryError> {
-    hydrate_map(data::shortlist())
+    hydrate(countries())
 }
 
-/// Return all 250 countries as the long-listed raw attribute map keyed by lowercase alpha-2 code.
+/// Every country of the long list, hydrated.
 ///
-/// Mirrors `CountryLoader::countries(true, false)` and `countries(true)`.
-#[must_use]
-pub fn countries_long() -> IndexMap<String, Value> {
-    data::longlist().clone()
-}
-
-/// Return all 250 countries from the longlist hydrated as [`Country`] instances.
-///
-/// Mirrors `CountryLoader::countries(true, true)` and `countries(true, true)`.
+/// Mirrors `CountryLoader::countries(true, true)`.
 ///
 /// # Errors
-/// Returns [`CountryError::MissingMandatoryAttributes`] if any record fails validation.
+/// Returns [`CountryError::MissingMandatoryAttributes`] when a record can't be hydrated.
 pub fn countries_long_hydrated() -> Result<IndexMap<String, Country>, CountryError> {
-    hydrate_map(data::longlist())
+    hydrate(countries_long())
 }
 
-fn hydrate_map(source: &IndexMap<String, Value>) -> Result<IndexMap<String, Country>, CountryError> {
-    let mut out = IndexMap::with_capacity(source.len());
-    for (code, val) in source {
-        if let Value::Object(map) = val {
-            let attrs: IndexMap<String, Value> = map.iter().map(|(k, v)| (k.clone(), v.clone())).collect();
-            out.insert(code.clone(), Country::new(attrs)?);
-        }
-    }
-    Ok(out)
+fn hydrate(list: &'static IndexMap<String, Value>) -> Result<IndexMap<String, Country>, CountryError> {
+    list.iter()
+        .map(|(code, record)| {
+            let attributes = match record {
+                Value::Object(record) => record
+                    .iter()
+                    .map(|(key, value)| (key.clone(), value.clone()))
+                    .collect(),
+                _ => IndexMap::new(),
+            };
+            Ok((code.clone(), Country::new(attributes)?))
+        })
+        .collect()
 }
 
-/// Filter long-listed countries by a dot-notation / wildcard key, operator, and value.
+/// The countries of the long list whose attribute at `key` compares to `value` as `operator` says.
 ///
-/// Preserves country keys and source order, matching `CountryLoader::where($key, $operator, $value)`.
+/// Mirrors `CountryLoader::where($key, $operator, $value)`. `key` is a dotted path into the
+/// record; see [`WhereKey`] for the forms it takes and [`WhereOp`] for the comparison, which is
+/// PHP's: a numeric string compares as a number. The countries come in the long list's order.
+///
+/// ```
+/// use laravel_rust_countries_core::{WhereOp, where_countries};
+///
+/// let eu = where_countries("extra.eu_member", WhereOp::StrictEq, true);
+/// assert_eq!(eu.len(), 27);
+/// assert_eq!(eu["at"]["name"]["common"], "Austria");
+/// ```
 #[must_use]
-pub fn where_countries(
-    key: impl Into<WhereKey>,
+pub fn where_countries<'a>(
+    key: impl Into<WhereKey<'a>>,
     operator: impl Into<WhereOp>,
     value: impl Into<Value>,
-) -> IndexMap<String, Value> {
-    let key = key.into();
-    let op = operator.into();
-    let target_val = value.into();
-    let mut out = IndexMap::new();
-    for (code, item) in data::longlist() {
-        let retrieved = get_by_key(item, &key);
-        if php_compare(&retrieved, op, &target_val) {
-            out.insert(code.clone(), item.clone());
+) -> IndexMap<&'static str, &'static Value> {
+    let (key, operator, value) = (key.into(), operator.into(), value.into());
+    let mut matches = IndexMap::new();
+    match key.segments() {
+        None => {
+            for (code, country) in data::longlist() {
+                if evaluate(country, operator, &value) {
+                    matches.insert(code.as_str(), country);
+                }
+            }
         }
-    }
-    out
-}
-
-/// Filter long-listed countries by loose equality (`=`).
-///
-/// Mirrors the two-argument form `CountryLoader::where($key, $value)`.
-#[must_use]
-pub fn where_eq(key: impl Into<WhereKey>, value: impl Into<Value>) -> IndexMap<String, Value> {
-    where_countries(key, WhereOp::Eq, value)
-}
-
-/// Return all primary ISO 4217 currency codes sorted alphabetically (`code => code`).
-///
-/// Mirrors `CurrencyLoader::currencies(false)` and `currencies()`.
-#[must_use]
-pub fn currencies() -> BTreeMap<String, String> {
-    let mut out = BTreeMap::new();
-    for item in data::shortlist().values() {
-        if let Some(code) = item.get("currency").and_then(Value::as_str)
-            && !code.is_empty()
-        {
-            out.insert(code.to_owned(), code.to_owned());
+        Some(segments) if has_wildcard(&segments) => {
+            for (code, country) in data::longlist() {
+                if evaluate(&get_path(country, &segments), operator, &value) {
+                    matches.insert(code.as_str(), country);
+                }
+            }
         }
-    }
-    out
-}
-
-/// Return all ISO 4217 currencies with full details sorted alphabetically by code.
-///
-/// Mirrors `CurrencyLoader::currencies(true)` and `currencies(true)`.
-/// Built in `longlist.json` order so later entries replace earlier details, matching PHP.
-#[must_use]
-pub fn currencies_long() -> BTreeMap<String, Value> {
-    let mut out = BTreeMap::new();
-    for item in data::longlist().values() {
-        if let Some(Value::Object(map)) = item.get("currency") {
-            for (code, details) in map {
-                if !code.is_empty() {
-                    out.insert(code.clone(), details.clone());
+        Some(segments) => {
+            let null = Value::Null;
+            for (code, country) in data::longlist() {
+                let retrieved = get_borrowed(country, &segments).unwrap_or(&null);
+                if evaluate(retrieved, operator, &value) {
+                    matches.insert(code.as_str(), country);
                 }
             }
         }
     }
-    out
+    matches
 }
 
-/// Return `true` if `value` is a valid 2-character ISO 3166-1 alpha-2 country code.
+/// The countries of the long list whose attribute at `key` is loosely equal to `value`.
 ///
-/// Matches PHP's `country` validation rule (`mb_strlen($value) === 2 && array_key_exists(mb_strtolower($value), countries())`).
+/// Mirrors the two-argument form `CountryLoader::where($key, $value)`.
 #[must_use]
-pub fn is_valid_country(value: &str) -> bool {
-    value.chars().count() == 2 && data::shortlist().contains_key(&value.to_lowercase())
+pub fn where_eq<'a>(
+    key: impl Into<WhereKey<'a>>,
+    value: impl Into<Value>,
+) -> IndexMap<&'static str, &'static Value> {
+    where_countries(key, WhereOp::Eq, value)
 }
 
-/// Return `true` if `value` is a valid 3-character ISO 4217 currency code.
+/// Every ISO 4217 code of the short list's primary currencies, sorted.
 ///
-/// Matches PHP's `currency` validation rule (`mb_strlen($value) === 3 && array_key_exists(mb_strtoupper($value), currencies())`).
+/// Mirrors `CurrencyLoader::currencies(false)` and the helper `currencies()`.
 #[must_use]
-pub fn is_valid_currency(value: &str) -> bool {
-    value.chars().count() == 3 && currencies().contains_key(&value.to_uppercase())
+pub fn currencies() -> &'static BTreeSet<String> {
+    &CURRENCIES
+}
+
+/// Every currency of the long list by ISO 4217 code, sorted, each with its details.
+///
+/// Mirrors `CurrencyLoader::currencies(true)` and the helper `currencies(true)`. Where countries
+/// name the same code with different details, the last one in the long list wins, as in PHP.
+#[must_use]
+pub fn currencies_long() -> &'static BTreeMap<String, Value> {
+    &CURRENCIES_LONG
+}
+
+static CURRENCIES: LazyLock<BTreeSet<String>> = LazyLock::new(|| {
+    data::shortlist()
+        .values()
+        .filter_map(|country| country.get("currency"))
+        // `if ($country['currency'])`: Antarctica holds `false` and is skipped.
+        .filter(|currency| !is_falsy(currency))
+        .filter_map(Value::as_str)
+        .map(str::to_owned)
+        .collect()
+});
+
+static CURRENCIES_LONG: LazyLock<BTreeMap<String, Value>> = LazyLock::new(|| {
+    let mut currencies = BTreeMap::new();
+    for country in data::longlist().values() {
+        if let Some(list) = country.get("currency").and_then(Value::as_object) {
+            for (code, details) in list {
+                if code.is_empty() || code == "0" {
+                    continue;
+                }
+                currencies.insert(code.clone(), details.clone());
+            }
+        }
+    }
+    currencies
+});
+
+/// Whether `code` is a two-character ISO 3166-1 alpha-2 code of a country, in any case.
+///
+/// Mirrors the `country` validation rule of `CountryServiceProvider::boot()`, which counts
+/// characters and lower-cases the code. It doesn't trim: `"us "` is not a country.
+#[must_use]
+pub fn is_valid_country(code: &str) -> bool {
+    code.chars().count() == 2 && data::in_list(data::shortlist(), code).is_some()
+}
+
+/// Whether `code` is a three-character ISO 4217 code of a currency, in any case.
+///
+/// Mirrors the `currency` validation rule of `CountryServiceProvider::boot()`.
+#[must_use]
+pub fn is_valid_currency(code: &str) -> bool {
+    code.chars().count() == 3 && folded_contains(&CURRENCIES, code, Fold::Upper)
+}
+
+/// PHP's truthiness of a JSON value.
+fn is_falsy(value: &Value) -> bool {
+    match value {
+        Value::Null => true,
+        Value::Bool(b) => !b,
+        Value::Number(n) => n.as_f64() == Some(0.0),
+        Value::String(s) => s.is_empty() || s == "0",
+        Value::Array(items) => items.is_empty(),
+        Value::Object(map) => map.is_empty(),
+    }
 }

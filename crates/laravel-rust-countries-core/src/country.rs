@@ -1,12 +1,18 @@
-//! Hydrated country record and attribute accessors.
+//! A hydrated country and its accessors.
 //!
-//! Mirrors `Rinvex\Country\Country`.
-
-#[cfg(feature = "translations")]
-use std::collections::BTreeMap;
+//! Mirrors `Rinvex\Country\Country`. A country keeps every attribute untyped and in order, as
+//! PHP does, and the accessors read from it without copying.
+//!
+//! Where PHP declares a return type and the upstream data holds another type, PHP throws a
+//! `TypeError`; the accessor here returns `None` instead. After PHP's `json_decode`, an empty
+//! list and an empty map are the same value, so each reads as the other too.
 
 use indexmap::IndexMap;
 use serde_json::{Map, Value};
+
+#[cfg(feature = "translations")]
+use std::collections::BTreeMap;
+use std::sync::LazyLock;
 
 #[cfg(any(
     feature = "translations",
@@ -18,8 +24,11 @@ use serde_json::{Map, Value};
 ))]
 use crate::data;
 use crate::error::CountryError;
+use crate::where_eval::{array_key, lookup};
 
-/// A hydrated country backed by its lossless attribute map.
+static EMPTY_MAP: LazyLock<Map<String, Value>> = LazyLock::new(Map::new);
+
+/// A country with all of its attributes, hydrated from one of the lists or from its own record.
 ///
 /// Mirrors `Rinvex\Country\Country`.
 #[derive(Debug, Clone, PartialEq)]
@@ -28,28 +37,32 @@ pub struct Country {
 }
 
 impl Country {
-    /// Construct a new [`Country`] from an attribute map, validating the six mandatory attributes.
+    /// Hydrate a country from its attributes.
     ///
-    /// Mirrors `Country::__construct($attributes)`.
+    /// Mirrors `Country::__construct($attributes)`: the six mandatory attributes must not be
+    /// empty, whichever of the two shapes the attributes have.
     ///
     /// # Errors
-    /// Returns [`CountryError::MissingMandatoryAttributes`] if any of `name`, `official_name`,
-    /// `native_name`, `native_official_name`, `iso_3166_1_alpha2`, or `iso_3166_1_alpha3` is empty.
+    /// Returns [`CountryError::MissingMandatoryAttributes`] when a mandatory attribute is empty.
     pub fn new(attributes: IndexMap<String, Value>) -> Result<Self, CountryError> {
         let country = Self { attributes };
-        if is_empty_opt_str(country.name())
-            || is_empty_opt_str(country.official_name())
-            || is_empty_opt_str(country.native_name(None))
-            || is_empty_opt_str(country.native_official_name(None))
-            || is_empty_opt_str(country.iso_alpha2())
-            || is_empty_opt_str(country.iso_alpha3())
+        if [
+            country.name(),
+            country.official_name(),
+            country.native_name(None),
+            country.native_official_name(None),
+            country.iso_alpha2(),
+            country.iso_alpha3(),
+        ]
+        .into_iter()
+        .any(is_falsy)
         {
             return Err(CountryError::MissingMandatoryAttributes);
         }
         Ok(country)
     }
 
-    /// Replace the underlying attribute map without re-running constructor validation.
+    /// Replace every attribute, without the check [`Country::new`] runs.
     ///
     /// Mirrors `Country::setAttributes($attributes)`.
     pub fn set_attributes(&mut self, attributes: IndexMap<String, Value>) -> &mut Self {
@@ -57,15 +70,14 @@ impl Country {
         self
     }
 
-    /// Return a reference to the underlying attribute map.
-    ///
-    /// Mirrors `Country::getAttributes()`.
+    /// Every attribute, in the order the record holds them. Mirrors `Country::getAttributes()`
+    /// and `Country::get(null)`.
     #[must_use]
     pub fn attributes(&self) -> &IndexMap<String, Value> {
         &self.attributes
     }
 
-    /// Set a single literal top-level attribute key.
+    /// Set one attribute under a literal key, which may contain dots.
     ///
     /// Mirrors `Country::set($key, $value)`.
     pub fn set(&mut self, key: impl Into<String>, value: impl Into<Value>) -> &mut Self {
@@ -73,692 +85,822 @@ impl Country {
         self
     }
 
-    /// Retrieve an attribute using dot notation, or `default` if absent (or if a literal top-level
-    /// key holds `null`).
+    /// Read an attribute by a literal or a dotted key, or `default` when there is none.
     ///
-    /// Passing `None` returns all attributes as a JSON object, matching `Country::get(null)`.
-    /// Mirrors `Country::get($key, $default = null)`.
-    #[must_use]
-    pub fn get_or(&self, key: Option<&str>, default: Value) -> Value {
-        let Some(key) = key else {
-            let mut map = Map::with_capacity(self.attributes.len());
-            for (k, v) in &self.attributes {
-                map.insert(k.clone(), v.clone());
-            }
-            return Value::Object(map);
-        };
-
-        if let Some(val) = self.attributes.get(key) {
-            return if val.is_null() { default } else { val.clone() };
+    /// Mirrors `Country::get($key, $default)`. A literal top-level key that holds `null` gives the
+    /// default; a `null` at the end of a dotted path is returned.
+    pub fn get_or<'a>(&'a self, key: &str, default: &'a Value) -> &'a Value {
+        if let Some(value) = self.attributes.get(key) {
+            return if value.is_null() { default } else { value };
         }
-
-        let mut segments = key.split('.');
-        let Some(first) = segments.next() else {
-            return default;
-        };
-        let Some(mut current) = self.attributes.get(first) else {
-            return default;
-        };
-        for seg in segments {
-            match current {
-                Value::Object(map) => {
-                    if let Some(next) = map.get(seg) {
-                        current = next;
-                    } else {
-                        return default;
-                    }
-                }
-                Value::Array(arr) => {
-                    if let Ok(idx) = seg.parse::<usize>()
-                        && let Some(next) = arr.get(idx)
-                    {
-                        current = next;
-                    } else {
-                        return default;
-                    }
-                }
-                _ => return default,
-            }
-        }
-        current.clone()
+        self.walk(key).unwrap_or(default)
     }
 
-    /// Retrieve an attribute using dot notation, defaulting to `Value::Null`.
+    /// Read an attribute by a literal or a dotted key, or `None` when it is absent or `null`.
     ///
     /// Mirrors `Country::get($key)`.
     #[must_use]
     pub fn get(&self, key: &str) -> Option<&Value> {
-        if let Some(val) = self.attributes.get(key) {
-            return if val.is_null() { None } else { Some(val) };
+        const NULL: Value = Value::Null;
+        match self.get_or(key, &NULL) {
+            value if std::ptr::eq(value, &NULL) => None,
+            value => Some(value),
         }
+    }
+
+    /// The attribute at a dotted path. The first segment names a top-level attribute; a later
+    /// segment may be a list index, as PHP's `array_key_exists` finds it.
+    fn walk(&self, key: &str) -> Option<&Value> {
         let mut segments = key.split('.');
-        let first = segments.next()?;
-        let mut current = self.attributes.get(first)?;
-        for seg in segments {
-            match current {
-                Value::Object(map) => current = map.get(seg)?,
-                Value::Array(arr) => {
-                    let idx = seg.parse::<usize>().ok()?;
-                    current = arr.get(idx)?;
-                }
-                _ => return None,
-            }
+        let mut current = self.attributes.get(segments.next()?)?;
+        for segment in segments {
+            current = lookup(current, array_key(segment))?;
         }
         Some(current)
     }
 
-    fn get_str(&self, key: &str) -> Option<&str> {
+    /// The value at a key when it is a string.
+    fn string_at(&self, key: &str) -> Option<&str> {
         self.get(key).and_then(Value::as_str)
     }
 
-    fn get_non_empty_str(&self, key: &str) -> Option<&str> {
-        self.get_str(key).filter(|s| !s.is_empty())
-    }
-
-    fn get_i64(&self, key: &str) -> Option<i64> {
-        self.get(key).and_then(Value::as_i64)
-    }
-
-    fn get_bool(&self, key: &str) -> Option<bool> {
-        self.get(key).and_then(Value::as_bool)
-    }
-
-    /// Common name (`Country::getName()`).
-    #[must_use]
-    pub fn name(&self) -> Option<&str> {
-        self.get_non_empty_str("name.common")
-            .or_else(|| self.get_str("name"))
-    }
-
-    /// Official name (`Country::getOfficialName()`).
-    #[must_use]
-    pub fn official_name(&self) -> Option<&str> {
-        self.get_non_empty_str("name.official")
-            .or_else(|| self.get_str("official_name"))
-    }
-
-    /// Native common name for `language_code` (case-insensitive) or first native name (`Country::getNativeName()`).
-    #[must_use]
-    pub fn native_name(&self, language_code: Option<&str>) -> Option<&str> {
-        if let Some(lang) = language_code {
-            let key = format!("name.native.{}.common", lang.to_lowercase());
-            if let Some(s) = self.get_str(&key) {
-                return Some(s);
-            }
+    /// `get($key) ?: get($fallback)`: the first string PHP's `?:` keeps, else the second.
+    fn string_or(&self, key: &str, fallback: &str) -> Option<&str> {
+        match self.get(key) {
+            Some(Value::String(s)) if !is_falsy(Some(s)) => Some(s),
+            Some(value) if is_falsy_value(value) => self.string_at(fallback),
+            None => self.string_at(fallback),
+            // A truthy value of another type makes PHP's typed getter throw.
+            Some(_) => None,
         }
-        if let Some(Value::Object(natives)) = self.get("name.native")
-            && let Some((_, first)) = natives.iter().next()
-            && let Some(s) = first.get("common").and_then(Value::as_str)
-        {
-            return Some(s);
-        }
-        self.get_str("native_name")
     }
 
-    /// Native official name for `language_code` (case-insensitive) or first native official name (`Country::getNativeOfficialName()`).
-    #[must_use]
-    pub fn native_official_name(&self, language_code: Option<&str>) -> Option<&str> {
-        if let Some(lang) = language_code {
-            let key = format!("name.native.{}.official", lang.to_lowercase());
-            if let Some(s) = self.get_str(&key) {
-                return Some(s);
-            }
-        }
-        if let Some(Value::Object(natives)) = self.get("name.native")
-            && let Some((_, first)) = natives.iter().next()
-            && let Some(s) = first.get("official").and_then(Value::as_str)
-        {
-            return Some(s);
-        }
-        self.get_str("native_official_name")
-    }
-
-    /// All native names map (`Country::getNativeNames()`).
-    #[must_use]
-    pub fn native_names(&self) -> Option<&Map<String, Value>> {
-        self.get("name.native").and_then(Value::as_object)
-    }
-
-    /// Demonym (`Country::getDemonym()`).
-    #[must_use]
-    pub fn demonym(&self) -> Option<&str> {
-        self.get_str("demonym")
-    }
-
-    /// Capital city (`Country::getCapital()`).
-    #[must_use]
-    pub fn capital(&self) -> Option<&str> {
-        self.get_str("capital")
-    }
-
-    /// ISO 3166-1 alpha-2 code (`Country::getIsoAlpha2()`).
-    #[must_use]
-    pub fn iso_alpha2(&self) -> Option<&str> {
-        self.get_str("iso_3166_1_alpha2")
-    }
-
-    /// ISO 3166-1 alpha-3 code (`Country::getIsoAlpha3()`).
-    #[must_use]
-    pub fn iso_alpha3(&self) -> Option<&str> {
-        self.get_str("iso_3166_1_alpha3")
-    }
-
-    /// ISO 3166-1 numeric code (`Country::getIsoNumeric()`).
-    #[must_use]
-    pub fn iso_numeric(&self) -> Option<&str> {
-        self.get_str("iso_3166_1_numeric")
-    }
-
-    /// Currency detail object for `currency_code` (case-insensitive) or first currency (`Country::getCurrency()`).
-    #[must_use]
-    pub fn currency(&self, currency_code: Option<&str>) -> Option<&Value> {
-        if let Some(code) = currency_code {
-            let key = format!("currency.{}", code.to_uppercase());
-            if let Some(v) = self.get(&key)
-                && !v.is_null()
-            {
-                return Some(v);
-            }
-        }
-        match self.get("currency") {
-            Some(Value::Object(map)) => map.values().next(),
+    /// `get($key, [])`: the array PHP's `current()` reads, or `None` when PHP throws instead
+    /// because the attribute is `null` or a scalar. A missing attribute is an empty list, on
+    /// which `current()` gives `false`.
+    fn current_source(&self, key: &str) -> Option<&Value> {
+        const MISSING: Value = Value::Null;
+        match self.get_or(key, &MISSING) {
+            value if std::ptr::eq(value, &MISSING) => Some(&EMPTY_ARRAY),
+            list @ (Value::Array(_) | Value::Object(_)) => Some(list),
             _ => None,
         }
     }
 
-    /// All currencies map (`Country::getCurrencies()`).
-    #[must_use]
-    pub fn currencies(&self) -> Option<&Value> {
-        self.get("currency").filter(|v| !v.is_null())
+    /// `current(get($key, [])) ?: null`: the first string of a list, when PHP's `?:` keeps it.
+    fn first_string_at(&self, key: &str) -> Option<&str> {
+        self.current_source(key)
+            .and_then(first_entry)
+            .and_then(Value::as_str)
+            .filter(|s| !is_falsy(Some(s)))
     }
 
-    /// First top-level domain (`Country::getTld()`).
+    /// `current(get($key, [])) ?: null` for an integer.
+    fn first_int_at(&self, key: &str) -> Option<i64> {
+        self.current_source(key)
+            .and_then(first_entry)
+            .and_then(Value::as_i64)
+            .filter(|&int| int != 0)
+    }
+
+    /// The value at a key when it is an integer.
+    fn int_at(&self, key: &str) -> Option<i64> {
+        self.get(key).and_then(Value::as_i64)
+    }
+
+    /// The value at a key when it is a list. An empty map reads as an empty list, as in PHP.
+    fn list_at(&self, key: &str) -> Option<&[Value]> {
+        match self.get(key)? {
+            Value::Array(items) => Some(items),
+            Value::Object(map) if map.is_empty() => Some(&[]),
+            _ => None,
+        }
+    }
+
+    /// The value at a key when it is a map. An empty list reads as an empty map, as in PHP.
+    fn map_at(&self, key: &str) -> Option<&Map<String, Value>> {
+        match self.get(key)? {
+            Value::Object(map) => Some(map),
+            Value::Array(items) if items.is_empty() => Some(&EMPTY_MAP),
+            _ => None,
+        }
+    }
+
+    /// The entry named `code` in the map at `key`. PHP compares the code after `mb_strtolower`,
+    /// so the case of the argument doesn't matter.
+    fn entry_by_lower_key(&self, key: &str, code: &str) -> Option<&Value> {
+        self.map_entry(key, code, |name, code| {
+            name.chars().eq(code.chars().flat_map(char::to_lowercase))
+        })
+    }
+
+    /// The entry named `code` in the map at `key`, compared after `mb_strtoupper`.
+    fn entry_by_upper_key(&self, key: &str, code: &str) -> Option<&Value> {
+        self.map_entry(key, code, |name, code| {
+            name.chars().eq(code.chars().flat_map(char::to_uppercase))
+        })
+    }
+
+    fn map_entry<'a>(
+        &'a self,
+        key: &str,
+        code: &str,
+        equals: impl Fn(&str, &str) -> bool,
+    ) -> Option<&'a Value> {
+        let Value::Object(map) = self.get(key)? else {
+            return None;
+        };
+        map.iter()
+            .find(|(name, _)| equals(name, code))
+            .map(|(_, value)| value)
+    }
+
+    /// The common name. Mirrors `Country::getName()`.
+    #[must_use]
+    pub fn name(&self) -> Option<&str> {
+        self.string_or("name.common", "name")
+    }
+
+    /// The official name. Mirrors `Country::getOfficialName()`.
+    #[must_use]
+    pub fn official_name(&self) -> Option<&str> {
+        self.string_or("name.official", "official_name")
+    }
+
+    /// The common name in `language_code` (in any case), or the first native name. Without an
+    /// argument, the first native name. Mirrors `Country::getNativeName($languageCode)`.
+    #[must_use]
+    pub fn native_name(&self, language_code: Option<&str>) -> Option<&str> {
+        self.native_field(language_code, "common")
+            .or_else(|| self.native_field_or_flat("common", "native_name"))
+    }
+
+    /// The official name in `language_code` (in any case), or the first native official name.
+    /// Without an argument, the first native official name.
+    ///
+    /// Mirrors `Country::getNativeOfficialName($languageCode)`.
+    #[must_use]
+    pub fn native_official_name(&self, language_code: Option<&str>) -> Option<&str> {
+        self.native_field(language_code, "official")
+            .or_else(|| self.native_field_or_flat("official", "native_official_name"))
+    }
+
+    /// `get("name.native.{$languageCode}.{$field}")`: the field of the named native name.
+    /// `None` when there is no such name, when its field is `null`, or when PHP would throw.
+    fn native_field(&self, language_code: Option<&str>, field: &str) -> Option<&str> {
+        let entry = self.entry_by_lower_key("name.native", language_code?)?;
+        match lookup(entry, array_key(field))? {
+            Value::String(s) => Some(s),
+            _ => None,
+        }
+    }
+
+    /// `current(get('name.native', []))[$field] ?? get($flat)`.
+    fn native_field_or_flat(&self, field: &str, flat: &str) -> Option<&str> {
+        let Some(natives) = self.current_source("name.native") else {
+            // `current()` throws a TypeError on `null`: PHP wouldn't reach the flat attribute.
+            return None;
+        };
+        let field_value = match first_entry(natives) {
+            None => None,
+            // Reading `[$field]` of a scalar warns, which Laravel turns into an exception.
+            Some(Value::Bool(_) | Value::Number(_) | Value::String(_)) => return None,
+            Some(first) => lookup(first, array_key(field)),
+        };
+        match field_value {
+            Some(Value::String(s)) => Some(s),
+            Some(value) if !value.is_null() => None,
+            _ => self.string_at(flat),
+        }
+    }
+
+    /// Every native name by language code. Mirrors `Country::getNativeNames()`.
+    #[must_use]
+    pub fn native_names(&self) -> Option<&Map<String, Value>> {
+        self.map_at("name.native")
+    }
+
+    /// The demonym. Mirrors `Country::getDemonym()`.
+    #[must_use]
+    pub fn demonym(&self) -> Option<&str> {
+        self.string_at("demonym")
+    }
+
+    /// The capital. Mirrors `Country::getCapital()`.
+    #[must_use]
+    pub fn capital(&self) -> Option<&str> {
+        self.string_at("capital")
+    }
+
+    /// The ISO 3166-1 alpha-2 code, in upper case. Mirrors `Country::getIsoAlpha2()`.
+    #[must_use]
+    pub fn iso_alpha2(&self) -> Option<&str> {
+        self.string_at("iso_3166_1_alpha2")
+    }
+
+    /// The ISO 3166-1 alpha-3 code. Mirrors `Country::getIsoAlpha3()`.
+    #[must_use]
+    pub fn iso_alpha3(&self) -> Option<&str> {
+        self.string_at("iso_3166_1_alpha3")
+    }
+
+    /// The ISO 3166-1 numeric code, three digits with leading zeros. Mirrors `Country::getIsoNumeric()`.
+    #[must_use]
+    pub fn iso_numeric(&self) -> Option<&str> {
+        self.string_at("iso_3166_1_numeric")
+    }
+
+    /// The currency named by `currency_code` (in any case), or the country's first currency.
+    /// Without an argument, the first currency. Mirrors `Country::getCurrency($currency)`.
+    #[must_use]
+    pub fn currency(&self, currency_code: Option<&str>) -> Option<&Map<String, Value>> {
+        if let Some(found) = currency_code.and_then(|code| self.entry_by_upper_key("currency", code))
+            && !is_falsy_value(found)
+        {
+            return found.as_object();
+        }
+        match self.current_source("currency").and_then(first_entry) {
+            Some(first) if !is_falsy_value(first) => first.as_object(),
+            _ => None,
+        }
+    }
+
+    /// Every currency by ISO 4217 code. Mirrors `Country::getCurrencies()`.
+    #[must_use]
+    pub fn currencies(&self) -> Option<&Map<String, Value>> {
+        self.map_at("currency")
+    }
+
+    /// The first top-level domain. Mirrors `Country::getTld()`.
     #[must_use]
     pub fn tld(&self) -> Option<&str> {
-        self.get("tld")
-            .and_then(Value::as_array)
-            .and_then(|arr| arr.first())
-            .and_then(Value::as_str)
-            .filter(|s| !s.is_empty())
+        self.first_string_at("tld")
     }
 
-    /// All top-level domains (`Country::getTlds()`).
+    /// Every top-level domain. Mirrors `Country::getTlds()`.
     #[must_use]
-    pub fn tlds(&self) -> Option<Vec<&str>> {
-        self.get("tld")
-            .and_then(Value::as_array)
-            .map(|arr| arr.iter().filter_map(Value::as_str).collect())
+    pub fn tlds(&self) -> Option<&[Value]> {
+        self.list_at("tld")
     }
 
-    /// Alternative spellings (`Country::getAltSpellings()`).
+    /// The alternative spellings of the name. Mirrors `Country::getAltSpellings()`.
     #[must_use]
-    pub fn alt_spellings(&self) -> Option<Vec<&str>> {
-        self.get("alt_spellings")
-            .and_then(Value::as_array)
-            .map(|arr| arr.iter().filter_map(Value::as_str).collect())
+    pub fn alt_spellings(&self) -> Option<&[Value]> {
+        self.list_at("alt_spellings")
     }
 
-    /// Language name for `language_code` (case-insensitive) or first language (`Country::getLanguage()`).
+    /// The language named by `language_code` (in any case), or the country's first language.
+    /// Without an argument, the first language. Mirrors `Country::getLanguage($languageCode)`.
     #[must_use]
     pub fn language(&self, language_code: Option<&str>) -> Option<&str> {
-        if let Some(lang) = language_code {
-            let key = format!("languages.{}", lang.to_lowercase());
-            if let Some(s) = self.get_non_empty_str(&key) {
-                return Some(s);
-            }
+        match language_code.and_then(|code| self.entry_by_lower_key("languages", code)) {
+            Some(Value::String(s)) if !is_falsy(Some(s)) => Some(s),
+            Some(value) if is_falsy_value(value) => self.first_string_at("languages"),
+            // A truthy value of another type makes PHP's typed getter throw.
+            Some(_) => None,
+            None => self.first_string_at("languages"),
         }
-        self.get("languages")
-            .and_then(Value::as_object)
-            .and_then(|map| map.values().next())
-            .and_then(Value::as_str)
-            .filter(|s| !s.is_empty())
     }
 
-    /// All languages map (`Country::getLanguages()`).
+    /// Every language name by language code. Mirrors `Country::getLanguages()`.
     #[must_use]
-    pub fn languages(&self) -> Option<&Value> {
-        self.get("languages").filter(|v| !v.is_null())
+    pub fn languages(&self) -> Option<&Map<String, Value>> {
+        self.map_at("languages")
     }
 
-    /// All translations merged in PHP precedence order (`translations` < `native` < `eng`), sorted by key.
+    /// Every name of the country by language code, sorted by code.
     ///
-    /// Mirrors `Country::getTranslations()`.
+    /// Mirrors `Country::getTranslations()`: the package's translations, overridden by the native
+    /// names, overridden by `eng`, which holds the English names.
     #[cfg(feature = "translations")]
     #[must_use]
     pub fn translations(&self) -> BTreeMap<String, Value> {
         let mut merged = BTreeMap::new();
-        if let Some(code) = self.iso_alpha2()
-            && let Some(Value::Object(file_map)) = data::translations(&code.to_lowercase())
-        {
-            for (k, v) in file_map {
-                merged.insert(k.clone(), v.clone());
-            }
+        if let Some(file) = self.translation_file().and_then(Value::as_object) {
+            merged.extend(file.iter().map(|(code, name)| (code.clone(), name.clone())));
         }
         if let Some(natives) = self.native_names() {
-            for (k, v) in natives {
-                merged.insert(k.clone(), v.clone());
-            }
+            merged.extend(natives.iter().map(|(code, name)| (code.clone(), name.clone())));
         }
-        let mut eng = Map::new();
-        eng.insert(
-            "common".to_owned(),
-            self.name().map_or(Value::Null, |s| Value::String(s.to_owned())),
-        );
-        eng.insert(
-            "official".to_owned(),
-            self.official_name()
-                .map_or(Value::Null, |s| Value::String(s.to_owned())),
-        );
-        merged.insert("eng".to_owned(), Value::Object(eng));
+        merged.insert("eng".to_owned(), Value::Object(self.english_names().collect()));
         merged
     }
 
-    /// Translation for `language_code` (case-sensitive, falling back to first sorted entry).
+    /// The name of the country in `language_code`, which is case-sensitive as in PHP. An unknown
+    /// code, or none, gives the first language in alphabetical order.
     ///
-    /// Mirrors `Country::getTranslation($languageCode = null)`.
+    /// Mirrors `Country::getTranslation($languageCode)`.
     #[cfg(feature = "translations")]
     #[must_use]
-    pub fn translation(&self, language_code: Option<&str>) -> Option<Value> {
-        let all = self.translations();
-        if let Some(code) = language_code
-            && let Some(v) = all.get(code)
-        {
-            return Some(v.clone());
+    pub fn translation(&self, language_code: Option<&str>) -> Option<Map<String, Value>> {
+        if let Some(name) = self.translation_in(language_code.unwrap_or("")) {
+            return Some(name);
         }
-        all.into_values().next()
+        self.translation_in(self.first_translation_code()?)
     }
 
-    /// Raw `geo` object (`Country::getGeodata()`).
+    /// The name stored under exactly `code`, in the precedence of `getTranslations()`.
+    #[cfg(feature = "translations")]
+    fn translation_in(&self, code: &str) -> Option<Map<String, Value>> {
+        if code == "eng" {
+            return Some(self.english_names().collect());
+        }
+        self.native_names()
+            .and_then(|natives| natives.get(code))
+            .or_else(|| self.translation_file().and_then(|file| file.get(code)))
+            .and_then(Value::as_object)
+            .cloned()
+    }
+
+    /// The smallest language code of the three sources: the first after PHP's `ksort`.
+    #[cfg(feature = "translations")]
+    fn first_translation_code(&self) -> Option<&str> {
+        let mut first = Some("eng");
+        let sources = [
+            self.translation_file()
+                .and_then(Value::as_object)
+                .map(|file| file.keys()),
+            self.native_names().map(|natives| natives.keys()),
+        ];
+        for code in sources.into_iter().flatten().flatten() {
+            if first.is_none_or(|current| code.as_str() < current) {
+                first = Some(code);
+            }
+        }
+        first
+    }
+
+    /// The package's translations for this country: `translations/<code>.json`, with the code
+    /// matched without regard to case, as PHP lowercases it. Without a code, there is no file.
+    #[cfg(feature = "translations")]
+    fn translation_file(&self) -> Option<&'static Value> {
+        data::translations(self.iso_alpha2()?)
+    }
+
+    /// `eng` holds the English names of `getName()` and `getOfficialName()`.
+    #[cfg(feature = "translations")]
+    fn english_names(&self) -> impl Iterator<Item = (String, Value)> {
+        [
+            (
+                "common",
+                self.name().map_or(Value::Null, |s| Value::String(s.to_owned())),
+            ),
+            (
+                "official",
+                self.official_name()
+                    .map_or(Value::Null, |s| Value::String(s.to_owned())),
+            ),
+        ]
+        .into_iter()
+        .map(|(key, value)| (key.to_owned(), value))
+    }
+
+    /// The `geo` attributes. Mirrors `Country::getGeodata()`.
     #[must_use]
     pub fn geodata(&self) -> Option<&Map<String, Value>> {
-        self.get("geo").and_then(Value::as_object)
+        self.map_at("geo")
     }
 
-    /// Continent name (`Country::getContinent()`).
+    /// The name of the continent. Mirrors `Country::getContinent()`.
     #[must_use]
     pub fn continent(&self) -> Option<&str> {
-        self.get("geo.continent")
-            .and_then(Value::as_object)
-            .and_then(|map| map.values().next())
-            .and_then(Value::as_str)
-            .filter(|s| !s.is_empty())
+        self.first_string_at("geo.continent")
     }
 
-    /// Whether the country uses postal codes (`Country::usesPostalCode()`).
+    /// Whether the country uses postal codes. Mirrors `Country::usesPostalCode()`.
     #[must_use]
     pub fn uses_postal_code(&self) -> Option<bool> {
-        self.get_bool("geo.postal_code")
+        self.get("geo.postal_code").and_then(Value::as_bool)
     }
 
-    /// Latitude string (`Country::getLatitude()`).
+    /// The latitude, in degrees and minutes such as `27 00 N`. Mirrors `Country::getLatitude()`.
     #[must_use]
     pub fn latitude(&self) -> Option<&str> {
-        self.get_str("geo.latitude")
+        self.string_at("geo.latitude")
     }
 
-    /// Longitude string (`Country::getLongitude()`).
+    /// The longitude, in degrees and minutes. Mirrors `Country::getLongitude()`.
     #[must_use]
     pub fn longitude(&self) -> Option<&str> {
-        self.get_str("geo.longitude")
+        self.string_at("geo.longitude")
     }
 
-    /// Decimal latitude string (`Country::getLatitudeDesc()`).
+    /// The decimal latitude. Mirrors `Country::getLatitudeDesc()`.
     #[must_use]
     pub fn latitude_desc(&self) -> Option<&str> {
-        self.get_str("geo.latitude_desc")
+        self.string_at("geo.latitude_desc")
     }
 
-    /// Decimal longitude string (`Country::getLongitudeDesc()`).
+    /// The decimal longitude. Mirrors `Country::getLongitudeDesc()`.
     #[must_use]
     pub fn longitude_desc(&self) -> Option<&str> {
-        self.get_str("geo.longitude_desc")
+        self.string_at("geo.longitude_desc")
     }
 
-    /// Maximum latitude (`Country::getMaxLatitude()`).
+    /// The maximum latitude. Mirrors `Country::getMaxLatitude()`.
     #[must_use]
     pub fn max_latitude(&self) -> Option<&str> {
-        self.get_str("geo.max_latitude")
+        self.string_at("geo.max_latitude")
     }
 
-    /// Maximum longitude (`Country::getMaxLongitude()`).
+    /// The maximum longitude. Mirrors `Country::getMaxLongitude()`.
     #[must_use]
     pub fn max_longitude(&self) -> Option<&str> {
-        self.get_str("geo.max_longitude")
+        self.string_at("geo.max_longitude")
     }
 
-    /// Minimum latitude (`Country::getMinLatitude()`).
+    /// The minimum latitude. Mirrors `Country::getMinLatitude()`.
     #[must_use]
     pub fn min_latitude(&self) -> Option<&str> {
-        self.get_str("geo.min_latitude")
+        self.string_at("geo.min_latitude")
     }
 
-    /// Minimum longitude (`Country::getMinLongitude()`).
+    /// The minimum longitude. Mirrors `Country::getMinLongitude()`.
     #[must_use]
     pub fn min_longitude(&self) -> Option<&str> {
-        self.get_str("geo.min_longitude")
+        self.string_at("geo.min_longitude")
     }
 
-    /// Area in square kilometres (`Country::getArea()`).
+    /// The area in square kilometres.
     ///
-    /// Returns `f64` so countries with fractional areas (`MC`, `UM`, `VA`) succeed without
-    /// PHP's `TypeError`.
+    /// Mirrors `Country::getArea()`, which PHP declares as `?int`. Three countries have a
+    /// fractional area in the data, where PHP throws a `TypeError`; this returns the fraction.
     #[must_use]
     pub fn area(&self) -> Option<f64> {
         self.get("geo.area").and_then(Value::as_f64)
     }
 
-    /// Region (`Country::getRegion()`).
+    /// The region, such as `Africa`. Mirrors `Country::getRegion()`.
     #[must_use]
     pub fn region(&self) -> Option<&str> {
-        self.get_str("geo.region")
+        self.string_at("geo.region")
     }
 
-    /// Subregion (`Country::getSubregion()`).
+    /// The subregion. Mirrors `Country::getSubregion()`.
     #[must_use]
     pub fn subregion(&self) -> Option<&str> {
-        self.get_str("geo.subregion")
+        self.string_at("geo.subregion")
     }
 
-    /// World region (`Country::getWorldRegion()`).
+    /// The world region, such as `EMEA`. Mirrors `Country::getWorldRegion()`.
     #[must_use]
     pub fn world_region(&self) -> Option<&str> {
-        self.get_str("geo.world_region")
+        self.string_at("geo.world_region")
     }
 
-    /// Region code (`Country::getRegionCode()`).
+    /// The UN M49 region code. Mirrors `Country::getRegionCode()`.
     #[must_use]
     pub fn region_code(&self) -> Option<&str> {
-        self.get_str("geo.region_code")
+        self.string_at("geo.region_code")
     }
 
-    /// Subregion code (`Country::getSubregionCode()`).
+    /// The UN M49 subregion code. Mirrors `Country::getSubregionCode()`.
     #[must_use]
     pub fn subregion_code(&self) -> Option<&str> {
-        self.get_str("geo.subregion_code")
+        self.string_at("geo.subregion_code")
     }
 
-    /// Whether the country is landlocked (`Country::isLandlocked()`).
+    /// Whether the country has no coast. Mirrors `Country::isLandlocked()`.
     #[must_use]
     pub fn is_landlocked(&self) -> Option<bool> {
-        self.get_bool("geo.landlocked")
+        self.get("geo.landlocked").and_then(Value::as_bool)
     }
 
-    /// Bordering country ISO alpha-3 codes (`Country::getBorders()`).
+    /// The ISO 3166-1 alpha-3 codes of the bordering countries. Mirrors `Country::getBorders()`.
     #[must_use]
-    pub fn borders(&self) -> Option<Vec<&str>> {
-        self.get("geo.borders")
-            .and_then(Value::as_array)
-            .map(|arr| arr.iter().filter_map(Value::as_str).collect())
+    pub fn borders(&self) -> Option<&[Value]> {
+        self.list_at("geo.borders")
     }
 
-    /// Independence status string (`Country::isIndependent()`).
+    /// The independence status, a free-form string such as `Yes`. Mirrors `Country::isIndependent()`.
     #[must_use]
     pub fn is_independent(&self) -> Option<&str> {
-        self.get_str("geo.independent")
+        self.string_at("geo.independent")
     }
 
-    /// Primary calling code (`Country::getCallingCode()`).
+    /// The first calling code, without the `00` prefix, such as `20`.
+    ///
+    /// Mirrors `Country::getCallingCode()`. On the short list's shape PHP throws a `TypeError`
+    /// here; this returns the flat `calling_code` attribute instead.
     #[must_use]
     pub fn calling_code(&self) -> Option<&str> {
-        self.get("dialling.calling_code")
-            .and_then(Value::as_array)
-            .and_then(|arr| arr.first())
-            .and_then(Value::as_str)
-            .filter(|s| !s.is_empty())
-            .or_else(|| {
-                self.get("calling_code").and_then(|v| match v {
-                    Value::String(s) if !s.is_empty() => Some(s.as_str()),
-                    Value::Array(arr) => arr.first().and_then(Value::as_str).filter(|s| !s.is_empty()),
-                    _ => None,
-                })
-            })
-    }
-
-    /// All calling codes (`Country::getCallingCodes()`).
-    #[must_use]
-    pub fn calling_codes(&self) -> Option<Vec<&str>> {
-        self.get("dialling.calling_code")
-            .and_then(Value::as_array)
-            .map(|arr| arr.iter().filter_map(Value::as_str).collect())
-    }
-
-    /// National dialling prefix (`Country::getNationalPrefix()`).
-    #[must_use]
-    pub fn national_prefix(&self) -> Option<&str> {
-        self.get_str("dialling.national_prefix")
-    }
-
-    /// Primary national number length (`Country::getNationalNumberLength()`).
-    #[must_use]
-    pub fn national_number_length(&self) -> Option<i64> {
-        self.get("dialling.national_number_lengths")
-            .and_then(Value::as_array)
-            .and_then(|arr| arr.first())
-            .and_then(Value::as_i64)
-            .filter(|&n| n != 0)
-    }
-
-    /// All national number lengths (`Country::getNationalNumberLengths()`).
-    #[must_use]
-    pub fn national_number_lengths(&self) -> Option<Vec<i64>> {
-        self.get("dialling.national_number_lengths")
-            .and_then(Value::as_array)
-            .map(|arr| arr.iter().filter_map(Value::as_i64).collect())
-    }
-
-    /// Primary national destination code length (`Country::getNationalDestinationCodeLength()`).
-    #[must_use]
-    pub fn national_destination_code_length(&self) -> Option<i64> {
-        self.get("dialling.national_destination_code_lengths")
-            .and_then(Value::as_array)
-            .and_then(|arr| arr.first())
-            .and_then(Value::as_i64)
-            .filter(|&n| n != 0)
-    }
-
-    /// All national destination code lengths (`Country::getnationaldestinationcodelengths()`).
-    #[must_use]
-    pub fn national_destination_code_lengths(&self) -> Option<Vec<i64>> {
-        self.get("dialling.national_destination_code_lengths")
-            .and_then(Value::as_array)
-            .map(|arr| arr.iter().filter_map(Value::as_i64).collect())
-    }
-
-    /// International dialling prefix (`Country::getInternationalPrefix()`).
-    #[must_use]
-    pub fn international_prefix(&self) -> Option<&str> {
-        self.get_str("dialling.international_prefix")
-    }
-
-    /// Raw `extra` object (`Country::getExtra()`).
-    #[must_use]
-    pub fn extra(&self) -> Option<&Map<String, Value>> {
-        self.get("extra").and_then(Value::as_object)
-    }
-
-    /// GeoNames ID (`Country::getGeonameid()`).
-    #[must_use]
-    pub fn geonameid(&self) -> Option<i64> {
-        self.get_i64("extra.geonameid")
-    }
-
-    /// EDGAR code (`Country::getEdgar()`).
-    #[must_use]
-    pub fn edgar(&self) -> Option<&str> {
-        self.get_str("extra.edgar")
-    }
-
-    /// ITU code (`Country::getItu()`).
-    #[must_use]
-    pub fn itu(&self) -> Option<&str> {
-        self.get_str("extra.itu")
-    }
-
-    /// MARC code (`Country::getMarc()`).
-    #[must_use]
-    pub fn marc(&self) -> Option<&str> {
-        self.get_str("extra.marc")
-    }
-
-    /// WMO code (`Country::getWmo()`).
-    #[must_use]
-    pub fn wmo(&self) -> Option<&str> {
-        self.get_str("extra.wmo")
-    }
-
-    /// DS code (`Country::getDs()`).
-    #[must_use]
-    pub fn ds(&self) -> Option<&str> {
-        self.get_str("extra.ds")
-    }
-
-    /// FIFA code (`Country::getFifa()`).
-    #[must_use]
-    pub fn fifa(&self) -> Option<&str> {
-        self.get_str("extra.fifa")
-    }
-
-    /// FIPS code (`Country::getFips()`).
-    #[must_use]
-    pub fn fips(&self) -> Option<&str> {
-        self.get_str("extra.fips")
-    }
-
-    /// GAUL code (`Country::getGaul()`).
-    #[must_use]
-    pub fn gaul(&self) -> Option<i64> {
-        self.get_i64("extra.gaul")
-    }
-
-    /// IOC code (`Country::getIoc()`).
-    #[must_use]
-    pub fn ioc(&self) -> Option<&str> {
-        self.get_str("extra.ioc")
-    }
-
-    /// COWC code (`Country::getCowc()`).
-    #[must_use]
-    pub fn cowc(&self) -> Option<&str> {
-        self.get_str("extra.cowc")
-    }
-
-    /// COWN code (`Country::getCown()`).
-    #[must_use]
-    pub fn cown(&self) -> Option<i64> {
-        self.get_i64("extra.cown")
-    }
-
-    /// FAO code (`Country::getFao()`).
-    #[must_use]
-    pub fn fao(&self) -> Option<i64> {
-        self.get_i64("extra.fao")
-    }
-
-    /// IMF code (`Country::getImf()`).
-    #[must_use]
-    pub fn imf(&self) -> Option<i64> {
-        self.get_i64("extra.imf")
-    }
-
-    /// AR5 code (`Country::getAr5()`).
-    #[must_use]
-    pub fn ar5(&self) -> Option<&str> {
-        self.get_str("extra.ar5")
-    }
-
-    /// Postal address format template (`Country::getAddressFormat()`).
-    #[must_use]
-    pub fn address_format(&self) -> Option<&str> {
-        self.get_str("extra.address_format")
-    }
-
-    /// Whether the country is an EU member (`Country::isEuMember()`).
-    #[must_use]
-    pub fn is_eu_member(&self) -> Option<bool> {
-        self.get_bool("extra.eu_member")
-    }
-
-    /// Data protection regime (`Country::getDataProtection()`).
-    #[must_use]
-    pub fn data_protection(&self) -> Option<&str> {
-        self.get_str("extra.data_protection")
-    }
-
-    /// VAT rates object (`Country::getVatRates()`).
-    #[must_use]
-    pub fn vat_rates(&self) -> Option<&Map<String, Value>> {
-        self.get("extra.vat_rates").and_then(Value::as_object)
-    }
-
-    /// Flag emoji (`Country::getEmoji()`).
-    #[must_use]
-    pub fn emoji(&self) -> Option<&str> {
-        self.get_non_empty_str("extra.emoji")
-            .or_else(|| self.get_str("emoji"))
-    }
-
-    /// Raw GeoJSON string (`Country::getGeoJson()`).
-    #[cfg(feature = "geodata")]
-    #[must_use]
-    pub fn geojson(&self) -> Option<&'static str> {
-        let code = self.iso_alpha2()?;
-        data::geojson(&code.to_lowercase())
-    }
-
-    /// Raw SVG flag string (`Country::getFlag()`).
-    #[cfg(feature = "flags")]
-    #[must_use]
-    pub fn flag(&self) -> Option<&'static str> {
-        let code = self.iso_alpha2()?;
-        data::flag(&code.to_lowercase())
-    }
-
-    /// Administrative divisions (`Country::getDivisions()`).
-    #[cfg(feature = "divisions")]
-    #[must_use]
-    pub fn divisions(&self) -> Option<&'static Value> {
-        let code = self.iso_alpha2()?;
-        data::divisions(&code.to_lowercase())
-    }
-
-    /// Single administrative division by case-sensitive key or index (`Country::getDivision($division)`).
-    #[cfg(feature = "divisions")]
-    #[must_use]
-    pub fn division(&self, division: &str) -> Option<&'static Value> {
-        let divs = self.divisions()?;
-        match divs {
-            Value::Object(map) => map.get(division),
-            Value::Array(arr) => division.parse::<usize>().ok().and_then(|i| arr.get(i)),
+        if let Some(code) = self.first_string_at("dialling.calling_code") {
+            return Some(code);
+        }
+        // `current(get('calling_code', []))`: on the short list's shape the attribute is the
+        // code itself.
+        match self.get("calling_code") {
+            Some(Value::String(s)) => (!is_falsy(Some(s))).then_some(s.as_str()),
+            Some(list @ (Value::Array(_) | Value::Object(_))) => first_entry(list)
+                .and_then(Value::as_str)
+                .filter(|s| !is_falsy(Some(s))),
             _ => None,
         }
     }
 
-    /// IANA timezone identifiers for this country (`Country::getTimezones()`).
+    /// Every calling code. Mirrors `Country::getCallingCodes()`.
+    #[must_use]
+    pub fn calling_codes(&self) -> Option<&[Value]> {
+        self.list_at("dialling.calling_code")
+    }
+
+    /// The national dialling prefix. Mirrors `Country::getNationalPrefix()`.
+    #[must_use]
+    pub fn national_prefix(&self) -> Option<&str> {
+        self.string_at("dialling.national_prefix")
+    }
+
+    /// The first national phone number length.
+    ///
+    /// Mirrors `Country::getNationalNumberLength()`, which throws a `TypeError` for the one
+    /// country whose data holds `null`; this returns `None`.
+    #[must_use]
+    pub fn national_number_length(&self) -> Option<i64> {
+        self.first_int_at("dialling.national_number_lengths")
+    }
+
+    /// Every national phone number length. Mirrors `Country::getNationalNumberLengths()`.
+    #[must_use]
+    pub fn national_number_lengths(&self) -> Option<&[Value]> {
+        self.list_at("dialling.national_number_lengths")
+    }
+
+    /// The first national destination code length.
+    ///
+    /// Mirrors `Country::getNationalDestinationCodeLength()`, which throws a `TypeError` for the
+    /// one country whose data holds `null`; this returns `None`.
+    #[must_use]
+    pub fn national_destination_code_length(&self) -> Option<i64> {
+        self.first_int_at("dialling.national_destination_code_lengths")
+    }
+
+    /// Every national destination code length. Mirrors `Country::getnationaldestinationcodelengths()`.
+    #[must_use]
+    pub fn national_destination_code_lengths(&self) -> Option<&[Value]> {
+        self.list_at("dialling.national_destination_code_lengths")
+    }
+
+    /// The international dialling prefix, such as `00`. Mirrors `Country::getInternationalPrefix()`.
+    #[must_use]
+    pub fn international_prefix(&self) -> Option<&str> {
+        self.string_at("dialling.international_prefix")
+    }
+
+    /// The `extra` attributes. Mirrors `Country::getExtra()`.
+    #[must_use]
+    pub fn extra(&self) -> Option<&Map<String, Value>> {
+        self.map_at("extra")
+    }
+
+    /// The GeoNames ID. Mirrors `Country::getGeonameid()`.
+    #[must_use]
+    pub fn geonameid(&self) -> Option<i64> {
+        self.int_at("extra.geonameid")
+    }
+
+    /// The SEC EDGAR code. Mirrors `Country::getEdgar()`.
+    #[must_use]
+    pub fn edgar(&self) -> Option<&str> {
+        self.string_at("extra.edgar")
+    }
+
+    /// The ITU code. Mirrors `Country::getItu()`.
+    #[must_use]
+    pub fn itu(&self) -> Option<&str> {
+        self.string_at("extra.itu")
+    }
+
+    /// The MARC code. Mirrors `Country::getMarc()`.
+    #[must_use]
+    pub fn marc(&self) -> Option<&str> {
+        self.string_at("extra.marc")
+    }
+
+    /// The WMO code. Mirrors `Country::getWmo()`.
+    #[must_use]
+    pub fn wmo(&self) -> Option<&str> {
+        self.string_at("extra.wmo")
+    }
+
+    /// The Distinguishing Signs code. Mirrors `Country::getDs()`.
+    #[must_use]
+    pub fn ds(&self) -> Option<&str> {
+        self.string_at("extra.ds")
+    }
+
+    /// The FIFA code. Mirrors `Country::getFifa()`.
+    #[must_use]
+    pub fn fifa(&self) -> Option<&str> {
+        self.string_at("extra.fifa")
+    }
+
+    /// The FIPS code. Mirrors `Country::getFips()`.
+    #[must_use]
+    pub fn fips(&self) -> Option<&str> {
+        self.string_at("extra.fips")
+    }
+
+    /// The GAUL code. Mirrors `Country::getGaul()`.
+    #[must_use]
+    pub fn gaul(&self) -> Option<i64> {
+        self.int_at("extra.gaul")
+    }
+
+    /// The IOC code. Mirrors `Country::getIoc()`.
+    #[must_use]
+    pub fn ioc(&self) -> Option<&str> {
+        self.string_at("extra.ioc")
+    }
+
+    /// The COW letter code. Mirrors `Country::getCowc()`.
+    #[must_use]
+    pub fn cowc(&self) -> Option<&str> {
+        self.string_at("extra.cowc")
+    }
+
+    /// The COW number. Mirrors `Country::getCown()`.
+    #[must_use]
+    pub fn cown(&self) -> Option<i64> {
+        self.int_at("extra.cown")
+    }
+
+    /// The FAO code. Mirrors `Country::getFao()`.
+    #[must_use]
+    pub fn fao(&self) -> Option<i64> {
+        self.int_at("extra.fao")
+    }
+
+    /// The IMF code. Mirrors `Country::getImf()`.
+    #[must_use]
+    pub fn imf(&self) -> Option<i64> {
+        self.int_at("extra.imf")
+    }
+
+    /// The IPCC AR5 code. Mirrors `Country::getAr5()`.
+    #[must_use]
+    pub fn ar5(&self) -> Option<&str> {
+        self.string_at("extra.ar5")
+    }
+
+    /// The postal address format. Mirrors `Country::getAddressFormat()`.
+    #[must_use]
+    pub fn address_format(&self) -> Option<&str> {
+        self.string_at("extra.address_format")
+    }
+
+    /// Whether the country is an EU member. Mirrors `Country::isEuMember()`.
+    #[must_use]
+    pub fn is_eu_member(&self) -> Option<bool> {
+        self.get("extra.eu_member").and_then(Value::as_bool)
+    }
+
+    /// The data protection regime, such as `GDPR`.
+    ///
+    /// Mirrors `Country::getDataProtection()`. The one country whose own record holds `false`
+    /// gives `None`, where PHP returns `false`.
+    #[must_use]
+    pub fn data_protection(&self) -> Option<&str> {
+        self.string_at("extra.data_protection")
+    }
+
+    /// The VAT rates. Mirrors `Country::getVatRates()`.
+    #[must_use]
+    pub fn vat_rates(&self) -> Option<&Map<String, Value>> {
+        self.map_at("extra.vat_rates")
+    }
+
+    /// The flag emoji. Mirrors `Country::getEmoji()`.
+    #[must_use]
+    pub fn emoji(&self) -> Option<&str> {
+        self.string_or("extra.emoji", "emoji")
+    }
+
+    /// The alpha-2 code as the asset getters use it: `None` when it is empty or `"0"`.
+    #[cfg(any(
+        feature = "divisions",
+        feature = "flags",
+        feature = "geodata",
+        feature = "timezones",
+        feature = "locales"
+    ))]
+    fn asset_code(&self) -> Option<&str> {
+        self.iso_alpha2().filter(|code| !is_falsy(Some(code)))
+    }
+
+    /// The country's outline as GeoJSON: the text of `geodata/<code>.json`, byte for byte.
+    ///
+    /// Mirrors `Country::getGeoJson()`. The code is matched without regard to case, as in PHP.
+    #[cfg(feature = "geodata")]
+    #[must_use]
+    pub fn geojson(&self) -> Option<&'static str> {
+        data::geojson(self.asset_code()?)
+    }
+
+    /// The country's flag as an SVG document: the text of `flags/<code>.svg`, byte for byte.
+    ///
+    /// Mirrors `Country::getFlag()`. The code is matched without regard to case, as in PHP.
+    #[cfg(feature = "flags")]
+    #[must_use]
+    pub fn flag(&self) -> Option<&'static str> {
+        data::flag(self.asset_code()?)
+    }
+
+    /// The administrative divisions, `divisions/<code>.json` as decoded. Most countries key them
+    /// by code; `is` and `pa` hold a list. `None` when the package has no file for the country.
+    ///
+    /// Mirrors `Country::getDivisions()`.
+    #[cfg(feature = "divisions")]
+    #[must_use]
+    pub fn divisions(&self) -> Option<&'static Value> {
+        data::divisions(self.asset_code()?)
+    }
+
+    /// One administrative division, by its key or, in a list, by its index, in the exact case.
+    ///
+    /// Mirrors `Country::getDivision($division)`.
+    #[cfg(feature = "divisions")]
+    #[must_use]
+    pub fn division(&self, division: &str) -> Option<&'static Value> {
+        let divisions = self.divisions()?;
+        if is_empty_array(divisions) {
+            return None;
+        }
+        lookup(divisions, array_key(division)).filter(|value| !value.is_null())
+    }
+
+    /// The IANA time zone identifiers of the country, in the order PHP lists them.
+    ///
+    /// Mirrors `Country::getTimezones()`. PHP reads them from the server's tzdata and matches the
+    /// code exactly; these are the lists of the pinned conformance runtime, which
+    /// `conformance/fixtures/manifest.json` names. Any code but two upper-case letters finds
+    /// nothing: for another length PHP throws a `ValueError`, this gives an empty list.
     #[cfg(feature = "timezones")]
     #[must_use]
     pub fn timezones(&self) -> Option<&'static [String]> {
-        let code = self.iso_alpha2()?;
-        if code.is_empty() {
-            return None;
+        let code = self.asset_code()?;
+        if !is_region_code(code) {
+            return Some(&[]);
         }
-        Some(data::timezones(&code.to_lowercase()).unwrap_or(&[]))
+        Some(data::timezones(code).unwrap_or(&[]))
     }
 
-    /// ICU locale identifiers for this country (`Country::getLocales()`).
+    /// The ICU locale identifiers of the country, such as `ar_EG`.
+    ///
+    /// Mirrors `Country::getLocales()`, under the same rules as [`Country::timezones`].
     #[cfg(feature = "locales")]
     #[must_use]
     pub fn locales(&self) -> Option<&'static [String]> {
-        let code = self.iso_alpha2()?;
-        if code.is_empty() {
-            return None;
+        let code = self.asset_code()?;
+        if !is_region_code(code) {
+            return Some(&[]);
         }
-        Some(data::locales(&code.to_lowercase()).unwrap_or(&[]))
+        Some(data::locales(code).unwrap_or(&[]))
     }
 }
 
-fn is_empty_opt_str(s: Option<&str>) -> bool {
-    match s {
-        None => true,
-        Some(v) => v.is_empty() || v == "0",
+static EMPTY_ARRAY: LazyLock<Value> = LazyLock::new(|| Value::Array(Vec::new()));
+
+/// The first entry of a list or a map: what PHP's `current()` gives.
+fn first_entry(value: &Value) -> Option<&Value> {
+    match value {
+        Value::Array(items) => items.first(),
+        Value::Object(map) => map.values().next(),
+        _ => None,
     }
+}
+
+/// PHP's `empty()`, for what a `?string` getter returned.
+fn is_falsy(value: Option<&str>) -> bool {
+    match value {
+        None => true,
+        Some(value) => value.is_empty() || value == "0",
+    }
+}
+
+/// PHP's truthiness, for any value.
+fn is_falsy_value(value: &Value) -> bool {
+    match value {
+        Value::Null => true,
+        Value::Bool(b) => !b,
+        Value::Number(n) => n.as_f64() == Some(0.0),
+        Value::String(s) => is_falsy(Some(s)),
+        Value::Array(items) => items.is_empty(),
+        Value::Object(map) => map.is_empty(),
+    }
+}
+
+#[cfg(feature = "divisions")]
+fn is_empty_array(value: &Value) -> bool {
+    match value {
+        Value::Array(items) => items.is_empty(),
+        Value::Object(map) => map.is_empty(),
+        _ => true,
+    }
+}
+
+#[cfg(any(feature = "timezones", feature = "locales"))]
+/// A code as PHP's `DateTimeZone::listIdentifiers(PER_COUNTRY, $code)` matches it: exactly two
+/// upper-case ASCII letters.
+fn is_region_code(code: &str) -> bool {
+    code.len() == 2 && code.bytes().all(|byte| byte.is_ascii_uppercase())
 }

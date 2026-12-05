@@ -16,11 +16,17 @@ authors.workspace = true
 
 [features]
 default = ["divisions", "flags", "geodata", "translations", "timezones", "locales"]
+## Administrative divisions of 198 countries (about 230 KB compressed).
 divisions = ["laravel-rust-countries-core/divisions"]
+## SVG flags of all 250 countries (about 1.2 MB compressed).
 flags = ["laravel-rust-countries-core/flags"]
+## Country outlines as GeoJSON (about 2.9 MB compressed).
 geodata = ["laravel-rust-countries-core/geodata"]
+## Country names in other languages.
 translations = ["laravel-rust-countries-core/translations"]
+## IANA time zone identifiers per country.
 timezones = ["laravel-rust-countries-core/timezones"]
+## ICU locale identifiers per country.
 locales = ["laravel-rust-countries-core/locales"]
 
 [dependencies]
@@ -28,6 +34,7 @@ laravel-rust = { version = "0.2", default-features = false }
 laravel-rust-countries-core = { version = "0.1.0", path = "../laravel-rust-countries-core", default-features = false }
 
 [dev-dependencies]
+serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 

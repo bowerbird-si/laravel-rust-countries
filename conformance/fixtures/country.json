@@ -1,0 +1,2254 @@
+{
+    "construct": [
+        {
+            "id": "construct-missing-name",
+            "attributes": {
+                "name": {
+                    "common": "",
+                    "official": "Arab Republic of Egypt",
+                    "native": {
+                        "ara": {
+                            "common": "مصر",
+                            "official": "جمهورية مصر العربية"
+                        }
+                    }
+                },
+                "demonym": "Egyptian",
+                "capital": "Cairo",
+                "iso_3166_1_alpha2": "EG",
+                "iso_3166_1_alpha3": "EGY",
+                "iso_3166_1_numeric": "818",
+                "currency": {
+                    "EGP": {
+                        "iso_4217_code": "EGP",
+                        "iso_4217_numeric": 818,
+                        "iso_4217_name": "Egyptian Pound",
+                        "iso_4217_minor_unit": 2
+                    }
+                },
+                "tld": [
+                    ".eg",
+                    ".مصر"
+                ],
+                "alt_spellings": [
+                    "EG",
+                    "Arab Republic of Egypt"
+                ],
+                "languages": {
+                    "ara": "Arabic"
+                },
+                "geo": {
+                    "continent": {
+                        "AF": "Africa"
+                    },
+                    "postal_code": true,
+                    "latitude": "27 00 N",
+                    "latitude_desc": "26.756103515625",
+                    "longitude": "30 00 E",
+                    "longitude_desc": "29.86229705810547",
+                    "max_latitude": "31.916667",
+                    "max_longitude": "36.333333",
+                    "min_latitude": "20.383333",
+                    "min_longitude": "24.7",
+                    "area": 1002450,
+                    "region": "Africa",
+                    "subregion": "Northern Africa",
+                    "world_region": "EMEA",
+                    "region_code": "002",
+                    "subregion_code": "015",
+                    "landlocked": false,
+                    "borders": [
+                        "ISR",
+                        "LBY",
+                        "SDN"
+                    ],
+                    "independent": "Yes"
+                },
+                "dialling": {
+                    "calling_code": [
+                        "20"
+                    ],
+                    "national_prefix": "0",
+                    "national_number_lengths": [
+                        9
+                    ],
+                    "national_destination_code_lengths": [
+                        2
+                    ],
+                    "international_prefix": "00"
+                },
+                "extra": {
+                    "geonameid": 357994,
+                    "edgar": "H2",
+                    "itu": "EGY",
+                    "marc": "ua",
+                    "wmo": "EG",
+                    "ds": "ET",
+                    "fifa": "EGY",
+                    "fips": "EG",
+                    "gaul": 40765,
+                    "ioc": "EGY",
+                    "cowc": "EGY",
+                    "cown": 651,
+                    "fao": 59,
+                    "imf": 469,
+                    "ar5": "MAF",
+                    "address_format": "{{recipient}}\n{{street}}\n{{postalcode}} {{city}}\n{{country}}",
+                    "eu_member": null,
+                    "data_protection": "Other",
+                    "vat_rates": null,
+                    "emoji": "🇪🇬"
+                }
+            },
+            "result": {
+                "ok": false,
+                "error": "TypeError",
+                "message": "Rinvex\\Country\\Country::getName(): Return value must be of type ?string, array returned"
+            }
+        },
+        {
+            "id": "construct-missing-official-name",
+            "attributes": {
+                "name": {
+                    "common": "Egypt",
+                    "official": "",
+                    "native": {
+                        "ara": {
+                            "common": "مصر",
+                            "official": "جمهورية مصر العربية"
+                        }
+                    }
+                },
+                "demonym": "Egyptian",
+                "capital": "Cairo",
+                "iso_3166_1_alpha2": "EG",
+                "iso_3166_1_alpha3": "EGY",
+                "iso_3166_1_numeric": "818",
+                "currency": {
+                    "EGP": {
+                        "iso_4217_code": "EGP",
+                        "iso_4217_numeric": 818,
+                        "iso_4217_name": "Egyptian Pound",
+                        "iso_4217_minor_unit": 2
+                    }
+                },
+                "tld": [
+                    ".eg",
+                    ".مصر"
+                ],
+                "alt_spellings": [
+                    "EG",
+                    "Arab Republic of Egypt"
+                ],
+                "languages": {
+                    "ara": "Arabic"
+                },
+                "geo": {
+                    "continent": {
+                        "AF": "Africa"
+                    },
+                    "postal_code": true,
+                    "latitude": "27 00 N",
+                    "latitude_desc": "26.756103515625",
+                    "longitude": "30 00 E",
+                    "longitude_desc": "29.86229705810547",
+                    "max_latitude": "31.916667",
+                    "max_longitude": "36.333333",
+                    "min_latitude": "20.383333",
+                    "min_longitude": "24.7",
+                    "area": 1002450,
+                    "region": "Africa",
+                    "subregion": "Northern Africa",
+                    "world_region": "EMEA",
+                    "region_code": "002",
+                    "subregion_code": "015",
+                    "landlocked": false,
+                    "borders": [
+                        "ISR",
+                        "LBY",
+                        "SDN"
+                    ],
+                    "independent": "Yes"
+                },
+                "dialling": {
+                    "calling_code": [
+                        "20"
+                    ],
+                    "national_prefix": "0",
+                    "national_number_lengths": [
+                        9
+                    ],
+                    "national_destination_code_lengths": [
+                        2
+                    ],
+                    "international_prefix": "00"
+                },
+                "extra": {
+                    "geonameid": 357994,
+                    "edgar": "H2",
+                    "itu": "EGY",
+                    "marc": "ua",
+                    "wmo": "EG",
+                    "ds": "ET",
+                    "fifa": "EGY",
+                    "fips": "EG",
+                    "gaul": 40765,
+                    "ioc": "EGY",
+                    "cowc": "EGY",
+                    "cown": 651,
+                    "fao": 59,
+                    "imf": 469,
+                    "ar5": "MAF",
+                    "address_format": "{{recipient}}\n{{street}}\n{{postalcode}} {{city}}\n{{country}}",
+                    "eu_member": null,
+                    "data_protection": "Other",
+                    "vat_rates": null,
+                    "emoji": "🇪🇬"
+                }
+            },
+            "result": {
+                "ok": false,
+                "error": "Exception",
+                "message": "Missing mandatory country attributes!"
+            }
+        },
+        {
+            "id": "construct-missing-native-name",
+            "attributes": {
+                "name": {
+                    "common": "Egypt",
+                    "official": "Arab Republic of Egypt",
+                    "native": []
+                },
+                "demonym": "Egyptian",
+                "capital": "Cairo",
+                "iso_3166_1_alpha2": "EG",
+                "iso_3166_1_alpha3": "EGY",
+                "iso_3166_1_numeric": "818",
+                "currency": {
+                    "EGP": {
+                        "iso_4217_code": "EGP",
+                        "iso_4217_numeric": 818,
+                        "iso_4217_name": "Egyptian Pound",
+                        "iso_4217_minor_unit": 2
+                    }
+                },
+                "tld": [
+                    ".eg",
+                    ".مصر"
+                ],
+                "alt_spellings": [
+                    "EG",
+                    "Arab Republic of Egypt"
+                ],
+                "languages": {
+                    "ara": "Arabic"
+                },
+                "geo": {
+                    "continent": {
+                        "AF": "Africa"
+                    },
+                    "postal_code": true,
+                    "latitude": "27 00 N",
+                    "latitude_desc": "26.756103515625",
+                    "longitude": "30 00 E",
+                    "longitude_desc": "29.86229705810547",
+                    "max_latitude": "31.916667",
+                    "max_longitude": "36.333333",
+                    "min_latitude": "20.383333",
+                    "min_longitude": "24.7",
+                    "area": 1002450,
+                    "region": "Africa",
+                    "subregion": "Northern Africa",
+                    "world_region": "EMEA",
+                    "region_code": "002",
+                    "subregion_code": "015",
+                    "landlocked": false,
+                    "borders": [
+                        "ISR",
+                        "LBY",
+                        "SDN"
+                    ],
+                    "independent": "Yes"
+                },
+                "dialling": {
+                    "calling_code": [
+                        "20"
+                    ],
+                    "national_prefix": "0",
+                    "national_number_lengths": [
+                        9
+                    ],
+                    "national_destination_code_lengths": [
+                        2
+                    ],
+                    "international_prefix": "00"
+                },
+                "extra": {
+                    "geonameid": 357994,
+                    "edgar": "H2",
+                    "itu": "EGY",
+                    "marc": "ua",
+                    "wmo": "EG",
+                    "ds": "ET",
+                    "fifa": "EGY",
+                    "fips": "EG",
+                    "gaul": 40765,
+                    "ioc": "EGY",
+                    "cowc": "EGY",
+                    "cown": 651,
+                    "fao": 59,
+                    "imf": 469,
+                    "ar5": "MAF",
+                    "address_format": "{{recipient}}\n{{street}}\n{{postalcode}} {{city}}\n{{country}}",
+                    "eu_member": null,
+                    "data_protection": "Other",
+                    "vat_rates": null,
+                    "emoji": "🇪🇬"
+                }
+            },
+            "result": {
+                "ok": false,
+                "error": "Exception",
+                "message": "Missing mandatory country attributes!"
+            }
+        },
+        {
+            "id": "construct-missing-native-official-name",
+            "attributes": {
+                "name": {
+                    "common": "Egypt",
+                    "official": "Arab Republic of Egypt",
+                    "native": {
+                        "ara": {
+                            "common": "مصر",
+                            "official": ""
+                        }
+                    }
+                },
+                "demonym": "Egyptian",
+                "capital": "Cairo",
+                "iso_3166_1_alpha2": "EG",
+                "iso_3166_1_alpha3": "EGY",
+                "iso_3166_1_numeric": "818",
+                "currency": {
+                    "EGP": {
+                        "iso_4217_code": "EGP",
+                        "iso_4217_numeric": 818,
+                        "iso_4217_name": "Egyptian Pound",
+                        "iso_4217_minor_unit": 2
+                    }
+                },
+                "tld": [
+                    ".eg",
+                    ".مصر"
+                ],
+                "alt_spellings": [
+                    "EG",
+                    "Arab Republic of Egypt"
+                ],
+                "languages": {
+                    "ara": "Arabic"
+                },
+                "geo": {
+                    "continent": {
+                        "AF": "Africa"
+                    },
+                    "postal_code": true,
+                    "latitude": "27 00 N",
+                    "latitude_desc": "26.756103515625",
+                    "longitude": "30 00 E",
+                    "longitude_desc": "29.86229705810547",
+                    "max_latitude": "31.916667",
+                    "max_longitude": "36.333333",
+                    "min_latitude": "20.383333",
+                    "min_longitude": "24.7",
+                    "area": 1002450,
+                    "region": "Africa",
+                    "subregion": "Northern Africa",
+                    "world_region": "EMEA",
+                    "region_code": "002",
+                    "subregion_code": "015",
+                    "landlocked": false,
+                    "borders": [
+                        "ISR",
+                        "LBY",
+                        "SDN"
+                    ],
+                    "independent": "Yes"
+                },
+                "dialling": {
+                    "calling_code": [
+                        "20"
+                    ],
+                    "national_prefix": "0",
+                    "national_number_lengths": [
+                        9
+                    ],
+                    "national_destination_code_lengths": [
+                        2
+                    ],
+                    "international_prefix": "00"
+                },
+                "extra": {
+                    "geonameid": 357994,
+                    "edgar": "H2",
+                    "itu": "EGY",
+                    "marc": "ua",
+                    "wmo": "EG",
+                    "ds": "ET",
+                    "fifa": "EGY",
+                    "fips": "EG",
+                    "gaul": 40765,
+                    "ioc": "EGY",
+                    "cowc": "EGY",
+                    "cown": 651,
+                    "fao": 59,
+                    "imf": 469,
+                    "ar5": "MAF",
+                    "address_format": "{{recipient}}\n{{street}}\n{{postalcode}} {{city}}\n{{country}}",
+                    "eu_member": null,
+                    "data_protection": "Other",
+                    "vat_rates": null,
+                    "emoji": "🇪🇬"
+                }
+            },
+            "result": {
+                "ok": false,
+                "error": "Exception",
+                "message": "Missing mandatory country attributes!"
+            }
+        },
+        {
+            "id": "construct-missing-iso-alpha2",
+            "attributes": {
+                "name": {
+                    "common": "Egypt",
+                    "official": "Arab Republic of Egypt",
+                    "native": {
+                        "ara": {
+                            "common": "مصر",
+                            "official": "جمهورية مصر العربية"
+                        }
+                    }
+                },
+                "demonym": "Egyptian",
+                "capital": "Cairo",
+                "iso_3166_1_alpha2": "0",
+                "iso_3166_1_alpha3": "EGY",
+                "iso_3166_1_numeric": "818",
+                "currency": {
+                    "EGP": {
+                        "iso_4217_code": "EGP",
+                        "iso_4217_numeric": 818,
+                        "iso_4217_name": "Egyptian Pound",
+                        "iso_4217_minor_unit": 2
+                    }
+                },
+                "tld": [
+                    ".eg",
+                    ".مصر"
+                ],
+                "alt_spellings": [
+                    "EG",
+                    "Arab Republic of Egypt"
+                ],
+                "languages": {
+                    "ara": "Arabic"
+                },
+                "geo": {
+                    "continent": {
+                        "AF": "Africa"
+                    },
+                    "postal_code": true,
+                    "latitude": "27 00 N",
+                    "latitude_desc": "26.756103515625",
+                    "longitude": "30 00 E",
+                    "longitude_desc": "29.86229705810547",
+                    "max_latitude": "31.916667",
+                    "max_longitude": "36.333333",
+                    "min_latitude": "20.383333",
+                    "min_longitude": "24.7",
+                    "area": 1002450,
+                    "region": "Africa",
+                    "subregion": "Northern Africa",
+                    "world_region": "EMEA",
+                    "region_code": "002",
+                    "subregion_code": "015",
+                    "landlocked": false,
+                    "borders": [
+                        "ISR",
+                        "LBY",
+                        "SDN"
+                    ],
+                    "independent": "Yes"
+                },
+                "dialling": {
+                    "calling_code": [
+                        "20"
+                    ],
+                    "national_prefix": "0",
+                    "national_number_lengths": [
+                        9
+                    ],
+                    "national_destination_code_lengths": [
+                        2
+                    ],
+                    "international_prefix": "00"
+                },
+                "extra": {
+                    "geonameid": 357994,
+                    "edgar": "H2",
+                    "itu": "EGY",
+                    "marc": "ua",
+                    "wmo": "EG",
+                    "ds": "ET",
+                    "fifa": "EGY",
+                    "fips": "EG",
+                    "gaul": 40765,
+                    "ioc": "EGY",
+                    "cowc": "EGY",
+                    "cown": 651,
+                    "fao": 59,
+                    "imf": 469,
+                    "ar5": "MAF",
+                    "address_format": "{{recipient}}\n{{street}}\n{{postalcode}} {{city}}\n{{country}}",
+                    "eu_member": null,
+                    "data_protection": "Other",
+                    "vat_rates": null,
+                    "emoji": "🇪🇬"
+                }
+            },
+            "result": {
+                "ok": false,
+                "error": "Exception",
+                "message": "Missing mandatory country attributes!"
+            }
+        },
+        {
+            "id": "construct-missing-iso-alpha3",
+            "attributes": {
+                "name": {
+                    "common": "Egypt",
+                    "official": "Arab Republic of Egypt",
+                    "native": {
+                        "ara": {
+                            "common": "مصر",
+                            "official": "جمهورية مصر العربية"
+                        }
+                    }
+                },
+                "demonym": "Egyptian",
+                "capital": "Cairo",
+                "iso_3166_1_alpha2": "EG",
+                "iso_3166_1_numeric": "818",
+                "currency": {
+                    "EGP": {
+                        "iso_4217_code": "EGP",
+                        "iso_4217_numeric": 818,
+                        "iso_4217_name": "Egyptian Pound",
+                        "iso_4217_minor_unit": 2
+                    }
+                },
+                "tld": [
+                    ".eg",
+                    ".مصر"
+                ],
+                "alt_spellings": [
+                    "EG",
+                    "Arab Republic of Egypt"
+                ],
+                "languages": {
+                    "ara": "Arabic"
+                },
+                "geo": {
+                    "continent": {
+                        "AF": "Africa"
+                    },
+                    "postal_code": true,
+                    "latitude": "27 00 N",
+                    "latitude_desc": "26.756103515625",
+                    "longitude": "30 00 E",
+                    "longitude_desc": "29.86229705810547",
+                    "max_latitude": "31.916667",
+                    "max_longitude": "36.333333",
+                    "min_latitude": "20.383333",
+                    "min_longitude": "24.7",
+                    "area": 1002450,
+                    "region": "Africa",
+                    "subregion": "Northern Africa",
+                    "world_region": "EMEA",
+                    "region_code": "002",
+                    "subregion_code": "015",
+                    "landlocked": false,
+                    "borders": [
+                        "ISR",
+                        "LBY",
+                        "SDN"
+                    ],
+                    "independent": "Yes"
+                },
+                "dialling": {
+                    "calling_code": [
+                        "20"
+                    ],
+                    "national_prefix": "0",
+                    "national_number_lengths": [
+                        9
+                    ],
+                    "national_destination_code_lengths": [
+                        2
+                    ],
+                    "international_prefix": "00"
+                },
+                "extra": {
+                    "geonameid": 357994,
+                    "edgar": "H2",
+                    "itu": "EGY",
+                    "marc": "ua",
+                    "wmo": "EG",
+                    "ds": "ET",
+                    "fifa": "EGY",
+                    "fips": "EG",
+                    "gaul": 40765,
+                    "ioc": "EGY",
+                    "cowc": "EGY",
+                    "cown": 651,
+                    "fao": 59,
+                    "imf": 469,
+                    "ar5": "MAF",
+                    "address_format": "{{recipient}}\n{{street}}\n{{postalcode}} {{city}}\n{{country}}",
+                    "eu_member": null,
+                    "data_protection": "Other",
+                    "vat_rates": null,
+                    "emoji": "🇪🇬"
+                }
+            },
+            "result": {
+                "ok": false,
+                "error": "Exception",
+                "message": "Missing mandatory country attributes!"
+            }
+        },
+        {
+            "id": "construct-valid",
+            "attributes": {
+                "name": {
+                    "common": "Egypt",
+                    "official": "Arab Republic of Egypt",
+                    "native": {
+                        "ara": {
+                            "common": "مصر",
+                            "official": "جمهورية مصر العربية"
+                        }
+                    }
+                },
+                "demonym": "Egyptian",
+                "capital": "Cairo",
+                "iso_3166_1_alpha2": "EG",
+                "iso_3166_1_alpha3": "EGY",
+                "iso_3166_1_numeric": "818",
+                "currency": {
+                    "EGP": {
+                        "iso_4217_code": "EGP",
+                        "iso_4217_numeric": 818,
+                        "iso_4217_name": "Egyptian Pound",
+                        "iso_4217_minor_unit": 2
+                    }
+                },
+                "tld": [
+                    ".eg",
+                    ".مصر"
+                ],
+                "alt_spellings": [
+                    "EG",
+                    "Arab Republic of Egypt"
+                ],
+                "languages": {
+                    "ara": "Arabic"
+                },
+                "geo": {
+                    "continent": {
+                        "AF": "Africa"
+                    },
+                    "postal_code": true,
+                    "latitude": "27 00 N",
+                    "latitude_desc": "26.756103515625",
+                    "longitude": "30 00 E",
+                    "longitude_desc": "29.86229705810547",
+                    "max_latitude": "31.916667",
+                    "max_longitude": "36.333333",
+                    "min_latitude": "20.383333",
+                    "min_longitude": "24.7",
+                    "area": 1002450,
+                    "region": "Africa",
+                    "subregion": "Northern Africa",
+                    "world_region": "EMEA",
+                    "region_code": "002",
+                    "subregion_code": "015",
+                    "landlocked": false,
+                    "borders": [
+                        "ISR",
+                        "LBY",
+                        "SDN"
+                    ],
+                    "independent": "Yes"
+                },
+                "dialling": {
+                    "calling_code": [
+                        "20"
+                    ],
+                    "national_prefix": "0",
+                    "national_number_lengths": [
+                        9
+                    ],
+                    "national_destination_code_lengths": [
+                        2
+                    ],
+                    "international_prefix": "00"
+                },
+                "extra": {
+                    "geonameid": 357994,
+                    "edgar": "H2",
+                    "itu": "EGY",
+                    "marc": "ua",
+                    "wmo": "EG",
+                    "ds": "ET",
+                    "fifa": "EGY",
+                    "fips": "EG",
+                    "gaul": 40765,
+                    "ioc": "EGY",
+                    "cowc": "EGY",
+                    "cown": 651,
+                    "fao": 59,
+                    "imf": 469,
+                    "ar5": "MAF",
+                    "address_format": "{{recipient}}\n{{street}}\n{{postalcode}} {{city}}\n{{country}}",
+                    "eu_member": null,
+                    "data_protection": "Other",
+                    "vat_rates": null,
+                    "emoji": "🇪🇬"
+                }
+            },
+            "result": {
+                "ok": true,
+                "value": {}
+            }
+        },
+        {
+            "id": "construct-empty-attributes",
+            "attributes": [],
+            "result": {
+                "ok": false,
+                "error": "Exception",
+                "message": "Missing mandatory country attributes!"
+            }
+        },
+        {
+            "id": "construct-shortlist-shape",
+            "attributes": {
+                "name": "Egypt",
+                "official_name": "Arab Republic of Egypt",
+                "native_name": "مصر",
+                "native_official_name": "جمهورية مصر العربية",
+                "iso_3166_1_alpha2": "EG",
+                "iso_3166_1_alpha3": "EGY",
+                "calling_code": "20",
+                "currency": "EGP",
+                "emoji": "🇪🇬"
+            },
+            "result": {
+                "ok": true,
+                "value": {}
+            }
+        },
+        {
+            "id": "construct-shortlist-shape-without-native-name",
+            "attributes": {
+                "name": "Egypt",
+                "official_name": "Arab Republic of Egypt",
+                "native_official_name": "جمهورية مصر العربية",
+                "iso_3166_1_alpha2": "EG",
+                "iso_3166_1_alpha3": "EGY",
+                "calling_code": "20",
+                "currency": "EGP",
+                "emoji": "🇪🇬"
+            },
+            "result": {
+                "ok": false,
+                "error": "Exception",
+                "message": "Missing mandatory country attributes!"
+            }
+        },
+        {
+            "id": "construct-name-without-common-key",
+            "attributes": {
+                "name": {
+                    "official": "Something"
+                },
+                "demonym": "Egyptian",
+                "capital": "Cairo",
+                "iso_3166_1_alpha2": "EG",
+                "iso_3166_1_alpha3": "EGY",
+                "iso_3166_1_numeric": "818",
+                "currency": {
+                    "EGP": {
+                        "iso_4217_code": "EGP",
+                        "iso_4217_numeric": 818,
+                        "iso_4217_name": "Egyptian Pound",
+                        "iso_4217_minor_unit": 2
+                    }
+                },
+                "tld": [
+                    ".eg",
+                    ".مصر"
+                ],
+                "alt_spellings": [
+                    "EG",
+                    "Arab Republic of Egypt"
+                ],
+                "languages": {
+                    "ara": "Arabic"
+                },
+                "geo": {
+                    "continent": {
+                        "AF": "Africa"
+                    },
+                    "postal_code": true,
+                    "latitude": "27 00 N",
+                    "latitude_desc": "26.756103515625",
+                    "longitude": "30 00 E",
+                    "longitude_desc": "29.86229705810547",
+                    "max_latitude": "31.916667",
+                    "max_longitude": "36.333333",
+                    "min_latitude": "20.383333",
+                    "min_longitude": "24.7",
+                    "area": 1002450,
+                    "region": "Africa",
+                    "subregion": "Northern Africa",
+                    "world_region": "EMEA",
+                    "region_code": "002",
+                    "subregion_code": "015",
+                    "landlocked": false,
+                    "borders": [
+                        "ISR",
+                        "LBY",
+                        "SDN"
+                    ],
+                    "independent": "Yes"
+                },
+                "dialling": {
+                    "calling_code": [
+                        "20"
+                    ],
+                    "national_prefix": "0",
+                    "national_number_lengths": [
+                        9
+                    ],
+                    "national_destination_code_lengths": [
+                        2
+                    ],
+                    "international_prefix": "00"
+                },
+                "extra": {
+                    "geonameid": 357994,
+                    "edgar": "H2",
+                    "itu": "EGY",
+                    "marc": "ua",
+                    "wmo": "EG",
+                    "ds": "ET",
+                    "fifa": "EGY",
+                    "fips": "EG",
+                    "gaul": 40765,
+                    "ioc": "EGY",
+                    "cowc": "EGY",
+                    "cown": 651,
+                    "fao": 59,
+                    "imf": 469,
+                    "ar5": "MAF",
+                    "address_format": "{{recipient}}\n{{street}}\n{{postalcode}} {{city}}\n{{country}}",
+                    "eu_member": null,
+                    "data_protection": "Other",
+                    "vat_rates": null,
+                    "emoji": "🇪🇬"
+                }
+            },
+            "result": {
+                "ok": false,
+                "error": "TypeError",
+                "message": "Rinvex\\Country\\Country::getName(): Return value must be of type ?string, array returned"
+            }
+        },
+        {
+            "id": "construct-from-the-longlist-record",
+            "attributes": {
+                "name": {
+                    "common": "Egypt",
+                    "official": "Arab Republic of Egypt",
+                    "native": {
+                        "ara": {
+                            "common": "مصر",
+                            "official": "جمهورية مصر العربية"
+                        }
+                    }
+                },
+                "demonym": "Egyptian",
+                "capital": "Cairo",
+                "iso_3166_1_alpha2": "EG",
+                "iso_3166_1_alpha3": "EGY",
+                "iso_3166_1_numeric": "818",
+                "currency": {
+                    "EGP": {
+                        "iso_4217_code": "EGP",
+                        "iso_4217_numeric": 818,
+                        "iso_4217_name": "Egyptian Pound",
+                        "iso_4217_minor_unit": 2
+                    }
+                },
+                "tld": [
+                    ".eg",
+                    ".مصر"
+                ],
+                "alt_spellings": [
+                    "EG",
+                    "Arab Republic of Egypt"
+                ],
+                "languages": {
+                    "ara": "Arabic"
+                },
+                "geo": {
+                    "continent": {
+                        "AF": "Africa"
+                    },
+                    "postal_code": true,
+                    "latitude": "27 00 N",
+                    "latitude_desc": "26.756103515625",
+                    "longitude": "30 00 E",
+                    "longitude_desc": "29.86229705810547",
+                    "max_latitude": "31.916667",
+                    "max_longitude": "36.333333",
+                    "min_latitude": "20.383333",
+                    "min_longitude": "24.7",
+                    "area": 1002450,
+                    "region": "Africa",
+                    "subregion": "Northern Africa",
+                    "world_region": "EMEA",
+                    "region_code": "002",
+                    "subregion_code": "015",
+                    "landlocked": false,
+                    "borders": [
+                        "ISR",
+                        "LBY",
+                        "SDN"
+                    ],
+                    "independent": "Yes"
+                },
+                "dialling": {
+                    "calling_code": [
+                        "20"
+                    ],
+                    "national_prefix": "0",
+                    "national_number_lengths": [
+                        9
+                    ],
+                    "national_destination_code_lengths": [
+                        2
+                    ],
+                    "international_prefix": "00"
+                },
+                "extra": {
+                    "geonameid": 357994,
+                    "edgar": "H2",
+                    "itu": "EGY",
+                    "marc": "ua",
+                    "wmo": "EG",
+                    "ds": "ET",
+                    "fifa": "EGY",
+                    "fips": "EG",
+                    "gaul": 40765,
+                    "ioc": "EGY",
+                    "cowc": "EGY",
+                    "cown": 651,
+                    "fao": 59,
+                    "imf": 469,
+                    "ar5": "MAF",
+                    "address_format": "{{recipient}}\n{{street}}\n{{postalcode}} {{city}}\n{{country}}",
+                    "eu_member": null,
+                    "data_protection": "Other",
+                    "vat_rates": null,
+                    "emoji": "🇪🇬"
+                }
+            },
+            "result": {
+                "ok": true,
+                "value": {}
+            }
+        }
+    ],
+    "attributes": [
+        {
+            "id": "country-get-null-returns-all-attributes",
+            "value": true
+        },
+        {
+            "id": "country-get-attributes",
+            "value": true
+        },
+        {
+            "id": "country-get:capital",
+            "value": {
+                "value": "Cairo",
+                "with-default": "Cairo"
+            }
+        },
+        {
+            "id": "country-get:geo.continent",
+            "value": {
+                "value": {
+                    "AF": "Africa"
+                },
+                "with-default": {
+                    "AF": "Africa"
+                }
+            }
+        },
+        {
+            "id": "country-get:nope",
+            "value": {
+                "value": null,
+                "with-default": "DEFAULT"
+            }
+        },
+        {
+            "id": "country-get:geo.nope.deep",
+            "value": {
+                "value": null,
+                "with-default": "DEFAULT"
+            }
+        },
+        {
+            "id": "country-get:capital.foo",
+            "value": {
+                "value": null,
+                "with-default": "DEFAULT"
+            }
+        },
+        {
+            "id": "country-get:extra.eu_member",
+            "value": {
+                "value": null,
+                "with-default": null
+            }
+        },
+        {
+            "id": "country-get:geo.borders.0",
+            "value": {
+                "value": "ISR",
+                "with-default": "ISR"
+            }
+        },
+        {
+            "id": "country-get:geo.borders.1",
+            "value": {
+                "value": "LBY",
+                "with-default": "LBY"
+            }
+        },
+        {
+            "id": "country-get:geo.borders.2",
+            "value": {
+                "value": "SDN",
+                "with-default": "SDN"
+            }
+        },
+        {
+            "id": "country-get:geo.borders.3",
+            "value": {
+                "value": null,
+                "with-default": "DEFAULT"
+            }
+        },
+        {
+            "id": "country-get:geo.borders.00",
+            "value": {
+                "value": null,
+                "with-default": "DEFAULT"
+            }
+        },
+        {
+            "id": "country-get:tld.0",
+            "value": {
+                "value": ".eg",
+                "with-default": ".eg"
+            }
+        },
+        {
+            "id": "country-get:currency.EGP.iso_4217_numeric",
+            "value": {
+                "value": 818,
+                "with-default": 818
+            }
+        },
+        {
+            "id": "country-get:currency.egp.iso_4217_numeric",
+            "value": {
+                "value": null,
+                "with-default": "DEFAULT"
+            }
+        },
+        {
+            "id": "country-get:name.native.ara.common",
+            "value": {
+                "value": "مصر",
+                "with-default": "مصر"
+            }
+        },
+        {
+            "id": "country-get:",
+            "value": {
+                "value": null,
+                "with-default": "DEFAULT"
+            }
+        },
+        {
+            "id": "country-set-literal-dotted-key",
+            "value": [
+                "literal_dotted",
+                true
+            ]
+        },
+        {
+            "id": "country-set-null-then-get-uses-default",
+            "value": [
+                null,
+                "DEFAULT"
+            ]
+        },
+        {
+            "id": "country-set-overwrites-and-getters-follow",
+            "value": [
+                "New Capital",
+                "New Capital"
+            ]
+        },
+        {
+            "id": "country-set-returns-the-same-instance",
+            "value": true
+        },
+        {
+            "id": "country-set-attributes-replaces-without-validation",
+            "value": [
+                {
+                    "foo": "bar"
+                },
+                "bar",
+                null,
+                null
+            ]
+        }
+    ],
+    "by_code": [
+        {
+            "id": "country-native-name-eg-ara",
+            "result": {
+                "ok": true,
+                "value": "مصر"
+            }
+        },
+        {
+            "id": "country-native-name-eg-upper",
+            "result": {
+                "ok": true,
+                "value": "مصر"
+            }
+        },
+        {
+            "id": "country-native-name-ch-deu",
+            "result": {
+                "ok": true,
+                "value": "Suisse"
+            }
+        },
+        {
+            "id": "country-native-name-ch-upper",
+            "result": {
+                "ok": true,
+                "value": "Suisse"
+            }
+        },
+        {
+            "id": "country-native-name-ch-unknown-falls-back-to-first",
+            "result": {
+                "ok": true,
+                "value": "Suisse"
+            }
+        },
+        {
+            "id": "country-native-name-ch-none",
+            "result": {
+                "ok": true,
+                "value": "Suisse"
+            }
+        },
+        {
+            "id": "country-native-name-shortlist-shape",
+            "result": {
+                "ok": true,
+                "value": [
+                    "مصر",
+                    "مصر"
+                ]
+            }
+        },
+        {
+            "id": "country-native-official-name-ch-fra",
+            "result": {
+                "ok": true,
+                "value": "Confédération suisse"
+            }
+        },
+        {
+            "id": "country-native-official-name-ch-upper",
+            "result": {
+                "ok": true,
+                "value": "Confédération suisse"
+            }
+        },
+        {
+            "id": "country-native-official-name-ch-unknown",
+            "result": {
+                "ok": true,
+                "value": "Confédération suisse"
+            }
+        },
+        {
+            "id": "country-native-official-name-shortlist-shape",
+            "result": {
+                "ok": true,
+                "value": "جمهورية مصر العربية"
+            }
+        },
+        {
+            "id": "country-language-ch-fra",
+            "result": {
+                "ok": true,
+                "value": "French"
+            }
+        },
+        {
+            "id": "country-language-ch-upper",
+            "result": {
+                "ok": true,
+                "value": "French"
+            }
+        },
+        {
+            "id": "country-language-ch-unknown-falls-back-to-first",
+            "result": {
+                "ok": true,
+                "value": "French"
+            }
+        },
+        {
+            "id": "country-language-us-upper",
+            "result": {
+                "ok": true,
+                "value": "English"
+            }
+        },
+        {
+            "id": "country-language-aq-has-none",
+            "result": {
+                "ok": true,
+                "value": [
+                    null,
+                    null
+                ]
+            }
+        },
+        {
+            "id": "country-language-shortlist-shape",
+            "result": {
+                "ok": true,
+                "value": null
+            }
+        },
+        {
+            "id": "country-currency-eg-lower",
+            "result": {
+                "ok": true,
+                "value": {
+                    "iso_4217_code": "EGP",
+                    "iso_4217_numeric": 818,
+                    "iso_4217_name": "Egyptian Pound",
+                    "iso_4217_minor_unit": 2
+                }
+            }
+        },
+        {
+            "id": "country-currency-eg-upper",
+            "result": {
+                "ok": true,
+                "value": {
+                    "iso_4217_code": "EGP",
+                    "iso_4217_numeric": 818,
+                    "iso_4217_name": "Egyptian Pound",
+                    "iso_4217_minor_unit": 2
+                }
+            }
+        },
+        {
+            "id": "country-currency-eg-unknown-falls-back-to-first",
+            "result": {
+                "ok": true,
+                "value": {
+                    "iso_4217_code": "EGP",
+                    "iso_4217_numeric": 818,
+                    "iso_4217_name": "Egyptian Pound",
+                    "iso_4217_minor_unit": 2
+                }
+            }
+        },
+        {
+            "id": "country-currency-aq-has-none",
+            "result": {
+                "ok": true,
+                "value": [
+                    null,
+                    null
+                ]
+            }
+        },
+        {
+            "id": "country-currency-shortlist-shape",
+            "result": {
+                "ok": false,
+                "error": "TypeError",
+                "message": "current(): Argument #1 ($array) must be of type array, string given"
+            }
+        },
+        {
+            "id": "country-calling-code-shortlist-shape",
+            "result": {
+                "ok": false,
+                "error": "TypeError",
+                "message": "current(): Argument #1 ($array) must be of type array, string given"
+            }
+        }
+    ],
+    "translations": [
+        {
+            "id": "country-translations-eg",
+            "all": {
+                "ara": {
+                    "common": "مصر",
+                    "official": "جمهورية مصر العربية"
+                },
+                "cym": {
+                    "common": "Yr Aifft",
+                    "official": "Arab Republic of Egypt"
+                },
+                "deu": {
+                    "common": "Ägypten",
+                    "official": "Arabische Republik Ägypten"
+                },
+                "eng": {
+                    "common": "Egypt",
+                    "official": "Arab Republic of Egypt"
+                },
+                "fin": {
+                    "common": "Egypti",
+                    "official": "Egyptin arabitasavalta"
+                },
+                "fra": {
+                    "common": "Égypte",
+                    "official": "République arabe d'Égypte"
+                },
+                "hrv": {
+                    "common": "Egipat",
+                    "official": "Arapska Republika Egipat"
+                },
+                "ita": {
+                    "common": "Egitto",
+                    "official": "Repubblica araba d'Egitto"
+                },
+                "jpn": {
+                    "common": "エジプト",
+                    "official": "エジプト·アラブ共和国"
+                },
+                "nld": {
+                    "common": "Egypte",
+                    "official": "Arabische Republiek Egypte"
+                },
+                "por": {
+                    "common": "Egito",
+                    "official": "República Árabe do Egipto"
+                },
+                "rus": {
+                    "common": "Египет",
+                    "official": "Арабская Республика Египет"
+                },
+                "spa": {
+                    "common": "Egipto",
+                    "official": "República Árabe de Egipto"
+                }
+            },
+            "eng": {
+                "common": "Egypt",
+                "official": "Arab Republic of Egypt"
+            },
+            "ENG": {
+                "common": "مصر",
+                "official": "جمهورية مصر العربية"
+            },
+            "none": {
+                "common": "مصر",
+                "official": "جمهورية مصر العربية"
+            },
+            "unknown": {
+                "common": "مصر",
+                "official": "جمهورية مصر العربية"
+            }
+        },
+        {
+            "id": "country-translations-ch",
+            "all": {
+                "deu": {
+                    "common": "Schweiz",
+                    "official": "Schweizerische Eidgenossenschaft"
+                },
+                "eng": {
+                    "common": "Switzerland",
+                    "official": "Swiss Confederation"
+                },
+                "fin": {
+                    "common": "Sveitsi",
+                    "official": "Sveitsin valaliitto"
+                },
+                "fra": {
+                    "common": "Suisse",
+                    "official": "Confédération suisse"
+                },
+                "gsw": {
+                    "common": "Schweiz",
+                    "official": "Schweizerische Eidgenossenschaft"
+                },
+                "hrv": {
+                    "common": "Švicarska",
+                    "official": "švicarska Konfederacija"
+                },
+                "ita": {
+                    "common": "Svizzera",
+                    "official": "Confederazione Svizzera"
+                },
+                "jpn": {
+                    "common": "スイス",
+                    "official": "スイス連邦"
+                },
+                "nld": {
+                    "common": "Zwitserland",
+                    "official": "Zwitserse Confederatie"
+                },
+                "por": {
+                    "common": "Suíça",
+                    "official": "Confederação Suíça"
+                },
+                "roh": {
+                    "common": "Svizra",
+                    "official": "Confederaziun svizra"
+                },
+                "rus": {
+                    "common": "Швейцария",
+                    "official": "Швейцарская Конфедерация"
+                },
+                "spa": {
+                    "common": "Suiza",
+                    "official": "Confederación Suiza"
+                }
+            },
+            "eng": {
+                "common": "Switzerland",
+                "official": "Swiss Confederation"
+            },
+            "ENG": {
+                "common": "Schweiz",
+                "official": "Schweizerische Eidgenossenschaft"
+            },
+            "none": {
+                "common": "Schweiz",
+                "official": "Schweizerische Eidgenossenschaft"
+            },
+            "unknown": {
+                "common": "Schweiz",
+                "official": "Schweizerische Eidgenossenschaft"
+            }
+        },
+        {
+            "id": "country-translations-bq",
+            "all": {
+                "dut": {
+                    "common": "Besondere Gemeinde (Niederlande)",
+                    "official": "Bonaire, Sint Eustatius und Saba"
+                },
+                "eng": {
+                    "common": "Caribbean Netherlands",
+                    "official": "Bonaire, Sint Eustatius and Saba"
+                }
+            },
+            "eng": {
+                "common": "Caribbean Netherlands",
+                "official": "Bonaire, Sint Eustatius and Saba"
+            },
+            "ENG": {
+                "common": "Besondere Gemeinde (Niederlande)",
+                "official": "Bonaire, Sint Eustatius und Saba"
+            },
+            "none": {
+                "common": "Besondere Gemeinde (Niederlande)",
+                "official": "Bonaire, Sint Eustatius und Saba"
+            },
+            "unknown": {
+                "common": "Besondere Gemeinde (Niederlande)",
+                "official": "Bonaire, Sint Eustatius und Saba"
+            }
+        },
+        {
+            "id": "country-translations-sh",
+            "all": {
+                "eng": {
+                    "common": "Saint Helena",
+                    "official": "Saint Helena, Ascension and Tristan da Cunha"
+                }
+            },
+            "eng": {
+                "common": "Saint Helena",
+                "official": "Saint Helena, Ascension and Tristan da Cunha"
+            },
+            "ENG": {
+                "common": "Saint Helena",
+                "official": "Saint Helena, Ascension and Tristan da Cunha"
+            },
+            "none": {
+                "common": "Saint Helena",
+                "official": "Saint Helena, Ascension and Tristan da Cunha"
+            },
+            "unknown": {
+                "common": "Saint Helena",
+                "official": "Saint Helena, Ascension and Tristan da Cunha"
+            }
+        },
+        {
+            "id": "country-translations-us",
+            "all": {
+                "deu": {
+                    "common": "Vereinigte Staaten von Amerika",
+                    "official": "Vereinigte Staaten von Amerika"
+                },
+                "eng": {
+                    "common": "United States",
+                    "official": "United States of America"
+                },
+                "fin": {
+                    "common": "Yhdysvallat",
+                    "official": "Amerikan yhdysvallat"
+                },
+                "fra": {
+                    "common": "États-Unis",
+                    "official": "Les états-unis d'Amérique"
+                },
+                "hrv": {
+                    "common": "Sjedinjene Američke Države",
+                    "official": "Sjedinjene Države Amerike"
+                },
+                "ita": {
+                    "common": "Stati Uniti d'America",
+                    "official": "Stati Uniti d'America"
+                },
+                "jpn": {
+                    "common": "アメリカ合衆国",
+                    "official": "アメリカ合衆国"
+                },
+                "nld": {
+                    "common": "Verenigde Staten",
+                    "official": "Verenigde Staten van Amerika"
+                },
+                "por": {
+                    "common": "Estados Unidos",
+                    "official": "Estados Unidos da América"
+                },
+                "rus": {
+                    "common": "Соединённые Штаты Америки",
+                    "official": "Соединенные Штаты Америки"
+                },
+                "spa": {
+                    "common": "Estados Unidos",
+                    "official": "Estados Unidos de América"
+                }
+            },
+            "eng": {
+                "common": "United States",
+                "official": "United States of America"
+            },
+            "ENG": {
+                "common": "Vereinigte Staaten von Amerika",
+                "official": "Vereinigte Staaten von Amerika"
+            },
+            "none": {
+                "common": "Vereinigte Staaten von Amerika",
+                "official": "Vereinigte Staaten von Amerika"
+            },
+            "unknown": {
+                "common": "Vereinigte Staaten von Amerika",
+                "official": "Vereinigte Staaten von Amerika"
+            }
+        },
+        {
+            "id": "country-translations-aq",
+            "all": {
+                "cym": {
+                    "common": "Antarctica",
+                    "official": "Antarctica"
+                },
+                "deu": {
+                    "common": "Antarktis",
+                    "official": "Antarktika"
+                },
+                "eng": {
+                    "common": "Antarctica",
+                    "official": "Antarctica"
+                },
+                "fin": {
+                    "common": "Etelämanner",
+                    "official": "Etelämanner"
+                },
+                "fra": {
+                    "common": "Antarctique",
+                    "official": "Antarctique"
+                },
+                "hrv": {
+                    "common": "Antarktika",
+                    "official": "Antarktika"
+                },
+                "ita": {
+                    "common": "Antartide",
+                    "official": "Antartide"
+                },
+                "jpn": {
+                    "common": "南極",
+                    "official": "南極大陸"
+                },
+                "nld": {
+                    "common": "Antarctica",
+                    "official": "Antarctica"
+                },
+                "por": {
+                    "common": "Antártida",
+                    "official": "Antártica"
+                },
+                "rus": {
+                    "common": "Антарктида",
+                    "official": "Антарктида"
+                },
+                "spa": {
+                    "common": "Antártida",
+                    "official": "Antártida"
+                }
+            },
+            "eng": {
+                "common": "Antarctica",
+                "official": "Antarctica"
+            },
+            "ENG": {
+                "common": "Antarctica",
+                "official": "Antarctica"
+            },
+            "none": {
+                "common": "Antarctica",
+                "official": "Antarctica"
+            },
+            "unknown": {
+                "common": "Antarctica",
+                "official": "Antarctica"
+            }
+        }
+    ],
+    "divisions": [
+        {
+            "id": "country-divisions-eg",
+            "keys": [
+                "ALX",
+                "ASN",
+                "AST",
+                "BA",
+                "BH",
+                "BNS",
+                "C",
+                "DK",
+                "DT",
+                "FYM",
+                "GH",
+                "GZ",
+                "IS",
+                "JS",
+                "KB",
+                "KFS",
+                "KN",
+                "LX",
+                "MN",
+                "MNF",
+                "MT",
+                "PTS",
+                "SHG",
+                "SHR",
+                "SIN",
+                "SUZ",
+                "WAD"
+            ],
+            "null-name-keys": [],
+            "first": {
+                "name": "Al Iskandariyah",
+                "alt_names": [
+                    "El Iskandariya",
+                    "al-Iskandariyah",
+                    "al-Iskandarīyah",
+                    "Alexandria",
+                    "Alexandrie",
+                    "Alexandria"
+                ],
+                "geo": {
+                    "latitude": 31.2000924,
+                    "longitude": 29.9187387,
+                    "min_latitude": 31.1173177,
+                    "min_longitude": 29.8233701,
+                    "max_latitude": 31.330904,
+                    "max_longitude": 30.0864016
+                }
+            },
+            "index-0": null,
+            "missing": null,
+            "lowercase-first-key": null
+        },
+        {
+            "id": "country-divisions-is",
+            "keys": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ],
+            "null-name-keys": [],
+            "first": {
+                "name": "Reykjavík",
+                "alt_names": [
+                    "Reykjavík"
+                ],
+                "geo": {
+                    "latitude": 64.133333,
+                    "longitude": -21.933333,
+                    "min_latitude": 64.0898138,
+                    "min_longitude": -21.9865021,
+                    "max_latitude": 64.1750702,
+                    "max_longitude": -21.7183826
+                }
+            },
+            "index-0": {
+                "name": "Reykjavík",
+                "alt_names": [
+                    "Reykjavík"
+                ],
+                "geo": {
+                    "latitude": 64.133333,
+                    "longitude": -21.933333,
+                    "min_latitude": 64.0898138,
+                    "min_longitude": -21.9865021,
+                    "max_latitude": 64.1750702,
+                    "max_longitude": -21.7183826
+                }
+            },
+            "missing": null,
+            "lowercase-first-key": {
+                "name": "Reykjavík",
+                "alt_names": [
+                    "Reykjavík"
+                ],
+                "geo": {
+                    "latitude": 64.133333,
+                    "longitude": -21.933333,
+                    "min_latitude": 64.0898138,
+                    "min_longitude": -21.9865021,
+                    "max_latitude": 64.1750702,
+                    "max_longitude": -21.7183826
+                }
+            }
+        },
+        {
+            "id": "country-divisions-pa",
+            "keys": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+            ],
+            "null-name-keys": [],
+            "first": {
+                "name": "Comarca de San Blas",
+                "alt_names": [
+                    "Comarca de San Blas"
+                ],
+                "geo": {
+                    "latitude": 8.537981,
+                    "longitude": -80.782127,
+                    "min_latitude": 7.2035564,
+                    "min_longitude": -83.0522411,
+                    "max_latitude": 9.6477792,
+                    "max_longitude": -77.158488
+                }
+            },
+            "index-0": {
+                "name": "Comarca de San Blas",
+                "alt_names": [
+                    "Comarca de San Blas"
+                ],
+                "geo": {
+                    "latitude": 8.537981,
+                    "longitude": -80.782127,
+                    "min_latitude": 7.2035564,
+                    "min_longitude": -83.0522411,
+                    "max_latitude": 9.6477792,
+                    "max_longitude": -77.158488
+                }
+            },
+            "missing": null,
+            "lowercase-first-key": {
+                "name": "Comarca de San Blas",
+                "alt_names": [
+                    "Comarca de San Blas"
+                ],
+                "geo": {
+                    "latitude": 8.537981,
+                    "longitude": -80.782127,
+                    "min_latitude": 7.2035564,
+                    "min_longitude": -83.0522411,
+                    "max_latitude": 9.6477792,
+                    "max_longitude": -77.158488
+                }
+            }
+        },
+        {
+            "id": "country-divisions-ph",
+            "keys": [
+                "ABR",
+                "AGN",
+                "AGS",
+                "AKL",
+                "ALB",
+                "ANT",
+                "APA",
+                "AUR",
+                "BAN",
+                "BAS",
+                "BEN",
+                "BIL",
+                "BOH",
+                "BTG",
+                "BTN",
+                "BUK",
+                "BUL",
+                "CAG",
+                "CAM",
+                "CAN",
+                "CAP",
+                "CAS",
+                "CAT",
+                "CAV",
+                "CEB",
+                "COM",
+                "DAO",
+                "DAS",
+                "DAV",
+                "DIN",
+                "DVO",
+                "EAS",
+                "GUI",
+                "IFU",
+                "ILI",
+                "ILN",
+                "ILS",
+                "ISA",
+                "KAL",
+                "LAG",
+                "LAN",
+                "LAS",
+                "LEY",
+                "LUN",
+                "MAD",
+                "MAG",
+                "MAS",
+                "MDC",
+                "MDR",
+                "MNL",
+                "MOU",
+                "MSC",
+                "MSR",
+                "NCO",
+                "NEC",
+                "NER",
+                "NSA",
+                "NUE",
+                "NUV",
+                "PAM",
+                "PAN",
+                "PLW",
+                "QUE",
+                "QUI",
+                "RIZ",
+                "ROM",
+                "SAR",
+                "SCO",
+                "SIG",
+                "SLE",
+                "SLU",
+                "SOR",
+                "SUK",
+                "SUN",
+                "SUR",
+                "TAR",
+                "TAW",
+                "WSA",
+                "X1~",
+                "X2~",
+                "ZAN",
+                "ZAS",
+                "ZMB",
+                "ZSI",
+                "00"
+            ],
+            "null-name-keys": [
+                "MNL"
+            ],
+            "first": {
+                "name": "Abra",
+                "alt_names": [
+                    "Abra"
+                ],
+                "geo": {
+                    "latitude": 17.5951122,
+                    "longitude": 120.7982528,
+                    "min_latitude": 17.154255,
+                    "min_longitude": 120.463118,
+                    "max_latitude": 17.979682,
+                    "max_longitude": 121.124898
+                }
+            },
+            "index-0": null,
+            "missing": null,
+            "lowercase-first-key": null
+        },
+        {
+            "id": "country-divisions-tm",
+            "keys": [
+                "A",
+                "B",
+                "D",
+                "L",
+                "M",
+                "X~"
+            ],
+            "null-name-keys": [
+                "X~"
+            ],
+            "first": {
+                "name": "Ahal",
+                "alt_names": [
+                    "Akhal"
+                ],
+                "geo": {
+                    "latitude": 38.6399398,
+                    "longitude": 59.4720904,
+                    "min_latitude": 35.58967,
+                    "min_longitude": 56.723392,
+                    "max_latitude": 40.197323,
+                    "max_longitude": 61.5114551
+                }
+            },
+            "index-0": null,
+            "missing": null,
+            "lowercase-first-key": null
+        },
+        {
+            "id": "country-divisions-uy",
+            "keys": [
+                "AR",
+                "CA",
+                "CO",
+                "CL",
+                "DU",
+                "FD",
+                "FS",
+                "LA",
+                "MA",
+                "MO",
+                "PA",
+                "RN",
+                "RO",
+                "RV",
+                "SA",
+                "SJ",
+                "SO",
+                "TA",
+                "TT"
+            ],
+            "null-name-keys": [],
+            "first": {
+                "name": "Artigas",
+                "alt_names": [
+                    "Artigas"
+                ],
+                "geo": {
+                    "latitude": -30.4880891,
+                    "longitude": -57.1013188,
+                    "min_latitude": -31.054585,
+                    "min_longitude": -57.888187,
+                    "max_latitude": -30.082224,
+                    "max_longitude": -55.9870069
+                }
+            },
+            "index-0": null,
+            "missing": null,
+            "lowercase-first-key": null
+        },
+        {
+            "id": "country-divisions-aq",
+            "keys": [
+                "AA",
+                "AAT",
+                "CAT",
+                "AL",
+                "RD",
+                "QML",
+                "BAT",
+                "MBL"
+            ],
+            "null-name-keys": [],
+            "first": {
+                "name": "Argentine Antarctica",
+                "alt_names": [
+                    "Argentinisches Antarktisterritorium",
+                    "Antártida Argentina",
+                    "Sector Antártico Argentino or Argentártida"
+                ],
+                "geo": {
+                    "latitude": -75,
+                    "longitude": -49.5,
+                    "min_latitude": -90,
+                    "min_longitude": -74,
+                    "max_latitude": -60,
+                    "max_longitude": -25
+                }
+            },
+            "index-0": null,
+            "missing": null,
+            "lowercase-first-key": null
+        }
+    ],
+    "runtime_lists": [
+        {
+            "id": "country-runtime-valid",
+            "code": "EG",
+            "timezones": {
+                "ok": true,
+                "value": [
+                    "Africa/Cairo"
+                ]
+            },
+            "locales": {
+                "ok": true,
+                "value": [
+                    "ar_EG"
+                ]
+            },
+            "flag": "db4226b0adba099d19f088890c2ba0a9171035b983e9157e2f5dca172e0d275c",
+            "geojson": "2ce1eda5c4f7bc95ceb560400732534ae3ec6e50838aac521e9df3e71a6dbc66",
+            "divisions": 27
+        },
+        {
+            "id": "country-runtime-unknown",
+            "code": "ZZ",
+            "timezones": {
+                "ok": true,
+                "value": []
+            },
+            "locales": {
+                "ok": true,
+                "value": []
+            },
+            "flag": null,
+            "geojson": null,
+            "divisions": null
+        },
+        {
+            "id": "country-runtime-empty",
+            "code": "",
+            "timezones": {
+                "ok": true,
+                "value": null
+            },
+            "locales": {
+                "ok": true,
+                "value": null
+            },
+            "flag": null,
+            "geojson": null,
+            "divisions": null
+        },
+        {
+            "id": "country-runtime-zero-string",
+            "code": "0",
+            "timezones": {
+                "ok": true,
+                "value": null
+            },
+            "locales": {
+                "ok": true,
+                "value": null
+            },
+            "flag": null,
+            "geojson": null,
+            "divisions": null
+        },
+        {
+            "id": "country-runtime-one-letter",
+            "code": "e",
+            "timezones": {
+                "ok": false,
+                "error": "ValueError",
+                "message": "DateTimeZone::listIdentifiers(): Argument #2 ($countryCode) must be a two-letter ISO 3166-1 compatible country code when argument #1 ($timezoneGroup) is DateTimeZone::PER_COUNTRY"
+            },
+            "locales": {
+                "ok": true,
+                "value": []
+            },
+            "flag": null,
+            "geojson": null,
+            "divisions": null
+        },
+        {
+            "id": "country-runtime-three-letters",
+            "code": "egy",
+            "timezones": {
+                "ok": false,
+                "error": "ValueError",
+                "message": "DateTimeZone::listIdentifiers(): Argument #2 ($countryCode) must be a two-letter ISO 3166-1 compatible country code when argument #1 ($timezoneGroup) is DateTimeZone::PER_COUNTRY"
+            },
+            "locales": {
+                "ok": true,
+                "value": []
+            },
+            "flag": null,
+            "geojson": null,
+            "divisions": null
+        },
+        {
+            "id": "country-runtime-lowercase",
+            "code": "eg",
+            "timezones": {
+                "ok": true,
+                "value": []
+            },
+            "locales": {
+                "ok": true,
+                "value": []
+            },
+            "flag": "db4226b0adba099d19f088890c2ba0a9171035b983e9157e2f5dca172e0d275c",
+            "geojson": "2ce1eda5c4f7bc95ceb560400732534ae3ec6e50838aac521e9df3e71a6dbc66",
+            "divisions": 27
+        },
+        {
+            "id": "country-runtime-mixed-case",
+            "code": "Eg",
+            "timezones": {
+                "ok": true,
+                "value": []
+            },
+            "locales": {
+                "ok": true,
+                "value": []
+            },
+            "flag": "db4226b0adba099d19f088890c2ba0a9171035b983e9157e2f5dca172e0d275c",
+            "geojson": "2ce1eda5c4f7bc95ceb560400732534ae3ec6e50838aac521e9df3e71a6dbc66",
+            "divisions": 27
+        },
+        {
+            "id": "country-runtime-multibyte",
+            "code": "ÉG",
+            "timezones": {
+                "ok": false,
+                "error": "ValueError",
+                "message": "DateTimeZone::listIdentifiers(): Argument #2 ($countryCode) must be a two-letter ISO 3166-1 compatible country code when argument #1 ($timezoneGroup) is DateTimeZone::PER_COUNTRY"
+            },
+            "locales": {
+                "ok": true,
+                "value": []
+            },
+            "flag": null,
+            "geojson": null,
+            "divisions": null
+        },
+        {
+            "id": "country-runtime-digits",
+            "code": "12",
+            "timezones": {
+                "ok": true,
+                "value": []
+            },
+            "locales": {
+                "ok": true,
+                "value": []
+            },
+            "flag": null,
+            "geojson": null,
+            "divisions": null
+        },
+        {
+            "id": "country-runtime-letter-and-digit",
+            "code": "E1",
+            "timezones": {
+                "ok": true,
+                "value": []
+            },
+            "locales": {
+                "ok": true,
+                "value": []
+            },
+            "flag": null,
+            "geojson": null,
+            "divisions": null
+        },
+        {
+            "id": "country-runtime-with-space",
+            "code": "E ",
+            "timezones": {
+                "ok": true,
+                "value": []
+            },
+            "locales": {
+                "ok": true,
+                "value": []
+            },
+            "flag": null,
+            "geojson": null,
+            "divisions": null
+        }
+    ]
+}

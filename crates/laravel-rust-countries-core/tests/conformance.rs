@@ -1,6 +1,10 @@
-//! Conformance tests verifying `laravel-rust-countries-core` against the pinned PHP oracle fixtures.
+//! The port against the PHP fixtures. Every assertion names its case's id.
+//!
+//! PHP floats that are whole numbers stay floats in the fixtures (`9.0`), so a comparison can tell
+//! them from ints. After PHP's `json_decode`, an empty list and an empty map are one value, so
+//! [`deep_equal`] treats them as equal.
 
-use std::path::Path;
+use std::collections::BTreeSet;
 
 use indexmap::IndexMap;
 use laravel_rust_countries_core::{
@@ -8,388 +12,799 @@ use laravel_rust_countries_core::{
     countries_long_hydrated, country, country_raw, currencies, currencies_long, is_valid_country,
     is_valid_currency, where_countries, where_eq,
 };
-use serde_json::Value;
+use serde_json::{Map, Value, json};
+#[cfg(any(feature = "flags", feature = "geodata"))]
 use sha2::{Digest, Sha256};
 
-fn load_fixture(name: &str) -> Value {
-    let path = Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("../../conformance/fixtures")
-        .join(name);
-    let text = std::fs::read_to_string(&path)
-        .unwrap_or_else(|e| panic!("failed to read fixture {}: {e}", path.display()));
-    serde_json::from_str(&text).unwrap_or_else(|e| panic!("failed to parse fixture {}: {e}", path.display()))
+const FIXTURES: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../conformance/fixtures");
+
+fn fixture(name: &str) -> Value {
+    let path = std::path::Path::new(FIXTURES).join(name);
+    let text = std::fs::read_to_string(&path).unwrap_or_else(|error| panic!("{}: {error}", path.display()));
+    serde_json::from_str(&text).unwrap_or_else(|error| panic!("{name}: {error}"))
 }
 
-#[test]
-fn loader_country_and_lists_match_php() {
-    let fx = load_fixture("loader.json");
+/// The cases of a `.jsonl` fixture, one per line.
+fn cases(name: &str) -> Vec<Value> {
+    let path = std::path::Path::new(FIXTURES).join(name);
+    let text = std::fs::read_to_string(&path).unwrap_or_else(|error| panic!("{}: {error}", path.display()));
+    text.lines()
+        .map(|line| serde_json::from_str(line).unwrap_or_else(|error| panic!("{name}: {error}")))
+        .collect()
+}
 
-    // Valid single country lookups (including the 5 per-country override files)
-    let valid = fx["country_valid"].as_object().unwrap();
-    for (label, expected) in valid {
-        let code = label.split('_').next().unwrap();
-        let raw = country_raw(code).unwrap();
-        let actual = Value::Object(raw.into_iter().collect());
-        assert_eq!(&actual, expected, "country_raw({code}) mismatch for {label}");
+/// The row named `id` in a fixture's array of cases.
+fn case<'a>(rows: &'a Value, id: &str) -> &'a Value {
+    rows.as_array()
+        .into_iter()
+        .flatten()
+        .find(|row| row["id"] == id)
+        .unwrap_or_else(|| panic!("no case {id}"))
+}
 
-        let hydrated = country(code).unwrap();
-        let actual_h = Value::Object(hydrated.attributes().clone().into_iter().collect());
-        assert_eq!(&actual_h, expected, "country({code}) mismatch for {label}");
-    }
-
-    // Invalid country lookups
-    assert!(matches!(country("xx"), Err(CountryError::InvalidCountry { .. })));
-    assert!(matches!(country(""), Err(CountryError::InvalidCountry { .. })));
-    assert!(matches!(country("usa"), Err(CountryError::InvalidCountry { .. })));
-    // Path traversal blocked
-    assert!(matches!(
-        country("../shortlist"),
-        Err(CountryError::InvalidCountry { .. })
-    ));
-
-    // Shortlist
-    let short = countries();
-    assert_eq!(short.len(), fx["shortlist"]["count"].as_u64().unwrap() as usize);
-    let expected_keys: Vec<String> = fx["shortlist"]["keys"]
-        .as_array()
-        .unwrap()
-        .iter()
-        .map(|v| v.as_str().unwrap().to_owned())
-        .collect();
-    let actual_keys: Vec<String> = short.keys().cloned().collect();
-    assert_eq!(actual_keys, expected_keys);
-    for (code, expected) in fx["shortlist"]["samples"].as_object().unwrap() {
-        assert_eq!(short.get(code).unwrap(), expected, "shortlist[{code}]");
-    }
-
-    // Hydrated shortlist succeeds for all 250 countries
-    let short_h = countries_hydrated().unwrap();
-    assert_eq!(short_h.len(), 250);
-    assert_eq!(short_h["eg"].name(), Some("Egypt"));
-
-    // Longlist
-    let long = countries_long();
-    assert_eq!(long.len(), fx["longlist"]["count"].as_u64().unwrap() as usize);
-    for (code, expected) in fx["longlist"]["diffs_from_file"].as_object().unwrap() {
-        assert_eq!(long.get(code).unwrap(), expected, "longlist[{code}]");
-    }
-
-    // Hydrated longlist succeeds for all 250 countries
-    let long_h = countries_long_hydrated().unwrap();
-    assert_eq!(long_h.len(), 250);
-    assert_eq!(long_h["nl"].iso_alpha2(), Some("NL"));
-
-    // Currencies shortlist & longlist
-    let cur_short = currencies();
-    assert_eq!(
-        cur_short.len(),
-        fx["currencies_shortlist"]["count"].as_u64().unwrap() as usize
-    );
-    let expected_cur_short = fx["currencies_shortlist"]["data"].as_object().unwrap();
-    for (k, v) in expected_cur_short {
-        assert_eq!(cur_short.get(k).map(String::as_str), v.as_str());
-    }
-
-    let cur_long = currencies_long();
-    assert_eq!(
-        cur_long.len(),
-        fx["currencies_longlist"]["count"].as_u64().unwrap() as usize
-    );
-    let expected_cur_long = fx["currencies_longlist"]["data"].as_object().unwrap();
-    for (k, v) in expected_cur_long {
-        assert_eq!(cur_long.get(k), Some(v), "currencies_long[{k}]");
+/// Equal as JSON values, except that an int and a float of the same value are equal too, and so
+/// are an empty list and an empty map. The port returns a float for every area, and PHP's
+/// `json_decode` doesn't tell an empty list from an empty map.
+fn deep_equal(actual: &Value, expected: &Value) -> bool {
+    match (actual, expected) {
+        (Value::Array(a), Value::Array(e)) => {
+            a.len() == e.len() && a.iter().zip(e).all(|(a, e)| deep_equal(a, e))
+        }
+        (Value::Object(a), Value::Object(e)) => {
+            a.len() == e.len()
+                && a.iter()
+                    .all(|(key, value)| e.get(key).is_some_and(|e| deep_equal(value, e)))
+        }
+        (Value::Array(a), Value::Object(e)) | (Value::Object(e), Value::Array(a)) => {
+            a.is_empty() && e.is_empty()
+        }
+        (a, e) => match (a.as_f64(), e.as_f64()) {
+            (Some(a), Some(e)) => a == e,
+            _ => a == e,
+        },
     }
 }
 
-#[test]
-fn where_queries_match_php() {
-    let fx = load_fixture("where.json");
-    for case in fx["cases"].as_array().unwrap() {
-        let id = case["id"].as_str().unwrap();
-        let args = case["args"].as_array().unwrap();
-        let expected_codes: Vec<String> = case["codes"]
-            .as_array()
-            .unwrap()
+/// Equal to PHP's value, and a map in the same key order: PHP's `current()` reads the first entry.
+fn assert_same(actual: &Value, expected: &Value, label: &str) {
+    assert!(
+        deep_equal(actual, expected),
+        "{label}: {actual} is not PHP's {expected}"
+    );
+    if let (Value::Object(actual), Value::Object(expected)) = (actual, expected) {
+        assert_eq!(
+            actual.keys().collect::<Vec<_>>(),
+            expected.keys().collect::<Vec<_>>(),
+            "{label}: key order"
+        );
+    }
+}
+
+fn attributes(value: &Value) -> IndexMap<String, Value> {
+    match value {
+        // PHP gives an empty attribute list as `[]`.
+        Value::Array(items) if items.is_empty() => IndexMap::new(),
+        Value::Object(map) => map
             .iter()
-            .map(|v| v.as_str().unwrap().to_owned())
-            .collect();
+            .map(|(key, value)| (key.clone(), value.clone()))
+            .collect(),
+        other => panic!("expected an object, got {other}"),
+    }
+}
 
-        let key = match &args[0] {
-            Value::Null => WhereKey::Null,
-            Value::String(s) => WhereKey::Dot(s.clone()),
-            Value::Array(arr) => {
-                WhereKey::Segments(arr.iter().map(|v| v.as_str().unwrap().to_owned()).collect())
-            }
-            other => panic!("unexpected key in {id}: {other}"),
-        };
+fn text(value: Option<&str>) -> Value {
+    value.map_or(Value::Null, |value| Value::String(value.to_owned()))
+}
 
-        let result = if args.len() == 2 {
-            where_eq(key, args[1].clone())
-        } else {
-            let op = WhereOp::from(args[1].as_str().unwrap());
-            where_countries(key, op, args[2].clone())
-        };
+fn list(values: Option<&[Value]>) -> Value {
+    values.map_or(Value::Null, |values| Value::Array(values.to_vec()))
+}
 
-        let actual_codes: Vec<String> = result.keys().cloned().collect();
-        assert_eq!(actual_codes, expected_codes, "where case `{id}` failed");
+fn map(value: Option<&Map<String, Value>>) -> Value {
+    value.map_or(Value::Null, |map| Value::Object(map.clone()))
+}
+
+#[cfg(any(feature = "timezones", feature = "locales"))]
+fn strings(values: Option<&[String]>) -> Value {
+    Value::Array(
+        values
+            .unwrap_or(&[])
+            .iter()
+            .map(|value| Value::String(value.clone()))
+            .collect(),
+    )
+}
+
+#[cfg(any(feature = "flags", feature = "geodata"))]
+fn sha256(text: &str) -> String {
+    format!("{:x}", Sha256::digest(text.as_bytes()))
+}
+
+#[cfg(any(feature = "flags", feature = "geodata"))]
+/// The digest the sweep records for a file the package returns as it is.
+fn digest(value: Option<&str>) -> Value {
+    value.map_or(
+        Value::Null,
+        |value| json!({"sha256": sha256(value), "bytes": value.len()}),
+    )
+}
+
+/// Whether a Cargo feature gates this getter off. The sweep then can't ask for it.
+fn gated_off(getter: &str) -> bool {
+    match getter {
+        "getTranslations" | "getTranslation" => !cfg!(feature = "translations"),
+        "getGeoJson" => !cfg!(feature = "geodata"),
+        "getFlag" => !cfg!(feature = "flags"),
+        "getDivisions" => !cfg!(feature = "divisions"),
+        "getTimezones" => !cfg!(feature = "timezones"),
+        "getLocales" => !cfg!(feature = "locales"),
+        _ => false,
+    }
+}
+
+/// Call one getter of the sweep by its PHP name and return what it gave, as JSON.
+fn call_getter(country: &Country, getter: &str) -> Value {
+    let int = |value: Option<i64>| value.map_or(Value::Null, |value| json!(value));
+    let boolean = |value: Option<bool>| value.map_or(Value::Null, Value::Bool);
+    match getter {
+        "getName" => text(country.name()),
+        "getOfficialName" => text(country.official_name()),
+        "getNativeName" => text(country.native_name(None)),
+        "getNativeOfficialName" => text(country.native_official_name(None)),
+        "getNativeNames" => map(country.native_names()),
+        "getDemonym" => text(country.demonym()),
+        "getCapital" => text(country.capital()),
+        "getIsoAlpha2" => text(country.iso_alpha2()),
+        "getIsoAlpha3" => text(country.iso_alpha3()),
+        "getIsoNumeric" => text(country.iso_numeric()),
+        "getCurrency" => map(country.currency(None)),
+        "getCurrencies" => map(country.currencies()),
+        "getTld" => text(country.tld()),
+        "getTlds" => list(country.tlds()),
+        "getAltSpellings" => list(country.alt_spellings()),
+        "getLanguage" => text(country.language(None)),
+        "getLanguages" => map(country.languages()),
+        #[cfg(feature = "translations")]
+        "getTranslations" => Value::Object(country.translations().into_iter().collect()),
+        #[cfg(feature = "translations")]
+        "getTranslation" => country.translation(None).map_or(Value::Null, Value::Object),
+        "getGeodata" => map(country.geodata()),
+        "getContinent" => text(country.continent()),
+        "usesPostalCode" => boolean(country.uses_postal_code()),
+        "getLatitude" => text(country.latitude()),
+        "getLongitude" => text(country.longitude()),
+        "getLatitudeDesc" => text(country.latitude_desc()),
+        "getLongitudeDesc" => text(country.longitude_desc()),
+        "getMaxLatitude" => text(country.max_latitude()),
+        "getMaxLongitude" => text(country.max_longitude()),
+        "getMinLatitude" => text(country.min_latitude()),
+        "getMinLongitude" => text(country.min_longitude()),
+        "getArea" => country.area().map_or(Value::Null, |area| json!(area)),
+        "getRegion" => text(country.region()),
+        "getSubregion" => text(country.subregion()),
+        "getWorldRegion" => text(country.world_region()),
+        "getRegionCode" => text(country.region_code()),
+        "getSubregionCode" => text(country.subregion_code()),
+        "isLandlocked" => boolean(country.is_landlocked()),
+        "getBorders" => list(country.borders()),
+        "isIndependent" => text(country.is_independent()),
+        "getCallingCode" => text(country.calling_code()),
+        "getCallingCodes" => list(country.calling_codes()),
+        "getNationalPrefix" => text(country.national_prefix()),
+        "getNationalNumberLength" => int(country.national_number_length()),
+        "getNationalNumberLengths" => list(country.national_number_lengths()),
+        "getNationalDestinationCodeLength" => int(country.national_destination_code_length()),
+        "getnationaldestinationcodelengths" => list(country.national_destination_code_lengths()),
+        "getInternationalPrefix" => text(country.international_prefix()),
+        "getExtra" => map(country.extra()),
+        "getGeonameid" => int(country.geonameid()),
+        "getEdgar" => text(country.edgar()),
+        "getItu" => text(country.itu()),
+        "getMarc" => text(country.marc()),
+        "getWmo" => text(country.wmo()),
+        "getDs" => text(country.ds()),
+        "getFifa" => text(country.fifa()),
+        "getFips" => text(country.fips()),
+        "getGaul" => int(country.gaul()),
+        "getIoc" => text(country.ioc()),
+        "getCowc" => text(country.cowc()),
+        "getCown" => int(country.cown()),
+        "getFao" => int(country.fao()),
+        "getImf" => int(country.imf()),
+        "getAr5" => text(country.ar5()),
+        "getAddressFormat" => text(country.address_format()),
+        "isEuMember" => boolean(country.is_eu_member()),
+        "getDataProtection" => text(country.data_protection()),
+        "getVatRates" => map(country.vat_rates()),
+        "getEmoji" => text(country.emoji()),
+        #[cfg(feature = "geodata")]
+        "getGeoJson" => digest(country.geojson()),
+        #[cfg(feature = "flags")]
+        "getFlag" => digest(country.flag()),
+        #[cfg(feature = "divisions")]
+        "getDivisions" => country.divisions().cloned().unwrap_or(Value::Null),
+        #[cfg(feature = "timezones")]
+        "getTimezones" => strings(country.timezones()),
+        #[cfg(feature = "locales")]
+        "getLocales" => strings(country.locales()),
+        other => panic!("the sweep asks for an unknown getter {other}"),
     }
 }
 
 #[test]
-fn country_getters_and_edge_cases_match_php() {
-    let fx = load_fixture("country_getters.json");
-    let samples = fx["samples"].as_object().unwrap();
+fn shortlist_longlist_and_country_files_match_php() {
+    for (name, list) in [
+        ("shortlist.jsonl", countries()),
+        ("longlist.jsonl", countries_long()),
+    ] {
+        let rows = cases(name);
+        let codes: Vec<&str> = rows.iter().map(|row| row["code"].as_str().unwrap()).collect();
+        let keys: Vec<&str> = list.keys().map(String::as_str).collect();
+        assert_eq!(keys, codes, "{name}: the order of the countries");
+        for row in &rows {
+            let code = row["code"].as_str().unwrap();
+            assert_same(&list[code], &row["attributes"], row["id"].as_str().unwrap());
+        }
+    }
 
-    for (code, row) in samples {
-        let c = country(code).unwrap();
+    // The code is upper case here: PHP lower-cases it before it opens the file.
+    for row in cases("country_file.jsonl") {
+        let id = row["id"].as_str().unwrap();
+        let raw = country_raw(row["code"].as_str().unwrap()).unwrap_or_else(|error| panic!("{id}: {error}"));
+        assert_same(&Value::Object(raw.into_iter().collect()), &row["attributes"], id);
+    }
+}
 
-        macro_rules! check_str {
-            ($php:expr, $rust:expr) => {
-                if row[$php]["ok"].as_bool().unwrap() {
-                    let exp = row[$php]["value"].as_str();
-                    assert_eq!($rust, exp, "{code}::{}", $php);
-                }
-            };
-        }
+#[test]
+fn loader_errors_currencies_and_helpers_match_php() {
+    let rows = &fixture("loader.json")["cases"];
 
-        check_str!("getName", c.name());
-        check_str!("getOfficialName", c.official_name());
-        check_str!("getNativeName", c.native_name(None));
-        check_str!("getNativeOfficialName", c.native_official_name(None));
-        check_str!("getDemonym", c.demonym());
-        check_str!("getCapital", c.capital());
-        check_str!("getIsoAlpha2", c.iso_alpha2());
-        check_str!("getIsoAlpha3", c.iso_alpha3());
-        check_str!("getIsoNumeric", c.iso_numeric());
-        check_str!("getTld", c.tld());
-        check_str!("getLanguage", c.language(None));
-        check_str!("getContinent", c.continent());
-        check_str!("getLatitude", c.latitude());
-        check_str!("getLongitude", c.longitude());
-        check_str!("getLatitudeDesc", c.latitude_desc());
-        check_str!("getLongitudeDesc", c.longitude_desc());
-        check_str!("getMaxLatitude", c.max_latitude());
-        check_str!("getMaxLongitude", c.max_longitude());
-        check_str!("getMinLatitude", c.min_latitude());
-        check_str!("getMinLongitude", c.min_longitude());
-        check_str!("getRegion", c.region());
-        check_str!("getSubregion", c.subregion());
-        check_str!("getWorldRegion", c.world_region());
-        check_str!("getRegionCode", c.region_code());
-        check_str!("getSubregionCode", c.subregion_code());
-        check_str!("isIndependent", c.is_independent());
-        check_str!("getCallingCode", c.calling_code());
-        check_str!("getNationalPrefix", c.national_prefix());
-        check_str!("getInternationalPrefix", c.international_prefix());
-        check_str!("getEdgar", c.edgar());
-        check_str!("getItu", c.itu());
-        check_str!("getMarc", c.marc());
-        check_str!("getWmo", c.wmo());
-        check_str!("getDs", c.ds());
-        check_str!("getFifa", c.fifa());
-        check_str!("getFips", c.fips());
-        check_str!("getIoc", c.ioc());
-        check_str!("getCowc", c.cowc());
-        check_str!("getAr5", c.ar5());
-        check_str!("getAddressFormat", c.address_format());
-        check_str!("getDataProtection", c.data_protection());
-        check_str!("getEmoji", c.emoji());
-
-        if row["usesPostalCode"]["ok"].as_bool().unwrap() {
-            assert_eq!(c.uses_postal_code(), row["usesPostalCode"]["value"].as_bool());
-        }
-        if row["isLandlocked"]["ok"].as_bool().unwrap() {
-            assert_eq!(c.is_landlocked(), row["isLandlocked"]["value"].as_bool());
-        }
-        if row["isEuMember"]["ok"].as_bool().unwrap() {
-            assert_eq!(c.is_eu_member(), row["isEuMember"]["value"].as_bool());
-        }
-        if row["getArea"]["ok"].as_bool().unwrap() {
-            assert_eq!(c.area(), row["getArea"]["value"].as_f64(), "{code}::getArea");
-        }
-        if row["getGeonameid"]["ok"].as_bool().unwrap() {
-            assert_eq!(c.geonameid(), row["getGeonameid"]["value"].as_i64());
-        }
-        if row["getGaul"]["ok"].as_bool().unwrap() {
-            assert_eq!(c.gaul(), row["getGaul"]["value"].as_i64());
-        }
-        if row["getCown"]["ok"].as_bool().unwrap() {
-            assert_eq!(c.cown(), row["getCown"]["value"].as_i64());
-        }
-        if row["getFao"]["ok"].as_bool().unwrap() {
-            assert_eq!(c.fao(), row["getFao"]["value"].as_i64());
-        }
-        if row["getImf"]["ok"].as_bool().unwrap() {
-            assert_eq!(c.imf(), row["getImf"]["value"].as_i64());
-        }
-
-        // Flag SHA-256 byte-for-byte parity
-        let flag = c.flag();
-        assert_eq!(flag.is_some(), row["getFlag_meta"]["present"].as_bool().unwrap());
-        if let Some(svg) = flag {
-            let hash = format!("{:x}", Sha256::digest(svg.as_bytes()));
-            assert_eq!(Some(hash.as_str()), row["getFlag_meta"]["sha256"].as_str());
-        }
-
-        // GeoJSON SHA-256 byte-for-byte parity
-        let geojson = c.geojson();
+    for (id, code) in [
+        ("country-unknown-xx", "xx"),
+        ("country-empty-code", ""),
+        ("country-alpha3-code", "usa"),
+    ] {
+        let expected = case(rows, id)["value"].as_object().unwrap();
         assert_eq!(
-            geojson.is_some(),
-            row["getGeoJson_meta"]["present"].as_bool().unwrap()
+            expected["error"], "Rinvex\\Country\\CountryLoaderException",
+            "{id}"
         );
-        if let Some(gj) = geojson {
-            let hash = format!("{:x}", Sha256::digest(gj.as_bytes()));
-            assert_eq!(Some(hash.as_str()), row["getGeoJson_meta"]["sha256"].as_str());
+        for error in [country(code).unwrap_err(), country_raw(code).unwrap_err()] {
+            assert!(
+                matches!(error, CountryError::InvalidCountry { .. }),
+                "{id}: {error:?}"
+            );
+            assert_eq!(error.to_string(), expected["message"].as_str().unwrap(), "{id}");
         }
+    }
 
-        // Divisions presence & count
-        let divs = c.divisions();
+    // PHP builds a file path from the code, so these read other files. The port looks codes up.
+    for (id, code) in [
+        ("country-traversal-same-record", "./nl"),
+        ("country-traversal-translations-raw", "../translations/eg"),
+        ("country-traversal-translations-hydrated", "../translations/eg"),
+        ("country-traversal-outside-package", "../../../../package"),
+    ] {
+        let expected = &case(rows, id)["value"];
+        assert!(country_raw(code).is_err(), "{id}: PHP gave {expected}");
+        assert!(country(code).is_err(), "{id}: PHP gave {expected}");
+    }
+    assert!(case(rows, "country-uppercase-code")["value"].as_bool().unwrap());
+    assert!(deep_equal(
+        &json!(country_raw("EG").unwrap()),
+        &json!(country_raw("eg").unwrap())
+    ));
+
+    let short = case(rows, "currency-loader-shortlist")["value"]
+        .as_object()
+        .unwrap()
+        .clone();
+    assert_eq!(*currencies(), short.keys().cloned().collect::<BTreeSet<_>>());
+    for (code, value) in &short {
+        assert_eq!(value, code);
+    }
+    let long = case(rows, "currency-loader-longlist")["value"].clone();
+    assert_same(&json!(currencies_long()), &long, "currency-loader-longlist");
+
+    // In PHP the helpers and the loaders are one implementation. In the port they are too: the
+    // same functions serve both, so these cases only confirm what PHP observed.
+    for id in [
+        "currency-loader-default-argument-is-shortlist",
+        "helper-country",
+        "helper-countries",
+        "helper-currencies",
+    ] {
         assert_eq!(
-            divs.is_some(),
-            row["getDivisions_meta"]["present"].as_bool().unwrap()
+            case(rows, id)["value"],
+            json!(true),
+            "{id}: PHP disagrees with itself"
+        );
+    }
+}
+
+#[test]
+fn where_matches_php() {
+    for row in fixture("where.json")["cases"].as_array().into_iter().flatten() {
+        let id = row["id"].as_str().unwrap();
+        let spec = &row["value"];
+        let Some(args) = spec["args"].as_array() else {
+            continue;
+        };
+        let run = |key: WhereKey<'_>| {
+            if args.len() == 2 {
+                where_eq(key, args[1].clone())
+            } else {
+                where_countries(key, WhereOp::from(args[1].as_str().unwrap()), args[2].clone())
+            }
+        };
+        let result = match &args[0] {
+            Value::Null => run(WhereKey::All),
+            Value::String(key) => run(WhereKey::Dot(key)),
+            Value::Array(segments) => {
+                let owned: Vec<String> = segments
+                    .iter()
+                    .map(|segment| segment.as_str().unwrap().to_owned())
+                    .collect();
+                let segments: Vec<&str> = owned.iter().map(String::as_str).collect();
+                run(WhereKey::Segments(&segments))
+            }
+            other => panic!("{id}: unexpected key {other}"),
+        };
+        let codes: Vec<&str> = result.keys().copied().collect();
+        let expected: Vec<&str> = spec["codes"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .map(|code| code.as_str().unwrap())
+            .collect();
+        assert_eq!(codes, expected, "{id}");
+        if let Some(flag) = spec.get("includes-nl-whose-own-file-says-9") {
+            assert!(flag.as_bool().unwrap(), "{id}");
+            // The match is the long list's own record, not a copy of the country's.
+            assert!(std::ptr::eq(result["nl"], &countries_long()["nl"]), "{id}");
+        }
+    }
+}
+
+#[test]
+fn every_getter_matches_php_on_every_country() {
+    let long_hydrated = countries_long_hydrated().unwrap();
+    let short_hydrated = countries_hydrated().unwrap();
+    assert_eq!(long_hydrated.len(), 250);
+    assert_eq!(short_hydrated.len(), 250);
+    /// Where the instance of a sweep comes from.
+    #[derive(Clone, Copy)]
+    enum From {
+        OwnRecord,
+        Longlist,
+        Shortlist,
+    }
+
+    for (name, from) in [
+        ("getters_country.jsonl", From::OwnRecord),
+        ("getters_longlist.jsonl", From::Longlist),
+        ("getters_shortlist.jsonl", From::Shortlist),
+    ] {
+        for row in cases(name) {
+            let id = row["id"].as_str().unwrap();
+            let code = row["code"].as_str().unwrap();
+            let country = match from {
+                From::OwnRecord => country(code).unwrap(),
+                From::Longlist => long_hydrated[code].clone(),
+                From::Shortlist => short_hydrated[code].clone(),
+            };
+            for (getter, expected) in row["getters"].as_object().unwrap() {
+                let label = format!("{id} {getter}");
+                if gated_off(getter) {
+                    continue;
+                }
+                let actual = call_getter(&country, getter);
+                if matches!(getter.as_str(), "getFlag" | "getGeoJson") {
+                    // Whole files: the sweep holds their digest.
+                    assert_eq!(actual["sha256"], expected["sha256"], "{label}");
+                    assert_eq!(actual["bytes"], expected["bytes"], "{label}");
+                } else if getter == "getDataProtection" && expected["value"] == Value::Bool(false) {
+                    // The one deliberate difference in value: the Maldives' own record holds
+                    // `false`, which PHP's untyped getter returns as it is.
+                    assert!(actual.is_null(), "{label}: PHP returned false");
+                } else if expected["ok"].as_bool().unwrap() {
+                    assert_same(&actual, &expected["value"], &label);
+                } else {
+                    // PHP threw a TypeError on this record. The port repairs it as documented.
+                    let repair = match getter.as_str() {
+                        // A fractional area: the number itself.
+                        "getArea" => country.get("geo.area").cloned().unwrap_or(Value::Null),
+                        // The short list's shape: the flat attribute is the calling code.
+                        "getCallingCode" => match country.get("calling_code") {
+                            Some(Value::String(code)) if !code.is_empty() && code != "0" => {
+                                Value::String(code.clone())
+                            }
+                            _ => Value::Null,
+                        },
+                        _ => Value::Null,
+                    };
+                    assert_same(
+                        &actual,
+                        &repair,
+                        &format!("{label}: PHP threw {}", expected["error"]),
+                    );
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn construction_matches_php() {
+    for row in fixture("country.json")["construct"]
+        .as_array()
+        .into_iter()
+        .flatten()
+    {
+        let id = row["id"].as_str().unwrap();
+        let result = Country::new(attributes(&row["attributes"]));
+        if row["result"]["ok"].as_bool().unwrap() {
+            assert!(result.is_ok(), "{id}");
+        } else {
+            // A missing attribute gives PHP's Exception and a mistyped one a TypeError. Both are
+            // the port's typed error.
+            assert_eq!(
+                result,
+                Err(CountryError::MissingMandatoryAttributes),
+                "{id}: PHP threw {}",
+                row["result"]["error"]
+            );
+        }
+    }
+}
+
+#[test]
+fn attribute_access_matches_php() {
+    let rows = &fixture("country.json")["attributes"];
+    let value_of = |id: &str| case(rows, id)["value"].clone();
+
+    let egypt = country("eg").unwrap();
+    let expected = &cases("country_file.jsonl")
+        .into_iter()
+        .find(|row| row["code"] == "EG")
+        .unwrap()["attributes"];
+    assert_eq!(value_of("country-get-null-returns-all-attributes"), json!(true));
+    assert_eq!(value_of("country-get-attributes"), json!(true));
+    let egypt_attributes = json!(egypt.attributes());
+    assert_same(&egypt_attributes, expected, "the attributes of Egypt");
+    assert_eq!(
+        egypt.attributes().keys().collect::<Vec<_>>(),
+        expected.as_object().unwrap().keys().collect::<Vec<_>>(),
+        "the order of the attributes"
+    );
+
+    let mut subject = egypt.clone();
+    for row in rows.as_array().into_iter().flatten() {
+        let id = row["id"].as_str().unwrap();
+        let Some(key) = id.strip_prefix("country-get:") else {
+            continue;
+        };
+        let expected = &row["value"];
+        assert_same(subject.get(key).unwrap_or(&Value::Null), &expected["value"], id);
+        assert_eq!(
+            subject.get_or(key, &json!("DEFAULT")),
+            &expected["with-default"],
+            "{id} with a default"
         );
     }
 
-    // Edge cases
-    let edges = &fx["edge_cases"];
-    let mut partial = IndexMap::new();
-    partial.insert("name".to_owned(), serde_json::json!({"common": "Test"}));
-    assert!(matches!(
-        Country::new(partial),
-        Err(CountryError::MissingMandatoryAttributes)
-    ));
+    // The `set` cases follow each other on one instance, as they do in PHP.
+    subject.set("a.b", "literal_dotted");
+    subject.set("null_key", Value::Null);
+    subject.set("capital", "New Capital");
+    let value = value_of("country-set-literal-dotted-key");
+    assert_eq!(subject.get("a.b"), Some(&value[0]));
+    assert_eq!(
+        subject.attributes().contains_key("a.b"),
+        value[1].as_bool().unwrap()
+    );
 
+    let value = value_of("country-set-null-then-get-uses-default");
+    assert!(value[0].is_null());
+    assert_eq!(subject.get("null_key"), None);
+    assert_eq!(subject.get_or("null_key", &json!("DEFAULT")), &value[1]);
+
+    let value = value_of("country-set-overwrites-and-getters-follow");
+    assert_eq!(subject.get("capital"), Some(&value[0]));
+    assert_eq!(subject.capital(), value[1].as_str());
+
+    assert_eq!(value_of("country-set-returns-the-same-instance"), json!(true));
+    assert!(std::ptr::eq(subject.set("k", 1), &subject));
+
+    let value = value_of("country-set-attributes-replaces-without-validation");
+    subject.set_attributes(attributes(&json!({"foo": "bar"})));
+    assert_same(&json!(subject.attributes()), &value[0], "set-attributes");
+    assert_eq!(subject.get("foo"), Some(&value[1]));
+    assert_eq!(subject.get("capital"), None);
+    assert_eq!(subject.capital(), None);
+}
+
+#[test]
+fn lookups_by_code_match_php() {
     let eg = country("eg").unwrap();
     let ch = country("ch").unwrap();
-    let mut custom = eg.clone();
-    custom.set("a.b", "literal_dotted");
-    custom.set("null_key", Value::Null);
-    assert_eq!(
-        custom.get_or(Some("a.b"), Value::Null),
-        edges["get_literal_dotted_wins"]
-    );
-    assert_eq!(
-        custom.get_or(Some("null_key"), Value::String("fallback".to_owned())),
-        edges["get_literal_null_uses_default"]
-    );
-    assert_eq!(
-        eg.get_or(Some("extra.eu_member"), Value::String("fallback".to_owned())),
-        edges["get_nested_null_survives"]
-    );
-    assert_eq!(
-        eg.get_or(Some("does.not.exist"), Value::String("fallback".to_owned())),
-        edges["get_missing_uses_default"]
-    );
+    let us = country("us").unwrap();
+    let aq = country("aq").unwrap();
+    let shortlist = countries_hydrated().unwrap();
+    let short = &shortlist["eg"];
 
-    assert_eq!(
-        ch.native_name(Some("deu")),
-        edges["native_name_specific_lang"]["ch_deu"].as_str()
-    );
-    assert_eq!(
-        ch.native_name(Some("DEU")),
-        edges["native_name_specific_lang"]["ch_DEU_upper"].as_str()
-    );
-    assert_eq!(
-        ch.native_name(Some("zzz")),
-        edges["native_name_specific_lang"]["ch_missing_fallback"].as_str()
-    );
-
-    assert_eq!(
-        ch.language(Some("fra")),
-        edges["language_specific"]["ch_fra"].as_str()
-    );
-    assert_eq!(
-        ch.language(Some("FRA")),
-        edges["language_specific"]["ch_FRA_upper"].as_str()
-    );
-    assert_eq!(
-        ch.language(Some("zzz")),
-        edges["language_specific"]["ch_missing_fallback"].as_str()
-    );
-
-    assert_eq!(
-        eg.currency(Some("egp")),
-        Some(&edges["currency_specific"]["eg_egp_lower"])
-    );
-    assert_eq!(
-        eg.currency(Some("zzz")),
-        Some(&edges["currency_specific"]["eg_missing_fallback"])
-    );
-
-    // Translations
-    let eg_trans = eg.translations();
-    assert_eq!(
-        eg_trans.len(),
-        edges["translations_eg"]["keys_count"].as_u64().unwrap() as usize
-    );
-    assert_eq!(
-        eg.translation(Some("eng")),
-        Some(edges["translations_eg"]["eng"].clone())
-    );
-    assert_eq!(
-        eg.translation(Some("ENG")),
-        Some(edges["translations_eg"]["ENG_case_sensitive_fallback"].clone())
-    );
-    assert_eq!(
-        eg.translation(None),
-        Some(edges["translations_eg"]["null_fallback"].clone())
-    );
-
-    // Divisions
-    assert_eq!(eg.division("C"), Some(&edges["divisions_eg"]["C"]));
-    assert_eq!(eg.division("c"), None);
-    assert_eq!(eg.division("NOPE"), None);
-    let is_c = country("is").unwrap();
-    assert_eq!(is_c.division("0"), Some(&edges["divisions_is_list"]["0"]));
+    for row in fixture("country.json")["by_code"]
+        .as_array()
+        .into_iter()
+        .flatten()
+    {
+        let id = row["id"].as_str().unwrap();
+        let expected = &row["result"];
+        let actual = match id {
+            "country-native-name-eg-ara" => text(eg.native_name(Some("ara"))),
+            "country-native-name-eg-upper" => text(eg.native_name(Some("ARA"))),
+            "country-native-name-ch-deu" => text(ch.native_name(Some("deu"))),
+            "country-native-name-ch-upper" => text(ch.native_name(Some("DEU"))),
+            "country-native-name-ch-unknown-falls-back-to-first" => text(ch.native_name(Some("zzz"))),
+            "country-native-name-ch-none" => text(ch.native_name(None)),
+            "country-native-name-shortlist-shape" => json!([
+                text(short.native_name(None)),
+                text(short.native_name(Some("deu")))
+            ]),
+            "country-native-official-name-ch-fra" => text(ch.native_official_name(Some("fra"))),
+            "country-native-official-name-ch-upper" => text(ch.native_official_name(Some("FRA"))),
+            "country-native-official-name-ch-unknown" => text(ch.native_official_name(Some("zzz"))),
+            "country-native-official-name-shortlist-shape" => text(short.native_official_name(None)),
+            "country-language-ch-fra" => text(ch.language(Some("fra"))),
+            "country-language-ch-upper" => text(ch.language(Some("FRA"))),
+            "country-language-ch-unknown-falls-back-to-first" => text(ch.language(Some("zzz"))),
+            "country-language-us-upper" => text(us.language(Some("ENG"))),
+            "country-language-aq-has-none" => {
+                json!([text(aq.language(None)), text(aq.language(Some("eng")))])
+            }
+            "country-language-shortlist-shape" => text(short.language(None)),
+            "country-currency-eg-lower" => map(eg.currency(Some("egp"))),
+            "country-currency-eg-upper" => map(eg.currency(Some("EGP"))),
+            "country-currency-eg-unknown-falls-back-to-first" => map(eg.currency(Some("zzz"))),
+            "country-currency-aq-has-none" => json!([map(aq.currency(None)), map(aq.currency(Some("ZZZ")))]),
+            // PHP throws a TypeError on the short list's shape, where the currency is a code.
+            "country-currency-shortlist-shape" => map(short.currency(None)),
+            // It throws for the calling code too. The port returns the code itself.
+            "country-calling-code-shortlist-shape" => {
+                json!([text(short.calling_code()), text(shortlist["aq"].calling_code())])
+            }
+            other => panic!("no lookup for {other}"),
+        };
+        if expected["ok"].as_bool().unwrap() {
+            assert_same(&actual, &expected["value"], id);
+        } else if id == "country-calling-code-shortlist-shape" {
+            assert_eq!(
+                actual,
+                json!(["20", Value::Null]),
+                "{id}: PHP threw {}",
+                expected["error"]
+            );
+        } else {
+            assert!(
+                actual.is_null(),
+                "{id}: PHP threw {}, the port gave {actual}",
+                expected["error"]
+            );
+        }
+    }
 }
 
 #[test]
-fn timezones_and_locales_match_php_oracle_for_all_250_countries() {
-    let fx = load_fixture("timezones_locales.json");
-    let tz_map = fx["timezones"].as_object().unwrap();
-    let loc_map = fx["locales"].as_object().unwrap();
+#[cfg(feature = "translations")]
+fn translations_match_php() {
+    for row in fixture("country.json")["translations"]
+        .as_array()
+        .into_iter()
+        .flatten()
+    {
+        let id = row["id"].as_str().unwrap();
+        let code = id.strip_prefix("country-translations-").unwrap();
+        let country = country(code).unwrap();
+        assert_same(&json!(country.translations()), &row["all"], id);
+        for (name, language) in [
+            ("eng", Some("eng")),
+            ("ENG", Some("ENG")),
+            ("none", None),
+            ("unknown", Some("zzz")),
+        ] {
+            let translation = country.translation(language).map_or(Value::Null, Value::Object);
+            assert_same(&translation, &row[name], &format!("{id}: {name}"));
+        }
+    }
+}
 
-    for (code, expected_tz) in tz_map {
-        let c = country(code).unwrap();
-        let actual_tz: Vec<Value> = c
-            .timezones()
-            .unwrap()
-            .iter()
-            .map(|s| Value::String(s.clone()))
+#[test]
+#[cfg(feature = "divisions")]
+fn divisions_match_php() {
+    for row in fixture("country.json")["divisions"]
+        .as_array()
+        .into_iter()
+        .flatten()
+    {
+        let id = row["id"].as_str().unwrap();
+        let code = id.strip_prefix("country-divisions-").unwrap();
+        let country = country(code).unwrap();
+        let divisions = country
+            .divisions()
+            .unwrap_or_else(|| panic!("{id}: no divisions"));
+        let entries: Vec<(String, &Value)> = match divisions {
+            Value::Object(map) => map.iter().map(|(key, value)| (key.clone(), value)).collect(),
+            // Iceland and Panama hold a list, which PHP keys with ints.
+            Value::Array(items) => items
+                .iter()
+                .enumerate()
+                .map(|(index, value)| (index.to_string(), value))
+                .collect(),
+            other => panic!("{id}: {other}"),
+        };
+        let key_text = |key: &Value| match key {
+            Value::String(key) => key.clone(),
+            Value::Number(index) => index.to_string(),
+            other => panic!("{id}: unexpected key {other}"),
+        };
+        let keys: Vec<String> = row["keys"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .map(key_text)
             .collect();
-        assert_eq!(&Value::Array(actual_tz), expected_tz, "timezones({code})");
+        assert_eq!(
+            entries.iter().map(|(key, _)| key.clone()).collect::<Vec<_>>(),
+            keys,
+            "{id}: the keys"
+        );
 
-        let actual_loc: Vec<Value> = c
-            .locales()
-            .unwrap()
+        let unnamed: Vec<&str> = entries
             .iter()
-            .map(|s| Value::String(s.clone()))
+            .filter(|(_, division)| division.get("name") == Some(&Value::Null))
+            .map(|(key, _)| key.as_str())
             .collect();
-        assert_eq!(&Value::Array(actual_loc), &loc_map[code], "locales({code})");
+        let expected: Vec<&str> = row["null-name-keys"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .map(|key| key.as_str().unwrap())
+            .collect();
+        assert_eq!(unnamed, expected, "{id}: divisions without a name");
+
+        assert_same(entries[0].1, &row["first"], id);
+        assert_same(
+            &country.division("0").cloned().unwrap_or(Value::Null),
+            &row["index-0"],
+            id,
+        );
+        assert_same(
+            &country.division("NOPE").cloned().unwrap_or(Value::Null),
+            &row["missing"],
+            id,
+        );
+        let lowercase = country
+            .division(&keys[0].to_lowercase())
+            .cloned()
+            .unwrap_or(Value::Null);
+        assert_same(&lowercase, &row["lowercase-first-key"], id);
+    }
+}
+
+#[test]
+fn runtime_lists_and_assets_match_php() {
+    for row in fixture("country.json")["runtime_lists"]
+        .as_array()
+        .into_iter()
+        .flatten()
+    {
+        let id = row["id"].as_str().unwrap();
+        let mut country = country("eg").unwrap();
+        country.set("iso_3166_1_alpha2", row["code"].as_str().unwrap());
+        let _ = id;
+
+        #[cfg(feature = "timezones")]
+        {
+            let expected = &row["timezones"];
+            match (expected["ok"].as_bool().unwrap(), expected["value"].is_null()) {
+                (true, false) => assert_same(&strings(country.timezones()), &expected["value"], id),
+                // PHP returns null for an empty code.
+                (true, true) => assert!(country.timezones().is_none(), "{id}"),
+                // PHP throws a ValueError for another length. The port gives an empty list.
+                (false, _) => assert_eq!(
+                    country.timezones(),
+                    Some(&[][..]),
+                    "{id}: PHP threw {}",
+                    expected["error"]
+                ),
+            }
+        }
+        #[cfg(feature = "locales")]
+        {
+            let expected = &row["locales"];
+            match (expected["ok"].as_bool().unwrap(), expected["value"].is_null()) {
+                (true, false) => assert_same(&strings(country.locales()), &expected["value"], id),
+                (true, true) => assert!(country.locales().is_none(), "{id}"),
+                (false, _) => panic!("{id}: the locale list can't fail"),
+            }
+        }
+
+        // These rows hold a digest itself, not the digest object of the sweep.
+        #[cfg(any(feature = "flags", feature = "geodata"))]
+        let digest_text =
+            |value: Option<&str>| value.map_or(Value::Null, |value| Value::String(sha256(value)));
+        #[cfg(feature = "flags")]
+        assert_eq!(digest_text(country.flag()), row["flag"], "{id}: flag");
+        #[cfg(feature = "geodata")]
+        assert_eq!(digest_text(country.geojson()), row["geojson"], "{id}: outline");
+        #[cfg(feature = "divisions")]
+        {
+            let divisions = country.divisions().map(|divisions| match divisions {
+                Value::Object(map) => map.len(),
+                Value::Array(items) => items.len(),
+                _ => 0,
+            });
+            assert_eq!(
+                divisions.map(|count| json!(count)).unwrap_or(Value::Null),
+                row["divisions"],
+                "{id}: divisions"
+            );
+        }
     }
 }
 
 #[test]
 fn validation_predicates_match_php() {
-    let fx = load_fixture("validation.json");
-    for case in fx["country"].as_array().unwrap() {
-        if let Some(s) = case["value"].as_str() {
-            assert_eq!(
-                is_valid_country(s),
-                case["valid"].as_bool().unwrap(),
-                "country rule `{}`",
-                case["id"]
-            );
+    let validation = fixture("validation.json");
+    for (rule, predicate, length) in [
+        ("country", is_valid_country as fn(&str) -> bool, 2),
+        ("currency", is_valid_currency as fn(&str) -> bool, 3),
+    ] {
+        for row in validation["rules"][rule].as_array().into_iter().flatten() {
+            let Some(value) = row["value"].as_str() else {
+                continue;
+            };
+            // Laravel skips a blank value, so PHP passes it without asking the rule. The rule
+            // itself counts characters, and a blank value never has enough of them.
+            let expected = row["passes"].as_bool().unwrap() && value.chars().count() == length;
+            assert_eq!(predicate(value), expected, "{}", row["id"].as_str().unwrap());
         }
     }
-    for case in fx["currency"].as_array().unwrap() {
-        if let Some(s) = case["value"].as_str() {
-            assert_eq!(
-                is_valid_currency(s),
-                case["valid"].as_bool().unwrap(),
-                "currency rule `{}`",
-                case["id"]
-            );
-        }
+    let registered = &validation["provider"][0]["value"];
+    assert_eq!(registered["country"], json!(true));
+    assert_eq!(registered["currency"], json!(true));
+}
+
+#[test]
+fn every_public_method_of_the_package_has_a_row_in_the_coverage_matrix() {
+    let inventory = fixture("inventory.json");
+    let matrix = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/../../parity.toml")).unwrap();
+    for method in inventory["methods"].as_array().unwrap() {
+        // `Rinvex\Country\Country::getName` ends in the short name the matrix quotes.
+        let name = method["method"].as_str().unwrap().rsplit('\\').next().unwrap();
+        assert!(
+            matrix.contains(&format!("{name}(")),
+            "{name} has no row in parity.toml"
+        );
     }
+    for helper in inventory["helpers"].as_array().unwrap() {
+        // The matrix quotes a helper as, for instance, `country($code, $hydrate = true)`.
+        let helper = format!("`{}(", helper.as_str().unwrap());
+        assert!(
+            matrix.contains(&helper),
+            "helper {helper} has no row in parity.toml"
+        );
+    }
+
+    // The count parity.toml promises is the number of cases the fixtures hold.
+    let declared = matrix
+        .lines()
+        .find_map(|line| line.trim().strip_prefix("count = "))
+        .and_then(|count| count.parse::<u64>().ok())
+        .unwrap();
+    assert_eq!(
+        declared,
+        fixture("manifest.json")["cases"].as_u64().unwrap(),
+        "[fixtures] count"
+    );
 }
