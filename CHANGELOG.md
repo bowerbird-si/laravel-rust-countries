@@ -8,8 +8,14 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ### Added
 
-- Initial Rust port of `rinvex/countries` v9.1.0 (`laravel-rust-countries-core` and `laravel-rust-countries`).
-- Embedded gzip-compressed datasets (250 countries, 156 currencies, divisions, SVG flags, GeoJSON, translations, timezones, locales) with optional Cargo feature flags.
-- PHP-compatible `where_countries` / `where_eq` dot-notation and wildcard filtering.
-- `CountryRule`, `CurrencyRule`, and `CountryServiceProvider` for Laravel for Rust 0.2.
-- Normative PHP 8.5 conformance fixtures and full parity test suite.
+- `laravel-rust-countries-core`, a port of `rinvex/countries` v9.1.0 with the data embedded at compile
+  time: lookup by ISO 3166-1 alpha-2 code, the short and the long list of all 250 countries, `where`
+  filters with PHP's dot paths and comparison rules, the currency lists, and an accessor for every
+  attribute of a country.
+- Flags, outlines (GeoJSON), administrative divisions, translations, time zones and locales, each behind
+  a Cargo feature that is on by default.
+- `laravel-rust-countries`, which adds the `country` and `currency` validation rules of the PHP package
+  to Laravel for Rust, as `CountryRule` and `CurrencyRule`.
+- Conformance fixtures that the PHP package and Laravel's validator generate, and tests that compare
+  the port with them: every getter of every country, 56 `where` cases, and PHP's comparison operators on
+  3,844 pairs of values.
