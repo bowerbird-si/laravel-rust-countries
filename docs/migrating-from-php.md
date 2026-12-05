@@ -1,48 +1,97 @@
 # Migrating from PHP
 
-This page lists each rinvex/countries call and its Rust equivalent, for code moving from PHP to Laravel for Rust.
+This page maps each rinvex/countries call to its Rust equivalent, for code that moves from PHP and Laravel to Laravel for Rust.
 
-Import what you use from the crate root: `use laravel_rust_countries::{country, countries, WhereOp, …};`.
+Import what you use from the crate root:
 
-## Loading countries
+```rust
+use laravel_rust_countries::{CountryError, WhereOp, countries, country, currencies, where_countries};
+```
+
+PHP's helper functions and its static loader methods map to the same Rust functions. Where PHP takes a
+boolean argument, Rust has a function per combination:
+
+```php
+$egypt = country('eg');
+$capital = $egypt->getCapital();
+$eu = \Rinvex\Country\CountryLoader::where('extra.eu_member', '===', true);
+```
+
+```rust
+use laravel_rust_countries::{CountryError, WhereOp, country, where_countries};
+
+fn main() -> Result<(), CountryError> {
+    let egypt = country("eg")?;
+    let capital = egypt.capital();
+    let eu = where_countries("extra.eu_member", WhereOp::StrictEq, true);
+
+    assert_eq!(capital, Some("Cairo"));
+    assert_eq!(eu.len(), 27);
+    Ok(())
+}
+```
+
+## Loaders
 
 | PHP | Rust |
 | --- | --- |
-| `country('eg')`, `CountryLoader::country('eg')` | `country("eg")?` |
-| `country('eg', false)` | `country_raw("eg")?` |
-| `countries()` | `countries()` |
+| `country('eg')`, `CountryLoader::country('eg')` | `country("eg")?`, a `Country` |
+| `country('eg', false)`, `CountryLoader::country('eg', false)` | `country_raw("eg")?`, the attributes as a map |
+| `countries()`, `CountryLoader::countries()` | `countries()` |
 | `countries(true)` | `countries_long()` |
 | `countries(false, true)` | `countries_hydrated()?` |
 | `countries(true, true)` | `countries_long_hydrated()?` |
 | `CountryLoader::where('geo.region', 'Africa')` | `where_eq("geo.region", "Africa")` |
-| `CountryLoader::where('geo.area', '>', 1000000)` | `where_countries("geo.area", ">", 1_000_000)` or `WhereOp::Gt` |
+| `CountryLoader::where('geo.area', '>', 1000000)` | `where_countries("geo.area", ">", 1_000_000)`, or `WhereOp::Gt` |
 | `CountryLoader::where('extra.eu_member', '===', true)` | `where_countries("extra.eu_member", WhereOp::StrictEq, true)` |
-| `currencies()`, `CurrencyLoader::currencies()` | `currencies()` |
-| `currencies(true)` | `currencies_long()` |
-| `CountryLoaderException` | `CountryError::InvalidCountry` |
+| `currencies()`, `CurrencyLoader::currencies()` | `currencies()`, a sorted set of codes |
+| `currencies(true)`, `CurrencyLoader::currencies(true)` | `currencies_long()`, a sorted map of code to details |
 | `new Country($attributes)` | `Country::new(attributes)?` |
+| `CountryLoaderException` | `CountryError::InvalidCountry` |
+| `Exception('Missing mandatory country attributes!')` | `CountryError::MissingMandatoryAttributes` |
+
+What the lists return:
+
+| PHP returns | Rust returns |
+| --- | --- |
+| An array of countries keyed by lower-case code | `&'static IndexMap<String, serde_json::Value>`, or `IndexMap<String, Country>` when hydrated |
+| `where()`: an array of country arrays | `IndexMap<&'static str, &'static serde_json::Value>`, in the long list's order |
+| `currencies()`: an array whose keys and values are the codes | `&'static BTreeSet<String>` |
+| `currencies(true)`: an array of code to details | `&'static BTreeMap<String, serde_json::Value>` |
+
+The error messages are PHP's, word for word.
 
 ## Validation
 
 | PHP | Rust |
 | --- | --- |
-| `'country' => 'country'` | `Rule::from(CountryRule::new())` |
-| `'currency' => 'currency'` | `Rule::from(CurrencyRule::new())` |
-| `validation.invalid_country` translation | `INVALID_COUNTRY_MESSAGE`, or `CountryRule::new().message("…")` |
-| `validation.invalid_currency` translation | `INVALID_CURRENCY_MESSAGE`, or `CurrencyRule::new().message("…")` |
-| `CountryServiceProvider` | `CountryServiceProvider::new()` |
+| `'country' => 'country'` in a rules array | `#[validate(CountryRule)]` on a field, or `Rule::from(CountryRule::new())` |
+| `'currency' => 'currency'` | `#[validate(CurrencyRule)]`, or `Rule::from(CurrencyRule::new())` |
+| the `validation.invalid_country` translation line | `INVALID_COUNTRY_MESSAGE`, or `CountryRule::new().message("…")` |
+| the `validation.invalid_currency` translation line | `INVALID_CURRENCY_MESSAGE`, or `CurrencyRule::new().message("…")` |
+| `CountryServiceProvider` | nothing to register |
 
-## Country getters
+[Getting started](getting-started.md#validate-country-and-currency-codes) shows both forms.
 
-Getters drop `get` and use snake case. They return `Option`: `None` where PHP returns `null`, and also
-where PHP would throw a `TypeError` (see [the differences](#differences)).
+## Country methods
+
+Getters drop the `get` prefix and use snake case. Every getter returns an `Option`: `None` where PHP
+returns `null`, and where PHP would throw a `TypeError` on the data (see [Differences](#differences)).
+Strings are `Option<&str>`, booleans `Option<bool>`, whole numbers `Option<i64>`; lists are
+`Option<&[serde_json::Value]>` and maps `Option<&serde_json::Map<String, serde_json::Value>>`, borrowed
+from the country.
+
+Where PHP takes an optional language or currency code, Rust takes an `Option<&str>`. `None` gives the
+first entry, as PHP does without an argument.
 
 | PHP | Rust |
 | --- | --- |
-| `get('geo.region')`, `get(null)` | `get("geo.region")`, `get_or(None, Value::Null)` |
-| `set($key, $value)`, `setAttributes()`, `getAttributes()` | `set(key, value)`, `set_attributes()`, `attributes()` |
+| `getAttributes()`, `get(null)` | `attributes()` |
+| `get('geo.region')` | `get("geo.region")`, an `Option<&Value>` |
+| `get('geo.region', $default)` | `get_or("geo.region", &default)` |
+| `set($key, $value)`, `setAttributes($attributes)` | `set(key, value)`, `set_attributes(attributes)` |
 | `getName()`, `getOfficialName()` | `name()`, `official_name()` |
-| `getNativeName('ara')`, `getNativeOfficialName()` | `native_name(Some("ara"))`, `native_official_name(None)` |
+| `getNativeName('ara')`, `getNativeOfficialName('ara')` | `native_name(Some("ara"))`, `native_official_name(Some("ara"))` |
 | `getNativeNames()`, `getDemonym()`, `getCapital()` | `native_names()`, `demonym()`, `capital()` |
 | `getIsoAlpha2()`, `getIsoAlpha3()`, `getIsoNumeric()` | `iso_alpha2()`, `iso_alpha3()`, `iso_numeric()` |
 | `getCurrency('EGP')`, `getCurrencies()` | `currency(Some("EGP"))`, `currencies()` |
@@ -54,7 +103,7 @@ where PHP would throw a `TypeError` (see [the differences](#differences)).
 | `getLatitudeDesc()`, `getLongitudeDesc()` | `latitude_desc()`, `longitude_desc()` |
 | `getMaxLatitude()`, `getMaxLongitude()` | `max_latitude()`, `max_longitude()` |
 | `getMinLatitude()`, `getMinLongitude()` | `min_latitude()`, `min_longitude()` |
-| `getArea()` | `area()`, an `f64` |
+| `getArea()` | `area()`, an `Option<f64>` |
 | `getRegion()`, `getSubregion()`, `getWorldRegion()` | `region()`, `subregion()`, `world_region()` |
 | `getRegionCode()`, `getSubregionCode()` | `region_code()`, `subregion_code()` |
 | `isLandlocked()`, `getBorders()`, `isIndependent()` | `is_landlocked()`, `borders()`, `is_independent()` |
@@ -62,7 +111,7 @@ where PHP would throw a `TypeError` (see [the differences](#differences)).
 | `getNationalPrefix()`, `getInternationalPrefix()` | `national_prefix()`, `international_prefix()` |
 | `getNationalNumberLength()`, `getNationalNumberLengths()` | `national_number_length()`, `national_number_lengths()` |
 | `getNationalDestinationCodeLength()` | `national_destination_code_length()` |
-| `getnationaldestinationcodelengths()` | `national_destination_code_lengths()` |
+| `getnationaldestinationcodelengths()` (all lower case in PHP) | `national_destination_code_lengths()` |
 | `getExtra()`, `getGeonameid()` | `extra()`, `geonameid()` |
 | `getEdgar()`, `getItu()`, `getMarc()`, `getWmo()`, `getDs()` | `edgar()`, `itu()`, `marc()`, `wmo()`, `ds()` |
 | `getFifa()`, `getFips()`, `getGaul()`, `getIoc()` | `fifa()`, `fips()`, `gaul()`, `ioc()` |
@@ -72,24 +121,29 @@ where PHP would throw a `TypeError` (see [the differences](#differences)).
 | `getGeoJson()` | `geojson()`, with the `geodata` feature |
 | `getFlag()` | `flag()`, with the `flags` feature |
 | `getDivisions()`, `getDivision('C')` | `divisions()`, `division("C")`, with the `divisions` feature |
-| `getTimezones()`, `getLocales()` | `timezones()`, `locales()`, with the `timezones` and `locales` features |
+| `getTimezones()` | `timezones()`, with the `timezones` feature |
+| `getLocales()` | `locales()`, with the `locales` feature |
 
-Where PHP takes an optional language or currency code, Rust takes an `Option<&str>`; pass `None` for the
-first entry, as PHP does without an argument.
+`is_independent()` returns a string such as `"Yes"`, as PHP's `isIndependent()` does.
 
 ## Differences
 
-- Data is embedded at compile time. PHP reads a JSON file whose path includes the code you pass; here a
-  code is only a lookup key and never reaches the file system.
-- `area()` returns `f64`, so the fractional areas of Monaco, the US Minor Outlying Islands and Vatican
-  City work. PHP throws a `TypeError` for them.
-- String getters return `None` where the data holds `0` or `false` instead of a string. PHP throws a
-  `TypeError` for the typed getters (`getEdgar`, `getItu`, `getFifa`, `getMarc`,
-  `getInternationalPrefix`), and `getDataProtection()` returns `false` for the Maldives.
-- `national_number_length()` and `national_destination_code_length()` return `None` for Kosovo, where PHP
-  throws a `TypeError`.
-- Validation rules are types, not registered strings, and their messages are constants you can replace per
-  rule.
-- Divisions, flags, geodata, translations, timezones and locales are Cargo features.
+The README's [Differences from PHP](https://github.com/bowerbird-si/laravel-rust-countries#differences-from-php)
+gives each one in full. In short:
 
-The README's [Differences from PHP](https://github.com/bowerbird-si/laravel-rust-countries#differences-from-php) section gives the reasons.
+- A code is only a lookup key. PHP builds a file path from it, so `country('../translations/eg')` reads
+  another file; here that is an unknown code.
+- Where PHP throws a `TypeError` on the data, the getter returns a value or `None`: `area()` is a float, so
+  Monaco, the US Minor Outlying Islands and Vatican City have an area; `edgar()`, `itu()`, `fifa()`,
+  `marc()` and `international_prefix()` give `None` where the data holds `0`; Kosovo's
+  `national_number_length()` and `national_destination_code_length()` give `None`.
+- On the short list (`countries_hydrated()`), `calling_code()` returns the calling code and
+  `currency()` and `currencies()` return `None`. PHP throws a `TypeError` for all three.
+- `Country::new` returns `MissingMandatoryAttributes` for attributes PHP's constructor rejects with a
+  `TypeError`.
+- `data_protection()` gives `None` for the Maldives, where PHP returns `false`.
+- `timezones()` and `locales()` are the lists of the pinned conformance environment, not of your server;
+  a code of the wrong length gives an empty list, where PHP throws a `ValueError`.
+- The rules ship an English message. PHP shows the untranslated key `validation.invalid_country` unless
+  the application defines it.
+- There is no service provider: the rules are types.

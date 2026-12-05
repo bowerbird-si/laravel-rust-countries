@@ -37,7 +37,8 @@
 //! ```
 //!
 //! PHP registers the rules by name, to write `'country'` in a rules array. Laravel for Rust has no
-//! such registry: a rule is a type, used on a field as above or passed to [`Rules::field`].
+//! such registry: a rule is a type, used on a field as above or passed to
+//! [`Rules::field`](laravel::validation::Rules::field).
 
 pub use laravel_rust_countries_core::*;
 

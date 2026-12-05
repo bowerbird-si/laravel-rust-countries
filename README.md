@@ -5,15 +5,12 @@
 <!-- /kit:badges -->
 
 Rust port of [`rinvex/countries`](https://github.com/rinvex/countries): ISO 3166-1 country data for
-Laravel for Rust. Look up any of 250 countries by its alpha-2 code and read names, native names, ISO codes,
-currencies, calling codes, borders, geodata, flags, administrative divisions, timezones and locales.
-Filter countries with PHP's `where` semantics, list ISO 4217 currencies, and validate country and
-currency codes in forms.
-
-The data is the same as rinvex/countries v9.1.0 and is compiled into the binary. The crate is tested
-against fixtures that PHP itself generates.
-
-**Status:** in development, not released yet.
+Laravel for Rust and plain Rust. Look up any of 250 countries by its alpha-2 code and read its names, ISO
+codes, currencies, languages, calling codes, borders, geography, flag, outline, administrative
+divisions, translations, time zones and locales. Filter countries with the operators of PHP's
+`CountryLoader::where`, list ISO 4217 currencies, and validate country and currency codes in forms.
+The data is that of rinvex/countries v9.1.0, compiled into the binary, and the tests compare the
+results with fixtures that the PHP package generates.
 
 ## Quick start
 
@@ -23,7 +20,7 @@ laravel-rust-countries = { git = "https://github.com/bowerbird-si/laravel-rust-c
 ```
 
 ```rust
-//! Quick-start example for `laravel-rust-countries`.
+//! Look up a country, count the lists, filter them, and list the currencies.
 
 use laravel_rust_countries::{CountryError, WhereOp, countries, country, currencies, where_countries};
 
@@ -50,13 +47,28 @@ fn main() -> Result<(), CountryError> {
 }
 ```
 
-The same program is [`crates/laravel-rust-countries/examples/quickstart.rs`](crates/laravel-rust-countries/examples/quickstart.rs);
-CI builds and runs it. It prints Egypt's name, alpha-3 code, capital and flag emoji, then the number of
-countries, EU members and currencies.
+This is [`crates/laravel-rust-countries/examples/quickstart.rs`](crates/laravel-rust-countries/examples/quickstart.rs);
+CI runs it. `cargo run --example quickstart` prints Egypt's name, alpha-3 code, capital and flag emoji,
+then the number of countries, EU members and currencies.
 
-For validation rules, see [Getting started](docs/getting-started.md#validate-country-and-currency-codes).
-Code that doesn't use the framework can depend on `laravel-rust-countries-core` instead: the same data and
-functions, without the validation rules and service provider.
+In a Laravel for Rust application, the two rules go on the fields of a validated type:
+
+```rust
+use laravel::validation::Validate;
+use laravel_rust_countries::{CountryRule, CurrencyRule};
+
+#[derive(Debug, Validate)]
+#[validate(anyone)]
+struct Checkout {
+    #[validate(required, CountryRule)]
+    country: String,
+    #[validate(required, CurrencyRule)]
+    currency: String,
+}
+```
+
+`Checkout { country: "BE".into(), currency: "eur".into() }.validate().await` passes. The
+[guide](docs/getting-started.md) covers lookups, filters, currencies, flags and validation.
 
 ## PHP parity
 
@@ -74,54 +86,86 @@ Every ability is listed in [`parity.toml`](parity.toml), with the tests that cov
 
 ## Differences from PHP
 
-The data and the results of every lookup match PHP. These are the deliberate differences:
+The data, and the result of every lookup PHP completes, match PHP. [`parity.toml`](parity.toml) lists 11
+abilities as `diverged`. Seven fix PHP bugs, where PHP reads a file it shouldn't or throws on its own
+data:
 
-- **No file paths from input.** PHP builds a file path from the code you pass to `country()` and reads
-  that JSON file at run time. Here every dataset is embedded in the binary at compile time; a code is only
-  ever a lookup key, so no input reaches the file system. An unknown code returns
-  `CountryError::InvalidCountry`.
-- **No `TypeError`s.** Across the 250 countries, 86 PHP getter calls throw a `TypeError` because the data
-  doesn't match the declared return type. The Rust getters return a value or `None` instead:
-  - `area()` returns `Option<f64>`, so Monaco, the US Minor Outlying Islands and Vatican City, whose
-    areas are fractional, return their area. PHP declares `?int`.
-  - String getters return `Option<&str>`. Where the data holds `0` instead of a string (`edgar`, `itu`,
-    `fifa`, `marc`, `international_prefix`), they return `None`.
-  - `national_number_length()` and `national_destination_code_length()` return `None` for Kosovo, which
-    has no lengths in the data. PHP passes `null` to `current()`.
-- **`false` is `None` too.** `data_protection()` has no declared type in PHP and returns `false` for the
-  Maldives; here it returns `None`, like every string getter whose value isn't a string.
-- **Rust names.** Getters drop the `get` prefix and use snake case: `getIsoAlpha3()` is `iso_alpha3()`,
-  `isEuMember()` is `is_eu_member()`. PHP's lowercase `getnationaldestinationcodelengths()` is
-  `national_destination_code_lengths()`. PHP's boolean arguments become separate functions:
-  `countries(true, true)` is `countries_long_hydrated()`. [Migrating from PHP](docs/migrating-from-php.md)
-  lists every call.
-- **Typed validation rules.** PHP registers global `country` and `currency` string rules in its service
-  provider. Here they are the types `CountryRule` and `CurrencyRule`, which implement Laravel for Rust's
-  `ValidationRule`; add them with `Rule::from(CountryRule::new())`. The default messages are in
-  `INVALID_COUNTRY_MESSAGE` and `INVALID_CURRENCY_MESSAGE`, and `.message(…)` replaces them.
-- **Optional datasets.** Divisions, flags, geodata, translations, timezones and locales are Cargo
-  features, all on by default. Turn off the ones you don't use to leave their data out of the binary.
+- **Path-like codes read other files.** PHP builds a file path from the code passed to `country()`, so
+  `country('../translations/eg')` returns Egypt's translations file, and a longer path reaches any other
+  `*.json` file PHP can read. Here the data is embedded and a code is only a lookup key: a path-like code
+  returns `CountryError::InvalidCountry`, like any unknown code.
+- **Fractional areas.** PHP declares `getArea()` as `?int` and throws a `TypeError` for Monaco, the US
+  Minor Outlying Islands and Vatican City, whose areas are fractions. `area()` returns an `Option<f64>`,
+  so they have an area.
+- **Codes stored as `0`.** Where the data holds the integer `0` instead of a code, PHP's `getEdgar()`,
+  `getItu()`, `getFifa()`, `getMarc()` and `getInternationalPrefix()` throw a `TypeError`: 81 calls
+  across the 250 countries, `getEdgar()` alone on 46. The Rust getters return `None`.
+- **Kosovo's dialling lengths.** Kosovo's record has no number lengths, and PHP's
+  `getNationalNumberLength()` and `getNationalDestinationCodeLength()` throw a `TypeError`. Here they
+  return `None`.
+- **Hydrated short list.** `countries(false, true)` hydrates short-list records, which hold the calling
+  code and the currency as plain strings, so PHP's `getCallingCode()`, `getCurrency()` and
+  `getCurrencies()` throw a `TypeError` on every country. On `countries_hydrated()`, `calling_code()`
+  returns the calling code and `currency()` and `currencies()` return `None`.
+- **Constructor errors.** When a mandatory attribute has the wrong type, PHP's `Country` constructor
+  throws a `TypeError` from a getter. `Country::new` returns `CountryError::MissingMandatoryAttributes`
+  for every record it can't hydrate.
+- **Untranslated messages.** PHP's rules use the translation keys `validation.invalid_country` and
+  `validation.invalid_currency` but the package ships no lines for them, so an application that doesn't
+  add them shows the key as the error. The Rust rules ship an English message (`INVALID_COUNTRY_MESSAGE`,
+  `INVALID_CURRENCY_MESSAGE`), and `.message(…)` replaces it.
+
+Two keep a result in one type:
+
+- **`false` reads as `None`.** The Maldives' own record holds `false` for its data protection regime,
+  where the long list holds `null`, and PHP's `getDataProtection()` returns `false`.
+  `data_protection()` returns `Option<&str>`, so it returns `None`.
+- **Time zones for a malformed code.** For an alpha-2 code of another length than two, PHP's
+  `getTimezones()` throws a `ValueError`. `timezones()` returns an empty list, as for an unknown code.
+
+Two are platform differences:
+
+- **Time zones and locales come from the pinned runtime.** PHP asks the server's tzdata and ICU for
+  `getTimezones()` and `getLocales()`, so the lists differ between servers. This crate returns the lists
+  of the pinned conformance environment (PHP 8.5.12, ICU 72.1, tzdata 2026.5), the same everywhere, and
+  they change only when the fixtures are regenerated.
+- **No service provider.** PHP's provider registers `country` and `currency` as named rules for rules
+  arrays. Laravel for Rust has no registry of named rules: `CountryRule` and `CurrencyRule` are types
+  that go on a field or into `Rules::field`. There is nothing to register.
+
+Getters drop PHP's `get` prefix and use snake case, and PHP's boolean arguments become separate
+functions; [Migrating from PHP](docs/migrating-from-php.md) maps every call.
 
 ## Installation and configuration
 
-Add the crate with the datasets you need; all six are on by default:
+```toml
+[dependencies]
+laravel-rust-countries = { git = "https://github.com/bowerbird-si/laravel-rust-countries" }
+```
+
+The crate isn't on crates.io yet. Code that doesn't use Laravel for Rust can depend on
+`laravel-rust-countries-core` from the same repository: the same data and functions, without the
+validation rules.
+
+Six datasets are Cargo features, all on by default. To leave the ones you don't use out of the binary,
+turn the defaults off and list the ones you need:
 
 ```toml
 [dependencies]
 laravel-rust-countries = { git = "https://github.com/bowerbird-si/laravel-rust-countries", default-features = false, features = ["flags", "timezones"] }
 ```
 
-| Feature | Adds |
-| --- | --- |
-| `divisions` | `Country::divisions()` and `Country::division()` |
-| `flags` | `Country::flag()`, the SVG flag |
-| `geodata` | `Country::geojson()`, the country's GeoJSON outline |
-| `translations` | `Country::translations()` and `Country::translation()` |
-| `timezones` | `Country::timezones()`, IANA identifiers |
-| `locales` | `Country::locales()`, ICU locale identifiers |
+| Feature | Adds | Compressed size |
+| --- | --- | --- |
+| `divisions` | `Country::divisions()` and `Country::division()` | about 230 KB |
+| `flags` | `Country::flag()`, the flag as SVG text | about 1.2 MB |
+| `geodata` | `Country::geojson()`, the outline as GeoJSON text | about 2.9 MB |
+| `translations` | `Country::translations()` and `Country::translation()` | about 35 KB |
+| `timezones` | `Country::timezones()`, IANA identifiers | about 6 KB, with `locales` |
+| `locales` | `Country::locales()`, ICU locale identifiers | shared with `timezones` |
 
-There is nothing else to configure. The [guide](docs/index.md) covers lookups, filters, currencies and
-validation.
+There is nothing to configure: no files to publish, no provider to register.
+[The data and Cargo features](docs/data-and-features.md) says more about the data.
 
 ## Compatibility
 
@@ -133,7 +177,7 @@ validation.
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-22 tests · 5,590 PHP fixtures (counted by `kit readme`)
+23 tests · 5,590 PHP fixtures (counted by `kit readme`)
 <!-- /kit:counts -->
 
 ## Contributing

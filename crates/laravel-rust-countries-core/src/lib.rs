@@ -48,3 +48,6 @@ pub use crate::loader::{
     currencies_long, is_valid_country, is_valid_currency, where_countries, where_eq,
 };
 pub use crate::where_eval::{WhereKey, WhereOp};
+
+// The public API uses this crate's map type, so callers don't have to depend on it themselves.
+pub use indexmap;

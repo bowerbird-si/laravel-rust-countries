@@ -1,6 +1,6 @@
 # Getting started
 
-This page shows how to install laravel-rust-countries, look up and filter countries, list currencies and validate codes.
+This page installs laravel-rust-countries, looks up and filters countries, lists currencies and validates country and currency codes.
 
 ## Install
 
@@ -9,24 +9,12 @@ This page shows how to install laravel-rust-countries, look up and filter countr
 laravel-rust-countries = { git = "https://github.com/bowerbird-si/laravel-rust-countries" }
 ```
 
-Six datasets are Cargo features, all on by default. To leave the data you don't use out of the binary,
-turn the defaults off and pick what you need:
+The crate isn't on crates.io yet. Flags, outlines, divisions, translations, time zones and locales are
+Cargo features, all on by default; [The data and Cargo features](data-and-features.md) says how to leave
+them out.
 
-```toml
-[dependencies]
-laravel-rust-countries = { git = "https://github.com/bowerbird-si/laravel-rust-countries", default-features = false, features = ["flags"] }
-```
-
-| Feature | Adds |
-| --- | --- |
-| `divisions` | `Country::divisions()` and `Country::division()` |
-| `flags` | `Country::flag()`: the flag as an SVG string |
-| `geodata` | `Country::geojson()`: the country's outline as a GeoJSON string |
-| `translations` | `Country::translations()` and `Country::translation()` |
-| `timezones` | `Country::timezones()`: IANA identifiers such as `Africa/Cairo` |
-| `locales` | `Country::locales()`: ICU locale identifiers |
-
-Names, codes, currencies, dialling, geography and the `extra` fields are always available.
+Code that doesn't use Laravel for Rust can depend on `laravel-rust-countries-core` instead. It has the
+same functions, without the validation rules.
 
 ## Look up a country
 
@@ -36,95 +24,246 @@ Names, codes, currencies, dialling, geography and the `extra` fields are always 
 use laravel_rust_countries::{CountryError, country};
 
 fn main() -> Result<(), CountryError> {
-    let egypt = country("eg")?;
+    let belgium = country("BE")?;
 
-    println!("{}", egypt.name().unwrap_or_default());        // Egypt
-    println!("{}", egypt.iso_alpha3().unwrap_or_default());  // EGY
-    println!("{}", egypt.capital().unwrap_or_default());     // Cairo
-    println!("{:?}", egypt.calling_code());                  // Some("20")
+    assert_eq!(belgium.name(), Some("Belgium"));
+    assert_eq!(belgium.official_name(), Some("Kingdom of Belgium"));
+    assert_eq!(belgium.iso_alpha3(), Some("BEL"));
+    assert_eq!(belgium.iso_numeric(), Some("056"));
+    assert_eq!(belgium.capital(), Some("Brussels"));
+    assert_eq!(belgium.calling_code(), Some("32"));
+    assert_eq!(belgium.area(), Some(30528.0));
+    assert_eq!(belgium.is_eu_member(), Some(true));
+    assert_eq!(belgium.language(Some("nld")), Some("Dutch"));
+
+    assert!(matches!(country("xx"), Err(CountryError::InvalidCountry { .. })));
+    Ok(())
+}
+```
+
+Every getter returns an `Option`. It is `None` where PHP returns `null`, and also where the data holds a
+value of another type than the getter's, where PHP throws a `TypeError` (see
+[Migrating from PHP](migrating-from-php.md#differences)). Getters that take a language or currency code,
+such as `language` and `currency`, take an `Option<&str>`; `None` gives the first entry, as PHP does
+without an argument.
+
+Lists and maps come back as `serde_json` values, borrowed from the data:
+
+```rust
+use laravel_rust_countries::{CountryError, country};
+
+fn main() -> Result<(), CountryError> {
+    let belgium = country("be")?;
+
+    let borders = belgium.borders().unwrap_or_default();
+    assert_eq!(borders, ["FRA", "DEU", "LUX", "NLD"]);
+
+    let euro = belgium.currency(None).expect("Belgium has a currency");
+    assert_eq!(euro["iso_4217_code"], "EUR");
+    assert_eq!(euro["iso_4217_minor_unit"], 2);
 
     Ok(())
 }
 ```
 
-An unknown code returns `CountryError::InvalidCountry`. Getters return `Option`: `None` when the data has
-no value of the expected type. To read any field by its dot path, use `get`:
+To read an attribute that has no getter, or to read one as raw JSON, use `get` with a dotted path.
+`country_raw` returns all attributes without building a `Country`:
 
 ```rust
-let region = egypt.get("geo.region");          // Option<&serde_json::Value>
+use laravel_rust_countries::{CountryError, country, country_raw};
+
+fn main() -> Result<(), CountryError> {
+    let belgium = country("be")?;
+    assert_eq!(belgium.get("geo.region").and_then(|v| v.as_str()), Some("Europe"));
+    assert_eq!(belgium.get("geo.no_such_key"), None);
+
+    let attributes = country_raw("be")?;
+    assert_eq!(attributes["iso_3166_1_alpha3"], "BEL");
+    Ok(())
+}
 ```
 
-`country_raw` returns the attributes as a map without building a `Country`.
+## List countries
 
-## List and filter countries
+`countries()` is the short list and `countries_long()` the long list. Both are maps keyed by the
+lower-case alpha-2 code, in the data's order, holding `serde_json::Value` records. They are built once and
+borrowed for the life of the program.
 
 ```rust
-use laravel_rust_countries::{WhereOp, countries, countries_long_hydrated, where_countries, where_eq};
+use laravel_rust_countries::{CountryError, countries, countries_long, countries_long_hydrated};
 
-let all = countries();                          // 250 entries, keyed by lowercase code
-let detailed = countries_long_hydrated()?;      // every field, as Country values
+fn main() -> Result<(), CountryError> {
+    assert_eq!(countries().len(), 250);
+    assert_eq!(countries()["be"]["name"], "Belgium");
+    assert_eq!(countries_long()["be"]["name"]["official"], "Kingdom of Belgium");
 
-let african = where_eq("geo.region", "Africa");
+    for (code, country) in countries_long_hydrated()? {
+        if country.is_landlocked() == Some(true) && country.region() == Some("Europe") {
+            println!("{code}: {}", country.name().unwrap_or_default());
+        }
+    }
+    Ok(())
+}
+```
+
+The short list holds the name, the ISO codes, the calling code, the currency code and the emoji. The long
+list holds every attribute. `countries_hydrated()` and `countries_long_hydrated()` return `Country`
+values instead of JSON; they build a new map on every call.
+
+## Filter countries
+
+`where_countries` filters the long list, as PHP's `CountryLoader::where` does. The key is a dotted path
+into the record; `*` maps the rest of the path over every entry and compares the resulting list. The
+operator is a `WhereOp` or PHP's operator as a string. The result keeps the long list's order.
+
+```rust
+use laravel_rust_countries::{WhereOp, where_countries, where_eq};
+
 let eu = where_countries("extra.eu_member", WhereOp::StrictEq, true);
+assert_eq!(eu.len(), 27);
+assert_eq!(eu["be"]["name"]["common"], "Belgium");
+
+let large = where_countries("geo.area", ">", 5_000_000);
+assert!(large.contains_key("br"));
+
 let euro_only = where_countries("currency.*.iso_4217_code", "=", vec!["EUR"]);
+assert!(euro_only.contains_key("be"));
+
+let africa = where_eq("geo.region", "Africa");
+assert_eq!(africa.len(), 59);
 ```
 
-`where_countries` and `where_eq` filter the long list. Keys use dot notation with `*` wildcards. The
-operator is a `WhereOp` or PHP's operator string (`"="`, `"!="`, `"<"`, `">="`, `"==="` and the rest);
-comparisons follow PHP's loose and strict rules, so `"4"` loosely equals `"004"` but not strictly. A
-wildcard key yields a list, as in PHP, so `euro_only` holds the countries whose only currency is the euro.
+Comparisons follow PHP 8: a numeric string compares as a number under the loose operators, and the strict
+ones (`===`, `!==`) also compare the type.
+
+```rust
+use laravel_rust_countries::{WhereOp, where_countries, where_eq};
+
+// "056" == 56 in PHP, but "056" !== 56.
+assert!(where_eq("iso_3166_1_numeric", 56).contains_key("be"));
+assert!(where_countries("iso_3166_1_numeric", WhereOp::StrictEq, 56).is_empty());
+```
+
+An operator string PHP doesn't know falls back to `=`, as in PHP.
 
 ## Currencies
 
 ```rust
 use laravel_rust_countries::{currencies, currencies_long};
 
-let codes = currencies();          // BTreeMap: "AED" => "AED", "AFN" => "AFN", …
-let details = currencies_long();   // BTreeMap: code => ISO 4217 name, numeric code, minor unit
+let codes = currencies();
+assert_eq!(codes.len(), 156);
+assert!(codes.contains("EUR"));
+
+let euro = &currencies_long()["EUR"];
+assert_eq!(euro["iso_4217_name"], "Euro");
+assert_eq!(euro["iso_4217_numeric"], 978);
 ```
+
+`currencies()` is a sorted set of the ISO 4217 codes of each country's main currency. `currencies_long()`
+maps every currency of the long list to its name, numeric code and minor unit.
+
+## Flags, outlines and other data
+
+Each of these needs its Cargo feature, all on by default:
+
+```rust
+use laravel_rust_countries::{CountryError, country};
+
+fn main() -> Result<(), CountryError> {
+    let belgium = country("be")?;
+
+    let svg = belgium.flag().unwrap_or_default();
+    assert!(svg.contains("<svg"));
+
+    let outline = belgium.geojson().unwrap_or_default();
+    assert!(outline.contains("\"Polygon\"") || outline.contains("\"MultiPolygon\""));
+
+    let brussels = belgium.division("BRU").expect("Belgium has this division");
+    assert_eq!(brussels["name"], "Brussels");
+
+    let names = belgium.translations();
+    assert_eq!(names["fra"]["common"], "Belgique");
+
+    assert_eq!(belgium.timezones().unwrap_or_default(), ["Europe/Brussels"]);
+    assert_eq!(belgium.locales().unwrap_or_default(), ["de_BE", "en_BE", "fr_BE", "nl_BE"]);
+    Ok(())
+}
+```
+
+`flag()` and `geojson()` return the package's file text, byte for byte. `divisions()` returns the decoded
+file: a map keyed by division code for most countries, a list for Iceland and Panama.
 
 ## Validate country and currency codes
 
-`CountryRule` accepts a two-letter country code and `CurrencyRule` a three-letter ISO 4217 code, in any
-case. Both implement Laravel for Rust's `ValidationRule`:
+`CountryRule` accepts an ISO 3166-1 alpha-2 country code and `CurrencyRule` an ISO 4217 code, in any case.
+Both implement Laravel for Rust's `ValidationRule`. Put them on the fields of a validated type:
+
+```rust
+use laravel::validation::{Validate, ValidationError};
+use laravel_rust_countries::{CountryRule, CurrencyRule};
+
+#[derive(Debug, Validate)]
+#[validate(anyone)]
+struct Checkout {
+    #[validate(required, CountryRule)]
+    country: String,
+    #[validate(required, CurrencyRule)]
+    currency: String,
+}
+
+#[tokio::main]
+async fn main() {
+    let valid = Checkout { country: "BE".into(), currency: "eur".into() };
+    assert!(valid.validate().await.is_ok());
+
+    let invalid = Checkout { country: "Belgium".into(), currency: "XX".into() };
+    let Err(ValidationError::Invalid(errors)) = invalid.validate().await else {
+        panic!("the input should not validate");
+    };
+    assert_eq!(
+        errors.errors()["country"],
+        ["The country must be a valid ISO 3166-1 alpha-2 country code."]
+    );
+}
+```
+
+For input that isn't a struct, pass the rules to `Rules::field`. `.message(…)` replaces the default
+message; `:attribute` stands for the field's name:
 
 ```rust
 use laravel::validation::{Rule, Rules};
 use laravel_rust_countries::{CountryRule, CurrencyRule};
 use serde_json::json;
 
-let rules = Rules::new()
-    .field("country", [Rule::from(CountryRule::new())])
-    .field("currency", [Rule::from(CurrencyRule::new())]);
+#[tokio::main]
+async fn main() {
+    let rules = Rules::new()
+        .field("country", [Rule::required(), CountryRule::new().message("Pick a country from the list.")])
+        .field("currency", [Rule::from(CurrencyRule::new())]);
 
-let input = serde_json::from_value(json!({
-    "country": "BE",
-    "currency": "eur",
-}))?;
+    let input = json!({ "country": "BE", "currency": "EUR" });
+    assert!(rules.validate(input.as_object().unwrap()).await.is_ok());
 
-rules.validate(&input).await?;
+    let input = json!({ "country": "XX", "currency": "EUR" });
+    assert!(rules.validate(input.as_object().unwrap()).await.is_err());
+}
 ```
 
-This runs inside an async handler. A failing field gets `INVALID_COUNTRY_MESSAGE` or
-`INVALID_CURRENCY_MESSAGE`, with `:attribute` replaced by the field name. To use your own text, call
-`CountryRule::new().message("Pick a country from the list.")`.
-
-Outside a validator, `is_valid_country` and `is_valid_currency` give the same answer as a `bool`.
-
-## Register the service provider
-
-`CountryServiceProvider` mirrors PHP's provider. The rules don't need it, since they are types rather than
-registered strings. Add it if your application lists its providers:
+As in PHP, the rules don't trim (`"be "` fails) and aren't implicit: a missing or blank field passes
+unless `required` comes first, while a submitted `null` fails. The default messages are the constants
+`INVALID_COUNTRY_MESSAGE` and `INVALID_CURRENCY_MESSAGE`. Outside a validator, `is_valid_country` and
+`is_valid_currency` give the same answer as a `bool`:
 
 ```rust
-use laravel::foundation::Application;
-use laravel_rust_countries::CountryServiceProvider;
+use laravel_rust_countries::{is_valid_country, is_valid_currency};
 
-let app = Application::configure()
-    .with_providers(|providers| {
-        providers.add(CountryServiceProvider::new());
-    })
-    .create();
+assert!(is_valid_country("be"));
+assert!(!is_valid_country("be "));
+assert!(is_valid_currency("eur"));
+assert!(!is_valid_currency("EURO"));
 ```
 
-Next: [Migrating from PHP](migrating-from-php.md) maps each PHP call to its Rust equivalent.
+There is no service provider to register.
+
+Next: [The data and Cargo features](data-and-features.md).

@@ -1,4 +1,4 @@
-//! Quick-start example for `laravel-rust-countries`.
+//! Look up a country, count the lists, filter them, and list the currencies.
 
 use laravel_rust_countries::{CountryError, WhereOp, countries, country, currencies, where_countries};
 

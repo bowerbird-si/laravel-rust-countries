@@ -1,0 +1,33 @@
+# 0002: Implement PHP's comparison exactly, and prove it with a matrix
+
+Date: 2026-12-05. Status: accepted.
+
+## Context
+
+`CountryLoader::where()` compares each retrieved attribute with the user's value using PHP's
+operators, after reading the attribute through a dot-and-wildcard lookup. The loose operators
+have rules of their own that a Rust `PartialOrd` can't stand in for:
+
+- `null` compared with a string compares as the empty string, so `null == "0"` is false;
+- a bool on either side, or `null` against anything else, compares the two as booleans;
+- a number and a non-numeric string compare as text, with the number printed PHP's way (14
+  significant digits): `geo.area < "10x"` matches 16 countries;
+- two numeric strings compare as numbers, an int and a float only lose precision when they must;
+- `'00'` is not an array index: only a canonical decimal string becomes an int key;
+- `*` maps the rest of the path over every element, and a second `*` merges the lists.
+
+## Decision
+
+`where_eval.rs` implements the lookup and the operators as PHP 8 does, in one comparison function
+that returns an ordering or "incomparable". The conformance fixtures hold a matrix that PHP
+produced through reflection on `operatorForWhere()`: every pair of 3,844 values under 11 operators.
+A test runs the port over all of it. Another fixture holds `get()` over 33 keys on a crafted target.
+
+## Consequences
+
+- `where()` returns what PHP returns, including the surprising cases.
+- An operator PHP doesn't know falls back to `=`, as in PHP; the port's `WhereOp` is an enum, so
+  this only happens through its `From<&str>`.
+- The matrix pins the behaviour of PHP 8.5. A future PHP version that changes the rules shows up as
+  a fixture diff when the oracle is re-pinned.
+- A path with `*` allocates the list it compares; a path without it borrows from the long list.

@@ -776,6 +776,28 @@ fn validation_predicates_match_php() {
 }
 
 #[test]
+fn the_docs_name_the_pinned_runtime() {
+    // The README and the data page state the ICU and time zone database versions of the
+    // environment the embedded lists came from. They must follow the manifest.
+    let manifest = fixture("manifest.json");
+    let icu = manifest["icu"].as_str().unwrap();
+    let tzdata = manifest["tzdata"].as_str().unwrap();
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    for file in ["README.md", "docs/data-and-features.md"] {
+        let text = std::fs::read_to_string(root.join(file)).unwrap();
+        assert!(
+            text.contains(&format!("ICU {icu}")),
+            "{file} doesn't name ICU {icu}"
+        );
+        assert!(
+            text.contains(&format!("tzdata {tzdata}"))
+                || text.contains(&format!("time zone database {tzdata}")),
+            "{file} doesn't name time zone database {tzdata}"
+        );
+    }
+}
+
+#[test]
 fn every_public_method_of_the_package_has_a_row_in_the_coverage_matrix() {
     let inventory = fixture("inventory.json");
     let matrix = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/../../parity.toml")).unwrap();
