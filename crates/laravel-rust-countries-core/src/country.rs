@@ -25,6 +25,8 @@ use std::sync::LazyLock;
 use crate::data;
 use crate::error::CountryError;
 use crate::lookup::{Fold, folded_in};
+#[cfg(feature = "translations")]
+use crate::where_eval::Key;
 use crate::where_eval::{array_key, lookup};
 
 static EMPTY_MAP: LazyLock<Map<String, Value>> = LazyLock::new(Map::new);
@@ -105,6 +107,8 @@ impl Country {
         const NULL: Value = Value::Null;
         match self.get_or(key, &NULL) {
             value if std::ptr::eq(value, &NULL) => None,
+            // A null stored at the end of a dotted path reads as absent, as it does in PHP.
+            value if value.is_null() => None,
             value => Some(value),
         }
     }
@@ -380,7 +384,8 @@ impl Country {
     /// Every name of the country by language code, sorted by code.
     ///
     /// Mirrors `Country::getTranslations()`: the package's translations, overridden by the native
-    /// names, overridden by `eng`, which holds the English names.
+    /// names, overridden by `eng`, which holds the English names. As in PHP, a native name with
+    /// an integer key is renumbered.
     #[cfg(feature = "translations")]
     #[must_use]
     pub fn translations(&self) -> BTreeMap<String, Value> {
@@ -388,8 +393,20 @@ impl Country {
         if let Some(file) = self.translation_file().and_then(Value::as_object) {
             merged.extend(file.iter().map(|(code, name)| (code.clone(), name.clone())));
         }
+        // PHP's array_merge() renumbers integer keys, in order.
+        let mut index = 0;
         if let Some(natives) = self.native_names() {
-            merged.extend(natives.iter().map(|(code, name)| (code.clone(), name.clone())));
+            for (code, name) in natives {
+                match array_key(code) {
+                    Key::Index(_) => {
+                        merged.insert(index.to_string(), name.clone());
+                        index += 1;
+                    }
+                    Key::Name(_) => {
+                        merged.insert(code.clone(), name.clone());
+                    }
+                }
+            }
         }
         merged.insert("eng".to_owned(), Value::Object(self.english_names().collect()));
         merged
@@ -398,26 +415,36 @@ impl Country {
     /// The name of the country in `language_code`, which is case-sensitive as in PHP. An unknown
     /// code, or none, gives the first language in alphabetical order.
     ///
-    /// Mirrors `Country::getTranslation($languageCode)`.
+    /// Mirrors `Country::getTranslation($languageCode)`. The map is a copy, as PHP returns an
+    /// array by value.
     #[cfg(feature = "translations")]
     #[must_use]
     pub fn translation(&self, language_code: Option<&str>) -> Option<Map<String, Value>> {
-        if let Some(name) = self.translation_in(language_code.unwrap_or("")) {
-            return Some(name);
+        match self.translation_in(language_code.unwrap_or("")) {
+            Some(Value::Object(map)) => Some(map),
+            // `??`: a language that is missing or holds null gives the first one.
+            None | Some(Value::Null) => {
+                self.translation_in(self.first_translation_code()?)
+                    .and_then(|name| match name {
+                        Value::Object(map) => Some(map),
+                        _ => None,
+                    })
+            }
+            // PHP returns a list as it is, and throws a TypeError for a scalar. A map holds
+            // neither, so this gives None either way.
+            Some(_) => None,
         }
-        self.translation_in(self.first_translation_code()?)
     }
 
-    /// The name stored under exactly `code`, in the precedence of `getTranslations()`.
+    /// The name stored under exactly `code`, a copy, in the precedence of `getTranslations()`.
     #[cfg(feature = "translations")]
-    fn translation_in(&self, code: &str) -> Option<Map<String, Value>> {
+    fn translation_in(&self, code: &str) -> Option<Value> {
         if code == "eng" {
-            return Some(self.english_names().collect());
+            return Some(Value::Object(self.english_names().collect()));
         }
         self.native_names()
             .and_then(|natives| natives.get(code))
             .or_else(|| self.translation_file().and_then(|file| file.get(code)))
-            .and_then(Value::as_object)
             .cloned()
     }
 

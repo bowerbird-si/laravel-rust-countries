@@ -780,6 +780,25 @@ fn lookups_by_code_match_php() {
             "country-calling-code-bool-first" => {
                 text(modified("be", &[("dialling.calling_code", json!([true]))]).calling_code())
             }
+            // A null on the way falls through `??` or `?:`, as a missing key does.
+            "country-native-name-null-field" => {
+                let c = modified("be", &[("name.native.deu.common", Value::Null)]);
+                json!([text(c.native_name(Some("DEU"))), text(c.native_name(Some("deu")))])
+            }
+            "country-language-null-literal" => {
+                text(modified("be", &[("languages.fra", Value::Null)]).language(Some("FRA")))
+            }
+            "country-language-null-first" => {
+                // A null native language in front of the others, as PHP's `+` keeps it.
+                let mut languages = serde_json::Map::new();
+                languages.insert("fra".to_owned(), Value::Null);
+                let belgium = country("be").unwrap_or_else(|error| panic!("{error}"));
+                for (key, value) in belgium.get("languages").and_then(Value::as_object).into_iter().flatten() {
+                    languages.entry(key.clone()).or_insert(value.clone());
+                }
+                let c = modified("be", &[("languages", Value::Object(languages))]);
+                json!([text(c.language(Some("fra"))), text(c.language(None))])
+            }
             other => panic!("no lookup for {other}"),
         };
         if id == "country-tld-on-a-map" {
@@ -831,7 +850,72 @@ fn translations_match_php() {
             let translation = country.translation(language).map_or(Value::Null, Value::Object);
             assert_same(&translation, &row[name], &format!("{id}: {name}"));
         }
+        // Every language, asked for by name.
+        let keys: Vec<&String> = row["all"].as_object().unwrap().keys().collect();
+        let named = row["named"].as_array().unwrap();
+        assert_eq!(keys.len(), named.len(), "{id}: one named result per language");
+        for (language, expected) in keys.iter().zip(named) {
+            let translation = country
+                .translation(Some(language))
+                .map_or(Value::Null, Value::Object);
+            assert_same(&translation, expected, &format!("{id}: {language}"));
+        }
     }
+}
+
+#[test]
+#[cfg(feature = "translations")]
+fn translations_after_set_match_php() {
+    let rows = &fixture("country.json")["translations_after_set"];
+    // A native scalar: PHP throws a TypeError. The port gives None, without falling back to the
+    // first language.
+    let scalar = modified("aq", &[("name.native", json!({"fra": "oops"}))]);
+    let result = &case(rows, "country-translation-native-scalar")["result"];
+    assert_eq!(
+        result["error"], "TypeError",
+        "a native scalar is a TypeError in PHP"
+    );
+    assert!(scalar.translation(Some("fra")).is_none(), "native scalar");
+    // The other languages are untouched.
+    assert!(
+        !scalar.translation(Some("deu")).is_none(),
+        "another language still translates"
+    );
+
+    // A native list: PHP returns it. The port's map can hold neither a list nor a scalar, so it
+    // gives None: a documented difference.
+    let list = modified("aq", &[("name.native", json!({"fra": ["test"]}))]);
+    assert_eq!(
+        case(rows, "country-translation-native-list")["result"]["value"],
+        json!([["test"], ["test"]])
+    );
+    assert!(list.translation(Some("fra")).is_none(), "native list");
+    assert_eq!(
+        list.translations()["fra"],
+        json!(["test"]),
+        "the merged map holds the list"
+    );
+
+    // A native null overrides the package's translation, and the `??` gives the first language.
+    let null = modified("aq", &[("name.native", json!({"fra": Value::Null}))]);
+    let expected = case(rows, "country-translation-native-null")["result"]["value"].clone();
+    assert_same(
+        &null.translation(Some("fra")).map_or(Value::Null, Value::Object),
+        &expected,
+        "native null",
+    );
+    assert!(
+        null.translations()["fra"].is_null(),
+        "the merged map holds the null"
+    );
+
+    // PHP renumbers an integer key in the merged translations. The port does the same.
+    let numeric = modified(
+        "aq",
+        &[("name.native", json!({"10": {"common": "ten", "official": "ten"}}))],
+    );
+    let expected = case(rows, "country-translations-numeric-native-key")["result"]["value"].clone();
+    assert_same(&json!(numeric.translations()), &expected, "integer native key");
 }
 
 #[test]

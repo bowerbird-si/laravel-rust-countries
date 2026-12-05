@@ -76,11 +76,11 @@ The error messages are PHP's, word for word.
 ## Country methods
 
 Getters drop the `get` prefix and use snake case. Every getter returns an `Option`, except
-`translations()` and `translation()`, which build and return an owned map. The `Option` is `None` where
-PHP returns `null`, and where PHP would throw a `TypeError` on the data (see [Differences](#differences)).
-Strings are `Option<&str>`, booleans `Option<bool>`, whole numbers `Option<i64>`; lists are
-`Option<&[serde_json::Value]>` and maps `Option<&serde_json::Map<String, serde_json::Value>>`, borrowed
-from the country.
+`translations()`, which returns an owned map; `translation()` returns an owned map inside its `Option`.
+The `Option` is `None` where PHP returns `null`, and where PHP would throw a `TypeError` on the data
+(see [Differences](#differences)). Strings are `Option<&str>`, booleans `Option<bool>`, whole numbers
+`Option<i64>`; lists are `Option<&[serde_json::Value]>` and maps
+`Option<&serde_json::Map<String, serde_json::Value>>`, borrowed from the country.
 
 Where PHP takes an optional language or currency code, Rust takes an `Option<&str>`. `None` gives the
 first entry, as PHP does without an argument.
@@ -142,12 +142,13 @@ gives each one in full. In short:
   `currency()` and `currencies()` return `None`. PHP throws a `TypeError` for all three.
 - The list and map getters are typed. On the shipped data every attribute has its declared shape. If
   `set()` gives one another shape, a map where the data holds a list, the list getter returns `None`
-  where PHP returns the map.
+  where PHP returns the map, and `translation()` returns `None` where PHP returns a list or throws.
 - `Country::new` returns `MissingMandatoryAttributes` for attributes PHP's constructor rejects with a
   `TypeError`.
 - `data_protection()` gives `None` for the Maldives, where PHP returns `false`.
-- `timezones()` and `locales()` are the lists of the pinned conformance environment, not of your server;
-  a code of the wrong length gives an empty list, where PHP throws a `ValueError`.
+- `timezones()` and `locales()` are the lists of the pinned conformance environment, not of your server.
+  For `timezones()`, a code of the wrong length gives an empty list, where PHP throws a `ValueError`;
+  `locales()` matches any region ICU knows, as in PHP.
 - The rules ship an English message. PHP shows the untranslated key `validation.invalid_country` unless
   the application defines it.
 - There is no service provider: the rules are types.

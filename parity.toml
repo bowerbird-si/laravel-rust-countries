@@ -25,7 +25,7 @@ outputs = ["conformance/fixtures"]
 
 [fixtures]
 # The counting rule is in conformance/README.md.
-count = 7250
+count = 7257
 source = "self"
 
 [parity]
@@ -179,12 +179,14 @@ tests = [
 
 [[ability]]
 id = "countries.country.getters_on_reshaped_attributes"
-upstream = "The list and map getters, such as getTlds() and getBorders(), on an attribute that set() gave another shape"
+upstream = "The list and map getters, such as getTlds(), getBorders() and getTranslation(), on an attribute that set() gave another shape"
 status = "diverged"
-reason = "PHP's `?array` getters return whatever array the attribute holds. The port's are typed: a list getter gives None for a map, and a map getter gives None for a non-empty list. The shipped data always has the declared shape, so this shows only after set()."
+reason = "PHP's `?array` getters return whatever array the attribute holds. The port's are typed: a list getter gives None for a map, a map getter gives None for a non-empty list, and translation() gives None where PHP returns a list or throws a TypeError for a scalar. The shipped data always has the declared shape, so this shows only after set(). With ten or more integer native language keys, translations() orders those keys as text where PHP orders them as numbers."
 tests = [
     "crates/laravel-rust-countries-core/tests/conformance.rs::lookups_by_code_match_php",
+    "crates/laravel-rust-countries-core/tests/conformance.rs::translations_after_set_match_php",
     "conformance/fixtures/country.json#country-tld-on-a-map",
+    "conformance/fixtures/country.json#country-translation-native-list",
 ]
 
 [[ability]]
@@ -404,6 +406,8 @@ status = "covered"
 tests = [
     "crates/laravel-rust-countries-core/tests/conformance.rs::translations_match_php",
     "conformance/fixtures/country.json#country-translations-ch",
+    "crates/laravel-rust-countries-core/tests/conformance.rs::translations_after_set_match_php",
+    "conformance/fixtures/country.json#country-translations-numeric-native-key",
 ]
 
 [[ability]]
@@ -413,6 +417,7 @@ status = "covered"
 tests = [
     "crates/laravel-rust-countries-core/tests/conformance.rs::translations_match_php",
     "conformance/fixtures/country.json#country-translations-eg",
+    "conformance/fixtures/country.json#country-translation-native-null",
 ]
 
 # --- Country: geography ---

@@ -526,6 +526,10 @@ $callingCodeFalsyFirst = $modified('be', ['dialling.calling_code' => ['0'], 'cal
 $callingCodeNullDialling = $modified('be', ['dialling.calling_code' => null]);
 $callingCodeStringFlat = $modified('be', ['dialling.calling_code' => [], 'calling_code' => '20']);
 $callingCodeBoolFirst = $modified('be', ['dialling.calling_code' => [true]]);
+// A null on the way falls through `??` or `?:`, as a missing key does.
+$nullNativeField = $modified('be', ['name.native.deu.common' => null]);
+$nullLiteralLanguage = $modified('be', ['languages.fra' => null]);
+$nullFirstLanguage = $modified('be', ['languages' => ['fra' => null] + CountryLoader::country('be', false)['languages']]);
 $byCode = [
     'native-name-eg-ara' => fn () => $egCountry->getNativeName('ara'),
     'native-name-eg-upper' => fn () => $egCountry->getNativeName('ARA'),
@@ -590,6 +594,9 @@ $byCode = [
     'calling-code-null-dialling' => fn () => $callingCodeNullDialling->getCallingCode(),
     'calling-code-string-flat' => fn () => $callingCodeStringFlat->getCallingCode(),
     'calling-code-bool-first' => fn () => $callingCodeBoolFirst->getCallingCode(),
+    'native-name-null-field' => fn () => [$nullNativeField->getNativeName('DEU'), $nullNativeField->getNativeName('deu')],
+    'language-null-literal' => fn () => $nullLiteralLanguage->getLanguage('FRA'),
+    'language-null-first' => fn () => [$nullFirstLanguage->getLanguage('fra'), $nullFirstLanguage->getLanguage()],
 ];
 foreach ($byCode as $id => $call) {
     $country['by_code'][] = ['id' => "country-{$id}", 'result' => outcome($call, mayFail: true)];
@@ -597,15 +604,36 @@ foreach ($byCode as $id => $call) {
 
 foreach (['eg', 'ch', 'bq', 'sh', 'us', 'aq'] as $code) {
     $instance = CountryLoader::country($code);
+    $all = $instance->getTranslations();
     $country['translations'][] = [
         'id' => "country-translations-{$code}",
-        'all' => $instance->getTranslations(),
+        'all' => $all,
+        // Every language, asked for by name.
+        'named' => array_map(fn ($language) => $instance->getTranslation($language), array_keys($all)),
         'eng' => $instance->getTranslation('eng'),
         'ENG' => $instance->getTranslation('ENG'),
         'none' => $instance->getTranslation(),
         'unknown' => $instance->getTranslation('zzz'),
     ];
 }
+
+// A native name an application set overrides the package's own translation, whatever its shape.
+$nativeScalar = $modified('aq', ['name.native' => ['fra' => 'oops']]);
+$nativeList = $modified('aq', ['name.native' => ['fra' => ['test']]]);
+$nativeNull = $modified('aq', ['name.native' => ['fra' => null]]);
+$nativeNumericKey = $modified('aq', ['name.native' => ['10' => ['common' => 'ten', 'official' => 'ten']]]);
+$country['translations_after_set'] = [
+    ['id' => 'country-translation-native-scalar', 'result' => outcome(
+        fn () => [$nativeScalar->getTranslation('fra'), $nativeScalar->getTranslation('deu')],
+        mayFail: true
+    )],
+    ['id' => 'country-translation-native-list', 'result' => outcome(
+        fn () => [$nativeList->getTranslation('fra'), $nativeList->getTranslations()['fra']],
+        mayFail: true
+    )],
+    ['id' => 'country-translation-native-null', 'result' => outcome(fn () => $nativeNull->getTranslation('fra'), mayFail: true)],
+    ['id' => 'country-translations-numeric-native-key', 'result' => outcome(fn () => $nativeNumericKey->getTranslations(), mayFail: true)],
+];
 
 foreach (['eg', 'is', 'pa', 'ph', 'tm', 'uy', 'aq'] as $code) {
     $instance = CountryLoader::country($code);

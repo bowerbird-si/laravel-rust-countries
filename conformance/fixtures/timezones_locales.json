@@ -1743,6 +1743,8 @@
         "bgc_IN",
         "bho",
         "bho_IN",
+        "blo",
+        "blo_BJ",
         "bm",
         "bm_ML",
         "bn",
@@ -1781,6 +1783,8 @@
         "ckb_IR",
         "cs",
         "cs_CZ",
+        "csw",
+        "csw_CA",
         "cv",
         "cv_RU",
         "cy",
@@ -1859,6 +1863,7 @@
         "en_GU",
         "en_GY",
         "en_HK",
+        "en_ID",
         "en_IE",
         "en_IL",
         "en_IM",
@@ -2054,6 +2059,8 @@
         "ga",
         "ga_GB",
         "ga_IE",
+        "gaa",
+        "gaa_GH",
         "gd",
         "gd_GB",
         "gl",
@@ -2093,6 +2100,8 @@
         "ia_001",
         "id",
         "id_ID",
+        "ie",
+        "ie_EE",
         "ig",
         "ig_NG",
         "ii",
@@ -2129,6 +2138,8 @@
         "ki",
         "ki_KE",
         "kk",
+        "kk_Cyrl",
+        "kk_Cyrl_KZ",
         "kk_KZ",
         "kkj",
         "kkj_CM",
@@ -2141,10 +2152,14 @@
         "kn",
         "kn_IN",
         "ko",
+        "ko_CN",
         "ko_KP",
         "ko_KR",
         "kok",
-        "kok_IN",
+        "kok_Deva",
+        "kok_Deva_IN",
+        "kok_Latn",
+        "kok_Latn_IN",
         "ks",
         "ks_Arab",
         "ks_Arab_IN",
@@ -2160,6 +2175,15 @@
         "ku_TR",
         "kw",
         "kw_GB",
+        "kxv",
+        "kxv_Deva",
+        "kxv_Deva_IN",
+        "kxv_Latn",
+        "kxv_Latn_IN",
+        "kxv_Orya",
+        "kxv_Orya_IN",
+        "kxv_Telu",
+        "kxv_Telu_IN",
         "ky",
         "ky_KG",
         "lag",
@@ -2168,8 +2192,12 @@
         "lb_LU",
         "lg",
         "lg_UG",
+        "lij",
+        "lij_IT",
         "lkt",
         "lkt_US",
+        "lmo",
+        "lmo_IT",
         "ln",
         "ln_AO",
         "ln_CD",
@@ -2238,6 +2266,9 @@
         "nb_SJ",
         "nd",
         "nd_ZW",
+        "nds",
+        "nds_DE",
+        "nds_NL",
         "ne",
         "ne_IN",
         "ne_NP",
@@ -2256,10 +2287,17 @@
         "nnh",
         "nnh_CM",
         "no",
+        "nqo",
+        "nqo_GN",
+        "nso",
+        "nso_ZA",
         "nus",
         "nus_SS",
         "nyn",
         "nyn_UG",
+        "oc",
+        "oc_ES",
+        "oc_FR",
         "om",
         "om_ET",
         "om_KE",
@@ -2277,6 +2315,8 @@
         "pcm_NG",
         "pl",
         "pl_PL",
+        "prg",
+        "prg_PL",
         "ps",
         "ps_AF",
         "ps_PK",
@@ -2382,6 +2422,9 @@
         "sr_Latn_ME",
         "sr_Latn_RS",
         "sr_Latn_XK",
+        "st",
+        "st_LS",
+        "st_ZA",
         "su",
         "su_Latn",
         "su_Latn_ID",
@@ -2394,6 +2437,11 @@
         "sw_KE",
         "sw_TZ",
         "sw_UG",
+        "syr",
+        "syr_IQ",
+        "syr_SY",
+        "szl",
+        "szl_PL",
         "ta",
         "ta_IN",
         "ta_LK",
@@ -2413,8 +2461,13 @@
         "ti_ET",
         "tk",
         "tk_TM",
+        "tn",
+        "tn_BW",
+        "tn_ZA",
         "to",
         "to_TO",
+        "tok",
+        "tok_001",
         "tr",
         "tr_CY",
         "tr_TR",
@@ -2443,8 +2496,12 @@
         "vai_Latn_LR",
         "vai_Vaii",
         "vai_Vaii_LR",
+        "vec",
+        "vec_IT",
         "vi",
         "vi_VN",
+        "vmw",
+        "vmw_MZ",
         "vun",
         "vun_TZ",
         "wae",
@@ -2453,12 +2510,14 @@
         "wo_SN",
         "xh",
         "xh_ZA",
+        "xnr",
+        "xnr_IN",
         "xog",
         "xog_UG",
         "yav",
         "yav_CM",
         "yi",
-        "yi_001",
+        "yi_UA",
         "yo",
         "yo_BJ",
         "yo_NG",
@@ -2470,7 +2529,10 @@
         "yue_Hans",
         "yue_Hans_CN",
         "yue_Hant",
+        "yue_Hant_CN",
         "yue_Hant_HK",
+        "za",
+        "za_CN",
         "zgh",
         "zgh_MA",
         "zh",
@@ -2478,10 +2540,12 @@
         "zh_Hans_CN",
         "zh_Hans_HK",
         "zh_Hans_MO",
+        "zh_Hans_MY",
         "zh_Hans_SG",
         "zh_Hant",
         "zh_Hant_HK",
         "zh_Hant_MO",
+        "zh_Hant_MY",
         "zh_Hant_TW",
         "zu",
         "zu_ZA"
@@ -2506,6 +2570,7 @@
             "bg",
             "bgc",
             "bho",
+            "blo",
             "bm",
             "bn",
             "bo",
@@ -2522,6 +2587,7 @@
             "chr",
             "ckb",
             "cs",
+            "csw",
             "cv",
             "cy",
             "da",
@@ -2553,6 +2619,7 @@
             "fur",
             "fy",
             "ga",
+            "gaa",
             "gd",
             "gl",
             "gsw",
@@ -2570,6 +2637,7 @@
             "hy",
             "ia",
             "id",
+            "ie",
             "ig",
             "ii",
             "is",
@@ -2587,6 +2655,7 @@
             "khq",
             "ki",
             "kk",
+            "kk_Cyrl",
             "kkj",
             "kl",
             "kln",
@@ -2594,6 +2663,8 @@
             "kn",
             "ko",
             "kok",
+            "kok_Deva",
+            "kok_Latn",
             "ks",
             "ks_Arab",
             "ks_Deva",
@@ -2602,11 +2673,18 @@
             "ksh",
             "ku",
             "kw",
+            "kxv",
+            "kxv_Deva",
+            "kxv_Latn",
+            "kxv_Orya",
+            "kxv_Telu",
             "ky",
             "lag",
             "lb",
             "lg",
+            "lij",
             "lkt",
+            "lmo",
             "ln",
             "lo",
             "lrc",
@@ -2637,14 +2715,18 @@
             "naq",
             "nb",
             "nd",
+            "nds",
             "ne",
             "nl",
             "nmg",
             "nn",
             "nnh",
             "no",
+            "nqo",
+            "nso",
             "nus",
             "nyn",
+            "oc",
             "om",
             "or",
             "os",
@@ -2653,6 +2735,7 @@
             "pa_Guru",
             "pcm",
             "pl",
+            "prg",
             "ps",
             "pt",
             "qu",
@@ -2691,10 +2774,13 @@
             "sr",
             "sr_Cyrl",
             "sr_Latn",
+            "st",
             "su",
             "su_Latn",
             "sv",
             "sw",
+            "syr",
+            "szl",
             "ta",
             "te",
             "teo",
@@ -2702,7 +2788,9 @@
             "th",
             "ti",
             "tk",
+            "tn",
             "to",
+            "tok",
             "tr",
             "tt",
             "twq",
@@ -2717,11 +2805,14 @@
             "vai",
             "vai_Latn",
             "vai_Vaii",
+            "vec",
             "vi",
+            "vmw",
             "vun",
             "wae",
             "wo",
             "xh",
+            "xnr",
             "xog",
             "yav",
             "yi",
@@ -2730,6 +2821,7 @@
             "yue",
             "yue_Hans",
             "yue_Hant",
+            "za",
             "zgh",
             "zh",
             "zh_Hans",
@@ -2741,7 +2833,7 @@
             "en_001",
             "eo_001",
             "ia_001",
-            "yi_001"
+            "tok_001"
         ],
         "150": [
             "en_150"
@@ -2837,6 +2929,7 @@
             "rn_BI"
         ],
         "BJ": [
+            "blo_BJ",
             "fr_BJ",
             "yo_BJ"
         ],
@@ -2869,7 +2962,8 @@
             "dz_BT"
         ],
         "BW": [
-            "en_BW"
+            "en_BW",
+            "tn_BW"
         ],
         "BY": [
             "be_BY",
@@ -2880,6 +2974,7 @@
             "es_BZ"
         ],
         "CA": [
+            "csw_CA",
             "en_CA",
             "fr_CA"
         ],
@@ -2941,8 +3036,11 @@
         "CN": [
             "bo_CN",
             "ii_CN",
+            "ko_CN",
             "ug_CN",
             "yue_Hans_CN",
+            "yue_Hant_CN",
+            "za_CN",
             "zh_Hans_CN"
         ],
         "CO": [
@@ -2978,7 +3076,8 @@
             "dsb_DE",
             "en_DE",
             "hsb_DE",
-            "ksh_DE"
+            "ksh_DE",
+            "nds_DE"
         ],
         "DG": [
             "en_DG"
@@ -3012,7 +3111,8 @@
             "qu_EC"
         ],
         "EE": [
-            "et_EE"
+            "et_EE",
+            "ie_EE"
         ],
         "EG": [
             "ar_EG"
@@ -3030,7 +3130,8 @@
             "ca_ES",
             "es_ES",
             "eu_ES",
-            "gl_ES"
+            "gl_ES",
+            "oc_ES"
         ],
         "ET": [
             "am_ET",
@@ -3061,7 +3162,8 @@
             "br_FR",
             "ca_FR",
             "fr_FR",
-            "gsw_FR"
+            "gsw_FR",
+            "oc_FR"
         ],
         "GA": [
             "fr_GA"
@@ -3092,6 +3194,7 @@
             "en_GH",
             "ff_Adlm_GH",
             "ff_Latn_GH",
+            "gaa_GH",
             "ha_GH"
         ],
         "GI": [
@@ -3109,7 +3212,8 @@
         "GN": [
             "ff_Adlm_GN",
             "ff_Latn_GN",
-            "fr_GN"
+            "fr_GN",
+            "nqo_GN"
         ],
         "GP": [
             "fr_GP"
@@ -3158,6 +3262,7 @@
             "es_IC"
         ],
         "ID": [
+            "en_ID",
             "id_ID",
             "jv_ID",
             "ms_ID",
@@ -3190,9 +3295,14 @@
             "hi_IN",
             "hi_Latn_IN",
             "kn_IN",
-            "kok_IN",
+            "kok_Deva_IN",
+            "kok_Latn_IN",
             "ks_Arab_IN",
             "ks_Deva_IN",
+            "kxv_Deva_IN",
+            "kxv_Latn_IN",
+            "kxv_Orya_IN",
+            "kxv_Telu_IN",
             "mai_IN",
             "ml_IN",
             "mni_Beng_IN",
@@ -3206,7 +3316,8 @@
             "sd_Deva_IN",
             "ta_IN",
             "te_IN",
-            "ur_IN"
+            "ur_IN",
+            "xnr_IN"
         ],
         "IO": [
             "en_IO"
@@ -3214,7 +3325,8 @@
         "IQ": [
             "ar_IQ",
             "ckb_IQ",
-            "lrc_IQ"
+            "lrc_IQ",
+            "syr_IQ"
         ],
         "IR": [
             "ckb_IR",
@@ -3230,7 +3342,10 @@
             "de_IT",
             "fur_IT",
             "it_IT",
-            "sc_IT"
+            "lij_IT",
+            "lmo_IT",
+            "sc_IT",
+            "vec_IT"
         ],
         "JE": [
             "en_JE"
@@ -3292,6 +3407,7 @@
             "en_KY"
         ],
         "KZ": [
+            "kk_Cyrl_KZ",
             "kk_KZ",
             "ru_KZ"
         ],
@@ -3320,7 +3436,8 @@
             "vai_Vaii_LR"
         ],
         "LS": [
-            "en_LS"
+            "en_LS",
+            "st_LS"
         ],
         "LT": [
             "lt_LT"
@@ -3425,12 +3542,15 @@
         "MY": [
             "en_MY",
             "ms_MY",
-            "ta_MY"
+            "ta_MY",
+            "zh_Hans_MY",
+            "zh_Hant_MY"
         ],
         "MZ": [
             "mgh_MZ",
             "pt_MZ",
-            "seh_MZ"
+            "seh_MZ",
+            "vmw_MZ"
         ],
         "NA": [
             "af_NA",
@@ -3466,6 +3586,7 @@
         "NL": [
             "en_NL",
             "fy_NL",
+            "nds_NL",
             "nl_NL"
         ],
         "NO": [
@@ -3516,7 +3637,9 @@
             "ur_PK"
         ],
         "PL": [
-            "pl_PL"
+            "pl_PL",
+            "prg_PL",
+            "szl_PL"
         ],
         "PM": [
             "fr_PM"
@@ -3643,7 +3766,8 @@
         ],
         "SY": [
             "ar_SY",
-            "fr_SY"
+            "fr_SY",
+            "syr_SY"
         ],
         "SZ": [
             "en_SZ"
@@ -3712,7 +3836,8 @@
         ],
         "UA": [
             "ru_UA",
-            "uk_UA"
+            "uk_UA",
+            "yi_UA"
         ],
         "UG": [
             "cgg_UG",
@@ -3784,6 +3909,9 @@
         "ZA": [
             "af_ZA",
             "en_ZA",
+            "nso_ZA",
+            "st_ZA",
+            "tn_ZA",
             "xh_ZA",
             "zu_ZA"
         ],
