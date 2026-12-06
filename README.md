@@ -196,6 +196,12 @@ There is nothing to configure: no files to publish, no provider to register.
 24 tests · 8,211 PHP fixtures (counted by `kit readme`)
 <!-- /kit:counts -->
 
+<!-- kit:related -->
+## Related packages
+
+- [`laravel-go-countries`](https://github.com/bowerbird-si/laravel-go-countries): the Go version of this package.
+<!-- /kit:related -->
+
 ## Contributing
 
 Issues and pull requests are welcome, of any size: bug reports, failing test cases, docs fixes, new
