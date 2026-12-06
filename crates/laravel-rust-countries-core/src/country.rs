@@ -387,6 +387,10 @@ impl Country {
     /// Mirrors `Country::getTranslations()`: the package's translations, overridden by the native
     /// names, overridden by `eng`, which holds the English names. As in PHP's `array_merge()`, a
     /// name with an integer key gets a number of its own, from 0 in order of appearance.
+    ///
+    /// Native names that are neither a list nor a map are left out; PHP throws a `TypeError`
+    /// for them. The order is PHP's for keys that compare consistently: keys that make PHP's
+    /// comparison circular, such as `" 10"`, `"!"` and `10`, can come out in another order.
     #[cfg(feature = "translations")]
     #[must_use]
     pub fn translations(&self) -> IndexMap<String, Value> {

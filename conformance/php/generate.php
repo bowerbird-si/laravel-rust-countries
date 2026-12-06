@@ -412,6 +412,10 @@ $matrixValues = [
     ['1' => 'b', '0' => 'a'], ['2' => 1],
     // Floats an int loses precision against: PHP compares an int with a float as a float.
     9007199254740992.0, (float) PHP_INT_MAX, 4503599627370496.0, -(2.0 ** 63),
+    // Integers beyond PHP's range that one double can't tell apart, an integer at the range's
+    // edge as a string, and two infinities: PHP compares some of these as strings.
+    '9223372036854775807', '9223372036854775809', '-9223372036854775809',
+    '10000000000000000000', '9999999999999999999', '1e500',
 ];
 $operators = ['=', '==', '!=', '<>', '<', '>', '<=', '>=', '===', '!==', 'unknown'];
 $matrix = [];
@@ -641,6 +645,9 @@ $nativeNull = $modified('aq', ['name.native' => ['fra' => null]]);
 $nativeNumericKey = $modified('aq', ['name.native' => ['10' => ['common' => 'ten', 'official' => 'ten']]]);
 $nativeIntegerKeys = $modified('aq', ['name.native' => ['20' => ['common' => 'twenty'], '10' => ['common' => 'ten'], '-2' => ['common' => 'minus two']]]);
 $nativeEdgeIntegerKeys = $modified('aq', ['name.native' => ['9223372036854775808' => ['common' => 'over'], '-9223372036854775808' => ['common' => 'under'], '05' => ['common' => 'padded'], '20' => ['common' => 'twenty']]]);
+$nativeOverflowIntegerKeys = $modified('aq', ['name.native' => ['9223372036854775809' => ['common' => 'higher'], '9223372036854775808' => ['common' => 'lower']]]);
+// Keys that make PHP's comparison circular: " 10" is a number next to "0" and a text next to "!".
+$nativeCircularKeys = $modified('aq', ['name.native' => [' 10' => ['common' => 'spaced ten'], '!' => ['common' => 'bang'], '10' => ['common' => 'ten']]]);
 $nativeTwoLists = $modified('aq', ['name.native' => [['common' => 'first'], ['common' => 'second']]]);
 $nativeNamesScalar = $modified('aq', ['name.native' => 'oops']);
 $nativeNamesFalsy = $modified('aq', ['name.native' => '0']);
@@ -687,6 +694,17 @@ $country['translations_after_set'] = [
     ['id' => 'country-translations-sort-order', 'result' => outcome(fn () => [
         'all' => $nativeSortOrder->getTranslations(),
         'none' => $nativeSortOrder->getTranslation(),
+    ], mayFail: true)],
+    ['id' => 'country-translations-overflow-integer-keys', 'result' => outcome(fn () => [
+        'all' => $nativeOverflowIntegerKeys->getTranslations(),
+        'named' => $askForAll($nativeOverflowIntegerKeys),
+        'none' => $nativeOverflowIntegerKeys->getTranslation(),
+    ], mayFail: true)],
+    // PHP's order here comes from its sort of a circular comparison. The port has the same
+    // entries, and answers every name the same; only which one comes first may differ.
+    ['id' => 'country-translations-circular-keys', 'result' => outcome(fn () => [
+        'all' => $nativeCircularKeys->getTranslations(),
+        'named' => $askForAll($nativeCircularKeys),
     ], mayFail: true)],
 ];
 

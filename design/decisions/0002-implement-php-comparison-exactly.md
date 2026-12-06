@@ -25,11 +25,12 @@ have rules of their own that a Rust `PartialOrd` can't stand in for:
 
 `where_eval.rs` implements the lookup and the operators as PHP 8 does. The comparison of arrays
 walks both as PHP arrays, keyed by an int or a string, in order, borrowing every entry: it compares
-the counts first and allocates nothing.
-matrix that PHP produced through reflection on `operatorForWhere()`: all 5,476 pairs of 74 values
-under 11 operators. A test runs the port over all of it, and again with every list written as a
-JSON object with int keys, which must not change a result. Another fixture holds `get()` over 33
-keys on a crafted target.
+the counts first and allocates nothing. Two numeric strings compare as PHP's `zendi_smart_strcmp()`:
+as numbers, except two integers beyond PHP's range on the same side and two equal infinities,
+which PHP compares as text. The conformance fixtures hold a matrix that PHP produced through
+reflection on `operatorForWhere()`: all 6,400 pairs of 80 values under 11 operators. A test runs the
+port over all of it, and again with every list written as a JSON object with int keys, which must
+not change a result. Another fixture holds `get()` over 33 keys on a crafted target.
 
 ## Consequences
 

@@ -33,8 +33,11 @@ FOLDERS = {
     "geodata": "geodata",
 }
 
-# bundle name -> folder under the crate's data/ that holds it
+# bundle name -> folder under the crate's data/ that holds it. The translations, the boundaries
+# and the SVG flags come from mledoze/countries and keep its licences, so each sits in a folder
+# of its own (see NOTICE and LICENSES/).
 OWN_FOLDERS = {
+    "translations": "translations",
     "geodata": "geojson",
     "flags": "flags",
 }

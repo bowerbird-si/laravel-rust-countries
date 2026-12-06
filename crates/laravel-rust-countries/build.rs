@@ -4,20 +4,23 @@
 
 use std::path::Path;
 
+/// The guides, relative to the crate.
+const GUIDES: [&str; 4] = [
+    "../../README.md",
+    "../../docs/index.md",
+    "../../docs/getting-started.md",
+    "../../docs/migrating-from-php.md",
+];
+
 fn main() {
     println!("cargo::rustc-check-cfg=cfg(user_docs)");
 
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
-    let guides = [
-        "README.md",
-        "docs/index.md",
-        "docs/getting-started.md",
-        "docs/migrating-from-php.md",
-    ];
-    for guide in guides {
-        println!("cargo::rerun-if-changed={}", root.join(guide).display());
-    }
-    if guides.iter().all(|guide| root.join(guide).is_file()) {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    if GUIDES.iter().all(|guide| root.join(guide).is_file()) {
+        // Watched only where they are: a path that doesn't exist would rerun the script always.
+        for guide in GUIDES {
+            println!("cargo::rerun-if-changed={guide}");
+        }
         println!("cargo::rustc-cfg=user_docs");
     }
 }

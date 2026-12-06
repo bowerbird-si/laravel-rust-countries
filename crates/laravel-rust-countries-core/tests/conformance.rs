@@ -1019,6 +1019,10 @@ fn translations_after_set_match_php() {
                 "05": {"common": "key 05"},
             }),
         ),
+        (
+            "country-translations-overflow-integer-keys",
+            json!({"9223372036854775809": {"common": "higher"}, "9223372036854775808": {"common": "lower"}}),
+        ),
     ] {
         let value = &case(rows, id)["result"]["value"];
         let country = modified("aq", &[("name.native", natives)]);
@@ -1050,11 +1054,59 @@ fn translations_after_set_match_php() {
     );
 
     // Native names that are a scalar: a TypeError in PHP, typed `?array` as `getNativeNames()` is.
+    // `translation()` gives None; `translations()`, which can't fail, leaves the names out.
     let scalar_names = modified("aq", &[("name.native", json!("oops"))]);
     assert!(scalar_names.translation(Some("deu")).is_none(), "scalar natives");
-
     let result = &case(rows, "country-translation-native-names-scalar")["result"];
     assert_eq!(result["error"], "TypeError", "native names that are a scalar");
+    let antarctica = country("aq").unwrap();
+    let natives = antarctica.native_names();
+    let expected = &mut fixture("country.json")["translations"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .find(|row| row["id"] == "country-translations-aq")
+        .unwrap()["all"]
+        .clone();
+    // The English names are always merged, with or without native names.
+    for code in natives
+        .into_iter()
+        .flatten()
+        .map(|(code, _)| code)
+        .filter(|code| code.as_str() != "eng")
+    {
+        expected.as_object_mut().unwrap().shift_remove(code);
+    }
+    assert_same(
+        &json!(scalar_names.translations()),
+        expected,
+        "translations() leaves a scalar out",
+    );
+
+    // Keys that make PHP's comparison circular: " 10" is a number next to "0" and a text next to
+    // "!". PHP's sort of such a comparison is its own: the port holds the same names and answers
+    // every one of them the same, and only which one comes first may differ.
+    let value = &case(rows, "country-translations-circular-keys")["result"]["value"];
+    let circular = modified(
+        "aq",
+        &[(
+            "name.native",
+            json!({" 10": {"common": "spaced ten"}, "!": {"common": "bang"}, "10": {"common": "ten"}}),
+        )],
+    );
+    let merged = json!(circular.translations());
+    let sorted = |value: &Value| {
+        let mut keys: Vec<String> = value.as_object().unwrap().keys().cloned().collect();
+        keys.sort();
+        keys
+    };
+    assert_eq!(sorted(&merged), sorted(&value["all"]), "the same names");
+    for (language, expected) in value["named"].as_object().unwrap() {
+        let translation = circular
+            .translation(Some(language))
+            .map_or(Value::Null, Value::Object);
+        assert_same(&translation, expected, &format!("circular: {language}"));
+    }
 }
 
 #[test]

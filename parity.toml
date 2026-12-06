@@ -25,7 +25,7 @@ outputs = ["conformance/fixtures"]
 
 [fixtures]
 # The counting rule is in conformance/README.md.
-count = 7285
+count = 8211
 source = "self"
 
 [parity]
@@ -73,7 +73,7 @@ tests = [
 id = "countries.loader.code_named_like_a_list"
 upstream = "CountryLoader::country('longlist', false), country('longlist') and country('shortlist')"
 status = "diverged"
-reason = "PHP builds a file path from the code, so these read the package's own list files: raw, every country comes back as one record; hydrated, all are decoded and then the mandatory attributes are found missing, on every call. The port looks a code of two characters up and gives InvalidCountry at once."
+reason = "PHP builds a file path from the code, so these read the package's own list files: raw, every country comes back as one record; hydrated, all are decoded once and then the mandatory attributes are found missing on every call. The port looks a code of two characters up and gives InvalidCountry at once."
 tests = [
     "crates/laravel-rust-countries-core/tests/conformance.rs::loader_errors_currencies_and_helpers_match_php",
     "conformance/fixtures/loader.json#country-named-like-the-long-list-raw",
@@ -194,12 +194,13 @@ tests = [
 id = "countries.country.getters_on_reshaped_attributes"
 upstream = "The list and map getters, such as getTlds(), getBorders() and getTranslation(), on an attribute that set() gave another shape"
 status = "diverged"
-reason = "PHP's `?array` getters return whatever array the attribute holds. The port's are typed: a list getter gives None for a map, a map getter gives None for a non-empty list, and translation() gives None where PHP returns a list or throws a TypeError for a scalar. The shipped data always has the declared shape, so this shows only after set()."
+reason = "PHP's `?array` getters return whatever array the attribute holds. The port's are typed: a list getter gives None for a map, a map getter gives None for a non-empty list, and translation() gives None where PHP returns a list or throws a TypeError for a scalar. translations(), which can't fail, leaves native names that are a scalar out, where PHP throws a TypeError. The shipped data always has the declared shape, so this shows only after set()."
 tests = [
     "crates/laravel-rust-countries-core/tests/conformance.rs::lookups_by_code_match_php",
     "crates/laravel-rust-countries-core/tests/conformance.rs::translations_after_set_match_php",
     "conformance/fixtures/country.json#country-tld-on-a-map",
     "conformance/fixtures/country.json#country-translation-native-list",
+    "conformance/fixtures/country.json#country-translation-native-names-scalar",
 ]
 
 [[ability]]
@@ -425,6 +426,17 @@ tests = [
     "conformance/fixtures/country.json#country-translations-sort-order",
     "conformance/fixtures/country.json#country-translations-integer-native-keys",
     "conformance/fixtures/country.json#country-translations-native-list-of-lists",
+    "conformance/fixtures/country.json#country-translations-overflow-integer-keys",
+]
+
+[[ability]]
+id = "countries.country.translations_circular_keys"
+upstream = "Country::getTranslations() with native language keys that make PHP's comparison circular"
+status = "diverged"
+reason = "PHP's ksort() orders keys with a comparison that keys such as ` 10`, `!` and `10` make circular: a number next to one, a text next to the other. PHP's order then comes from its own sort algorithm. The port holds the same names and answers every one of them the same; only which one comes first for getTranslation(null) may differ."
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::translations_after_set_match_php",
+    "conformance/fixtures/country.json#country-translations-circular-keys",
 ]
 
 [[ability]]

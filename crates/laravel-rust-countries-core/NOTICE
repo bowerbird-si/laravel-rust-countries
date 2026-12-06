@@ -31,12 +31,14 @@ THE SOFTWARE.
 
 --------------------------------------------------------------------------------
 The data bundles in laravel-rust-countries-core hold the upstream's own files, and they keep the
-licences of their sources, which the upstream's README credits as follows.
+terms of their sources.
 
-GeoJSON boundaries and SVG flags (data/geojson/, data/flags/):
+Translations and GeoJSON boundaries (data/translations/, data/geojson/):
     mledoze/countries, https://github.com/mledoze/countries. The database is under the Open
     Database License 1.0 and its contents under the Database Contents License 1.0; the texts are in
-    LICENSES/ODbL-1.0.txt and LICENSES/DBCL-1.0.txt.
+    LICENSES/ODbL-1.0.txt and LICENSES/DBCL-1.0.txt. The upstream's README credits the project for
+    its GeoJSON; its translations are the project's data too (2,528 of 2,534 language records are
+    identical at commit fd32420dfec05a0c9737a236fbee066c37f327fc).
 
     "This dataset is made available under the Open Database License:
      http://opendatacommons.org/licenses/odbl/1.0/
@@ -44,11 +46,13 @@ GeoJSON boundaries and SVG flags (data/geojson/, data/flags/):
     Any rights in individual contents of the database are licensed under the Database Contents License:
      http://opendatacommons.org/licenses/dbcl/1.0/"
 
-    The project's README adds today: "Flags are not licensed under the ODbL license; see
-    <https://en.wikipedia.org/wiki/Wikipedia:Copyright_on_emblems> for more information."
+SVG flags (data/flags/):
+    The SVG flags come with the upstream package, which is released under the MIT License. The
+    upstream credits them to mledoze/countries, whose README says today: "Flags are not licensed
+    under the ODbL license; see <https://en.wikipedia.org/wiki/Wikipedia:Copyright_on_emblems>
+    for more information."
 
-Country data, regions, divisions and translations (data/countries.json.gz,
-data/divisions.json.gz, data/translations.json.gz):
+Country data, regions and divisions (data/countries.json.gz, data/divisions.json.gz):
     hexorx/countries, now https://github.com/countries/countries. Licence: MIT.
 
 The upstream's README names these further sources of its data:

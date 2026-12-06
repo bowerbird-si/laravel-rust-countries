@@ -17,5 +17,5 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 - `laravel-rust-countries`, which adds the `country` and `currency` validation rules of the PHP package
   to Laravel for Rust, as `CountryRule` and `CurrencyRule`.
 - Conformance fixtures that the PHP package and Laravel's validator generate, and tests that compare
-  the port with them: every getter of every country, 61 `where` cases, and PHP's comparison operators on
-  5,476 pairs of values.
+  the port with them: every getter of every country, 63 `where` cases, and PHP's comparison operators on
+  6,400 pairs of values.

@@ -23,6 +23,7 @@ crate. The [guide](https://github.com/bowerbird-si/laravel-rust-countries/blob/m
 both.
 
 Community package, not affiliated with Laravel. The code is MIT licensed, see [LICENSE](LICENSE). The
-embedded boundaries and SVG flags are from [mledoze/countries](https://github.com/mledoze/countries)
+embedded translations and boundaries are from [mledoze/countries](https://github.com/mledoze/countries)
 and keep its licences, the Open Database License 1.0 and the Database Contents License 1.0, whose
-texts are in [`LICENSES/`](LICENSES/); [`NOTICE`](NOTICE) has every data credit.
+texts are in [`LICENSES/`](LICENSES/). Its SVG flags come with the upstream package, under the MIT
+License; [`NOTICE`](NOTICE) has every data credit.
