@@ -1,7 +1,7 @@
 # laravel-rust-countries
 
 <!-- kit:badges -->
-[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-countries/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-countries/actions/workflows/ci.yml) [![status: pre-release](https://img.shields.io/badge/status-pre--release-orange?style=flat)](#status-and-licence) [![docs](https://img.shields.io/badge/docs-guide-blue?style=flat&logo=readthedocs)](docs/index.md) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%208%2C211%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE) [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-brightgreen?style=flat&logo=rust)](https://github.com/rust-secure-code/safety-dance/)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-countries/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-countries/actions/workflows/ci.yml) [![status: pre-release](https://img.shields.io/badge/status-pre--release-orange?style=flat)](#status-and-licence) [![docs](https://img.shields.io/badge/docs-guide-blue?style=flat&logo=readthedocs)](docs/index.md) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%208%2C211%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT AND ODbL-1.0](https://img.shields.io/badge/licence-MIT%20AND%20ODbL--1.0-blue?style=flat)](#status-and-licence) [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-brightgreen?style=flat&logo=rust)](https://github.com/rust-secure-code/safety-dance/)
 <!-- /kit:badges -->
 
 Rust port of [`rinvex/countries`](https://github.com/rinvex/countries): ISO 3166-1 country data for
@@ -217,11 +217,17 @@ all of the data. Its data credits [hexorx/countries](https://github.com/countrie
 
 ## Status and licence
 
-Maintenance status: active. The code is MIT licensed, see [LICENSE](LICENSE). The embedded data files
-keep the terms of their sources: MIT for the country data, the divisions and the SVG flags; the Open
-Database License 1.0 and the Database Contents License 1.0 for the translations and the boundaries,
-whose texts are in the core crate's
-[`LICENSES/`](https://github.com/bowerbird-si/laravel-rust-countries/tree/main/LICENSES); and the
-terms in [`NOTICE`](NOTICE) for the time zone and locale tables.
+<!-- kit:licence -->
+Licence: `MIT AND ODbL-1.0`. The [MIT licence](LICENSE) covers the code.
+
+- `laravel-rust-countries`: `MIT`.
+- `laravel-rust-countries-core`: `MIT AND ODbL-1.0`. See [NOTICE](crates/laravel-rust-countries-core/NOTICE) and [LICENSES/](crates/laravel-rust-countries-core/LICENSES/) for bundled data.
+<!-- /kit:licence -->
+
+Maintenance status: active. The embedded data files keep the terms of their sources: the country
+data, the divisions and the SVG flags come under MIT; the translations and the boundaries are
+mledoze/countries data, under the Open Database License 1.0, with its contents under the Database
+Contents License 1.0, whose texts ship in the core crate; and the time zone and locale tables follow
+the terms named in [`NOTICE`](NOTICE).
 
 Community package, not affiliated with Laravel.
