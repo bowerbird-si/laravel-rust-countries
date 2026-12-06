@@ -28,3 +28,47 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+
+--------------------------------------------------------------------------------
+The data bundles in laravel-rust-countries-core hold the upstream's own files, and they keep the
+licences of their sources, which the upstream's README credits as follows.
+
+GeoJSON boundaries and SVG flags (data/geojson/, data/flags/):
+    mledoze/countries, https://github.com/mledoze/countries. The database is under the Open
+    Database License 1.0 and its contents under the Database Contents License 1.0; the texts are in
+    LICENSES/ODbL-1.0.txt and LICENSES/DBCL-1.0.txt.
+
+    "This dataset is made available under the Open Database License:
+     http://opendatacommons.org/licenses/odbl/1.0/
+
+    Any rights in individual contents of the database are licensed under the Database Contents License:
+     http://opendatacommons.org/licenses/dbcl/1.0/"
+
+    The project's README adds today: "Flags are not licensed under the ODbL license; see
+    <https://en.wikipedia.org/wiki/Wikipedia:Copyright_on_emblems> for more information."
+
+Country data, regions, divisions and translations (data/countries.json.gz,
+data/divisions.json.gz, data/translations.json.gz):
+    hexorx/countries, now https://github.com/countries/countries. Licence: MIT.
+
+The upstream's README names these further sources of its data:
+    Currency data: http://www.currency-iso.org
+    Emoji flags: http://unicode.org/emoji/charts/full-emoji-list.html
+    World borders: http://thematicmapping.org/downloads/world_borders.php
+    Other resources:
+        https://en.wikipedia.org
+        https://github.com/annexare/Countries
+        https://github.com/umpirsky/country-list
+        https://github.com/datasets/country-list
+        https://github.com/datasets/country-codes
+        https://github.com/sripaulgit/country-codes
+        https://github.com/alexrabarts/iso_country_codes
+        https://github.com/vincentarelbundock/countrycode
+        https://github.com/lukes/ISO-3166-Countries-with-Regional-Codes
+
+--------------------------------------------------------------------------------
+The time zone and locale tables in data/timezones_locales.json.gz
+
+Time zone names: IANA Time Zone Database, public domain (https://www.iana.org/time-zones).
+Locales by region: ICU data, Copyright (C) 2003 Unicode, Inc., under the Unicode License
+(https://www.unicode.org/license.txt).

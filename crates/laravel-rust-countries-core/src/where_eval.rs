@@ -5,6 +5,7 @@
 //! They are implemented here and checked against `conformance/fixtures/comparison.jsonl`.
 
 use std::borrow::Cow;
+use std::cell::Cell;
 use std::cmp::Ordering;
 
 use serde_json::Value;
@@ -128,26 +129,43 @@ pub(crate) fn lookup<'t>(target: &'t Value, key: Key<'_>) -> Option<&'t Value> {
     }
 }
 
-/// The entries of a PHP array, in order. After `json_decode($json, true)` a JSON list and a JSON
-/// object are the same thing, and an object's canonical decimal keys are int keys.
-fn entries(value: &Value) -> Vec<(Key<'_>, &Value)> {
-    match value {
-        Value::Array(items) => items
-            .iter()
-            .enumerate()
-            .map(|(index, value)| (Key::Index(index), value))
-            .collect(),
-        Value::Object(map) => map.iter().map(|(key, value)| (array_key(key), value)).collect(),
-        _ => Vec::new(),
+/// The entries of a PHP array, in order, borrowed. After `json_decode($json, true)` a JSON list and
+/// a JSON object are the same thing, and an object's canonical decimal keys are int keys.
+enum Entries<'v> {
+    List(std::iter::Enumerate<std::slice::Iter<'v, Value>>),
+    Object(<&'v serde_json::Map<String, Value> as IntoIterator>::IntoIter),
+    None,
+}
+
+impl<'v> Entries<'v> {
+    fn new(value: &'v Value) -> Self {
+        match value {
+            Value::Array(items) => Self::List(items.iter().enumerate()),
+            Value::Object(map) => Self::Object(map.iter()),
+            _ => Self::None,
+        }
     }
 }
 
-/// The value of the entry of a PHP array that has this key.
-fn entry<'e>(entries: &'e [(Key<'_>, &Value)], key: Key<'_>) -> Option<&'e Value> {
-    entries
-        .iter()
-        .find(|(entry_key, _)| *entry_key == key)
-        .map(|(_, value)| *value)
+impl<'v> Iterator for Entries<'v> {
+    type Item = (Key<'v>, &'v Value);
+
+    fn next(&mut self) -> Option<Self::Item> {
+        match self {
+            Self::List(list) => list.next().map(|(index, value)| (Key::Index(index), value)),
+            Self::Object(map) => map.next().map(|(key, value)| (array_key(key), value)),
+            Self::None => None,
+        }
+    }
+}
+
+/// The number of entries of a PHP array.
+fn count(value: &Value) -> usize {
+    match value {
+        Value::Array(items) => items.len(),
+        Value::Object(map) => map.len(),
+        _ => 0,
+    }
 }
 
 /// Read `segments` from `target` for a path without `*`: a borrowed view, nothing is copied.
@@ -218,45 +236,91 @@ fn values(value: &Value) -> Box<dyn Iterator<Item = &Value> + '_> {
 /// Evaluate `$retrieved <operator> $value` as `CountryLoader::operatorForWhere()` does.
 ///
 /// PHP compiles `$a > $b` as `$b < $a`. For arrays that matters, because PHP walks the first
-/// array's keys: two arrays can each be greater than the other.
-pub(crate) fn evaluate(retrieved: &Value, operator: WhereOp, value: &Value) -> bool {
+/// array's keys: two arrays can each be greater than the other. PHP compares two numeric strings
+/// as numbers, and finding the number of a string walks it: a value kept between calls, as in a
+/// query over every country, is walked once.
+pub(crate) fn evaluate_against(retrieved: &Value, operator: WhereOp, value: &Side<'_>) -> bool {
+    let retrieved = Side::new(retrieved);
     match operator {
-        WhereOp::Eq => compare(retrieved, value) == Some(Ordering::Equal),
-        WhereOp::NotEq => compare(retrieved, value) != Some(Ordering::Equal),
-        WhereOp::Lt => compare(retrieved, value) == Some(Ordering::Less),
-        WhereOp::Gt => compare(value, retrieved) == Some(Ordering::Less),
-        WhereOp::Lte => matches!(compare(retrieved, value), Some(Ordering::Less | Ordering::Equal)),
-        WhereOp::Gte => matches!(compare(value, retrieved), Some(Ordering::Less | Ordering::Equal)),
-        WhereOp::StrictEq => strict_eq(retrieved, value),
-        WhereOp::StrictNotEq => !strict_eq(retrieved, value),
+        WhereOp::Eq => compare(&retrieved, value) == Some(Ordering::Equal),
+        WhereOp::NotEq => compare(&retrieved, value) != Some(Ordering::Equal),
+        WhereOp::Lt => compare(&retrieved, value) == Some(Ordering::Less),
+        WhereOp::Gt => compare(value, &retrieved) == Some(Ordering::Less),
+        WhereOp::Lte => matches!(compare(&retrieved, value), Some(Ordering::Less | Ordering::Equal)),
+        WhereOp::Gte => matches!(compare(value, &retrieved), Some(Ordering::Less | Ordering::Equal)),
+        WhereOp::StrictEq => strict_eq(retrieved.value, value.value),
+        WhereOp::StrictNotEq => !strict_eq(retrieved.value, value.value),
     }
 }
 
+/// One comparison of two values, for the tests.
+#[cfg(test)]
+pub(crate) fn evaluate(retrieved: &Value, operator: WhereOp, value: &Value) -> bool {
+    evaluate_against(retrieved, operator, &Side::new(value))
+}
+
+/// One side of a comparison: a value and, once found, the number of a numeric string.
+pub(crate) struct Side<'v> {
+    value: &'v Value,
+    number: Cell<Option<Option<Num>>>,
+}
+
+impl<'v> Side<'v> {
+    pub(crate) fn new(value: &'v Value) -> Self {
+        Self {
+            value,
+            number: Cell::new(None),
+        }
+    }
+
+    /// The number of a numeric string, `None` for any other value.
+    fn numeric(&self) -> Option<Num> {
+        if let Some(number) = self.number.get() {
+            return number;
+        }
+        let number = self.value.as_str().and_then(numeric_string);
+        self.number.set(Some(number));
+        number
+    }
+}
+
+/// PHP's loose comparison of two values.
+pub(crate) fn compare_values(a: &Value, b: &Value) -> Option<Ordering> {
+    compare(&Side::new(a), &Side::new(b))
+}
+
 /// PHP's loose comparison, `$a <=> $b`. `None` only for a NaN, which JSON can't carry.
-pub(crate) fn compare(a: &Value, b: &Value) -> Option<Ordering> {
-    match (a, b) {
+pub(crate) fn compare(a: &Side<'_>, b: &Side<'_>) -> Option<Ordering> {
+    match (a.value, b.value) {
         // PHP compares null with a string as if it were the empty string.
         (Value::Null, Value::String(string)) => Some("".cmp(string.as_str())),
         (Value::String(string), Value::Null) => Some(string.as_str().cmp("")),
         // A bool on either side, and null against anything but a string, compares as booleans.
         (Value::Bool(_), _) | (_, Value::Bool(_)) | (Value::Null, _) | (_, Value::Null) => {
-            Some(to_bool(a).cmp(&to_bool(b)))
+            Some(to_bool(a.value).cmp(&to_bool(b.value)))
         }
         (Value::Number(x), Value::Number(y)) => Some(num_cmp(number(x), number(y))),
-        (Value::Number(x), Value::String(s)) => Some(match numeric_string(s) {
+        (Value::Number(x), Value::String(s)) => Some(match b.numeric() {
             Some(s_num) => num_cmp(number(x), s_num),
             None => number(x).string().as_str().cmp(s.as_str()),
         }),
-        (Value::String(s), Value::Number(y)) => Some(match numeric_string(s) {
+        (Value::String(s), Value::Number(y)) => Some(match a.numeric() {
             Some(s_num) => num_cmp(s_num, number(y)),
             None => s.as_str().cmp(number(y).string().as_str()),
         }),
-        (Value::String(x), Value::String(y)) => Some(match (numeric_string(x), numeric_string(y)) {
-            (Some(x_num), Some(y_num)) => num_cmp(x_num, y_num),
-            // Unless both are numeric, two strings compare as text.
-            _ => x.as_str().cmp(y.as_str()),
+        (Value::String(x), Value::String(y)) => Some(match a.numeric() {
+            Some(x_num) => match b.numeric() {
+                Some(y_num) => num_cmp(x_num, y_num),
+                // Unless both are numeric, two strings compare as text.
+                None => x.as_str().cmp(y.as_str()),
+            },
+            // Unless both are numeric, two strings compare as text, and the second is not
+            // walked: a long request string is not scanned for every country with a text there.
+            None => x.as_str().cmp(y.as_str()),
         }),
-        (Value::Array(_) | Value::Object(_), Value::Array(_) | Value::Object(_)) => array_cmp(a, b),
+        (Value::Array(_) | Value::Object(_), Value::Array(_) | Value::Object(_)) => {
+            array_cmp(a.value, b.value)
+        }
         // An array is greater than anything else.
         (Value::Array(_) | Value::Object(_), _) => Some(Ordering::Greater),
         (_, Value::Array(_) | Value::Object(_)) => Some(Ordering::Less),
@@ -278,10 +342,9 @@ fn strict_eq(a: &Value, b: &Value) -> bool {
         }
         (Value::String(x), Value::String(y)) => x == y,
         (Value::Array(_) | Value::Object(_), Value::Array(_) | Value::Object(_)) => {
-            let (a, b) = (entries(a), entries(b));
-            a.len() == b.len()
-                && a.iter()
-                    .zip(&b)
+            count(a) == count(b)
+                && Entries::new(a)
+                    .zip(Entries::new(b))
                     .all(|((a_key, a), (b_key, b))| a_key == b_key && strict_eq(a, b))
         }
         _ => false,
@@ -293,15 +356,19 @@ fn strict_eq(a: &Value, b: &Value) -> bool {
 /// second lacks makes the first greater. So the result depends on which array comes first: two
 /// arrays can each be less and greater than the other.
 fn array_cmp(a: &Value, b: &Value) -> Option<Ordering> {
-    let (a, b) = (entries(a), entries(b));
-    if a.len() != b.len() {
-        return Some(a.len().cmp(&b.len()));
+    // By count first: a difference is decided without walking either array.
+    let (a_count, b_count) = (count(a), count(b));
+    if a_count != b_count {
+        return Some(a_count.cmp(&b_count));
     }
-    for (key, a_value) in &a {
-        match entry(&b, *key) {
+    for (key, a_value) in Entries::new(a) {
+        let b_value = Entries::new(b)
+            .find(|(b_key, _)| *b_key == key)
+            .map(|(_, value)| value);
+        match b_value {
             None => return Some(Ordering::Greater),
             Some(b_value) => {
-                let ordering = compare(a_value, b_value)?;
+                let ordering = compare_values(a_value, b_value)?;
                 if ordering != Ordering::Equal {
                     return Some(ordering);
                 }
@@ -324,6 +391,7 @@ fn to_bool(value: &Value) -> bool {
 }
 
 /// A number as PHP holds it: an int, or a float.
+#[derive(Clone, Copy)]
 enum Num {
     Int(i64),
     Float(f64),

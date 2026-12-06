@@ -13,7 +13,7 @@ use crate::country::Country;
 use crate::data;
 use crate::error::CountryError;
 use crate::lookup::{Fold, folded_contains};
-use crate::where_eval::{WhereKey, WhereOp, evaluate, get_borrowed, get_path, has_wildcard};
+use crate::where_eval::{Side, WhereKey, WhereOp, evaluate_against, get_borrowed, get_path, has_wildcard};
 
 /// Hydrate the country with the ISO 3166-1 alpha-2 code `code`, in any case.
 ///
@@ -111,18 +111,20 @@ pub fn where_countries<'a>(
     value: impl Into<Value>,
 ) -> IndexMap<&'static str, &'static Value> {
     let (key, operator, value) = (key.into(), operator.into(), value.into());
+    // Kept across the countries, so the number of a numeric string in it is found once.
+    let request = Side::new(&value);
     let mut matches = IndexMap::new();
     match key.segments() {
         None => {
             for (code, country) in data::longlist() {
-                if evaluate(country, operator, &value) {
+                if evaluate_against(country, operator, &request) {
                     matches.insert(code.as_str(), country);
                 }
             }
         }
         Some(segments) if has_wildcard(&segments) => {
             for (code, country) in data::longlist() {
-                if evaluate(&get_path(country, &segments), operator, &value) {
+                if evaluate_against(&get_path(country, &segments), operator, &request) {
                     matches.insert(code.as_str(), country);
                 }
             }
@@ -131,7 +133,7 @@ pub fn where_countries<'a>(
             let null = Value::Null;
             for (code, country) in data::longlist() {
                 let retrieved = get_borrowed(country, &segments).unwrap_or(&null);
-                if evaluate(retrieved, operator, &value) {
+                if evaluate_against(retrieved, operator, &request) {
                     matches.insert(code.as_str(), country);
                 }
             }

@@ -197,6 +197,10 @@ $loaderCases = [
     'country-traversal-translations-raw' => outcome(fn () => CountryLoader::country('../translations/eg', false), mayFail: true),
     'country-traversal-translations-hydrated' => outcome(fn () => CountryLoader::country('../translations/eg'), mayFail: true),
     'country-traversal-outside-package' => outcome(fn () => CountryLoader::country('../../../../package', false), mayFail: true),
+    // A code that names one of the package's own files: the whole list is decoded for it.
+    'country-named-like-the-long-list-raw' => outcome(fn () => count(CountryLoader::country('longlist', false)), mayFail: true),
+    'country-named-like-the-long-list' => outcome(fn () => CountryLoader::country('longlist'), mayFail: true),
+    'country-named-like-the-short-list' => outcome(fn () => CountryLoader::country('SHORTLIST'), mayFail: true),
     'currency-loader-shortlist' => $currenciesShort,
     'currency-loader-longlist' => $currenciesLong,
     'currency-loader-default-argument-is-shortlist' => CurrencyLoader::currencies(),
@@ -342,6 +346,9 @@ $whereSpecs = [
     'eq-international-prefix-string' => ['dialling.international_prefix', '==', '00'],
     'lt-national-prefix-as-strings' => ['dialling.national_prefix', '<', '1'],
     'eq-emoji' => ['extra.emoji', '===', '🇪🇬'],
+    // PHP's json_decode() makes a list of an object whose keys are 0, 1, ...
+    'strict-eq-calling-code-list-from-json-object' => ['dialling.calling_code', '===', json_decode('{"0":"20"}', true)],
+    'eq-borders-list-from-json-object' => ['geo.borders', '==', json_decode('{"0":"ISR","1":"LBY","2":"SDN"}', true)],
 ];
 $whereCases = [];
 foreach ($whereSpecs as $id => $args) {
@@ -602,6 +609,16 @@ foreach ($byCode as $id => $call) {
     $country['by_code'][] = ['id' => "country-{$id}", 'result' => outcome($call, mayFail: true)];
 }
 
+// Every language of the merged translations, asked for by name. An array can't keep an integer key
+// as a string, so the languages name an object, as the application would pass them.
+$askForAll = static function (Country $instance): object {
+    $named = new stdClass();
+    foreach (array_keys($instance->getTranslations()) as $language) {
+        $named->{(string) $language} = $instance->getTranslation($language);
+    }
+
+    return $named;
+};
 foreach (['eg', 'ch', 'bq', 'sh', 'us', 'aq'] as $code) {
     $instance = CountryLoader::country($code);
     $all = $instance->getTranslations();
@@ -609,7 +626,7 @@ foreach (['eg', 'ch', 'bq', 'sh', 'us', 'aq'] as $code) {
         'id' => "country-translations-{$code}",
         'all' => $all,
         // Every language, asked for by name.
-        'named' => array_map(fn ($language) => $instance->getTranslation($language), array_keys($all)),
+        'named' => $askForAll($instance),
         'eng' => $instance->getTranslation('eng'),
         'ENG' => $instance->getTranslation('ENG'),
         'none' => $instance->getTranslation(),
@@ -622,6 +639,18 @@ $nativeScalar = $modified('aq', ['name.native' => ['fra' => 'oops']]);
 $nativeList = $modified('aq', ['name.native' => ['fra' => ['test']]]);
 $nativeNull = $modified('aq', ['name.native' => ['fra' => null]]);
 $nativeNumericKey = $modified('aq', ['name.native' => ['10' => ['common' => 'ten', 'official' => 'ten']]]);
+$nativeIntegerKeys = $modified('aq', ['name.native' => ['20' => ['common' => 'twenty'], '10' => ['common' => 'ten'], '-2' => ['common' => 'minus two']]]);
+$nativeEdgeIntegerKeys = $modified('aq', ['name.native' => ['9223372036854775808' => ['common' => 'over'], '-9223372036854775808' => ['common' => 'under'], '05' => ['common' => 'padded'], '20' => ['common' => 'twenty']]]);
+$nativeTwoLists = $modified('aq', ['name.native' => [['common' => 'first'], ['common' => 'second']]]);
+$nativeNamesScalar = $modified('aq', ['name.native' => 'oops']);
+$nativeNamesFalsy = $modified('aq', ['name.native' => '0']);
+// ksort() with its default flags ranks numbers by value, integer keys and numeric strings alike,
+// then the other keys as text. The eleven integer keys number the first eleven, `10` included.
+$nativeSortOrder = $modified('aq', ['name.native' => array_reduce(
+    ['20', '11', '9', '8', '7', '6', '5', '4', '3', '2', '10', '-0', '1.5', '1e3', '05'],
+    fn (array $natives, string $key) => $natives + [$key => ['common' => "key {$key}"]],
+    []
+)]);
 $country['translations_after_set'] = [
     ['id' => 'country-translation-native-scalar', 'result' => outcome(
         fn () => [$nativeScalar->getTranslation('fra'), $nativeScalar->getTranslation('deu')],
@@ -633,6 +662,32 @@ $country['translations_after_set'] = [
     )],
     ['id' => 'country-translation-native-null', 'result' => outcome(fn () => $nativeNull->getTranslation('fra'), mayFail: true)],
     ['id' => 'country-translations-numeric-native-key', 'result' => outcome(fn () => $nativeNumericKey->getTranslations(), mayFail: true)],
+    // A native name with an integer key: array_merge() numbers the integer keys from 0, in order of
+    // appearance, whatever came before them; a key beyond PHP's integer range stays a string.
+    ['id' => 'country-translations-integer-native-keys', 'result' => outcome(fn () => [
+        'all' => $nativeIntegerKeys->getTranslations(),
+        'named' => $askForAll($nativeIntegerKeys),
+        'none' => $nativeIntegerKeys->getTranslation(),
+        'minus_two' => $nativeIntegerKeys->getTranslation('-2'),
+    ], mayFail: true)],
+    ['id' => 'country-translations-integer-key-limits', 'result' => outcome(fn () => [
+        'all' => $nativeEdgeIntegerKeys->getTranslations(),
+        'named' => $askForAll($nativeEdgeIntegerKeys),
+        'none' => $nativeEdgeIntegerKeys->getTranslation(),
+    ], mayFail: true)],
+    ['id' => 'country-translations-native-list-of-lists', 'result' => outcome(fn () => [
+        'all' => $nativeTwoLists->getTranslations(),
+        'named' => $askForAll($nativeTwoLists),
+        'none' => $nativeTwoLists->getTranslation(),
+    ], mayFail: true)],
+    ['id' => 'country-translation-native-names-scalar', 'result' => outcome(
+        fn () => [$nativeNamesScalar->getTranslation('deu'), $nativeNamesFalsy->getTranslation('deu')],
+        mayFail: true
+    )],
+    ['id' => 'country-translations-sort-order', 'result' => outcome(fn () => [
+        'all' => $nativeSortOrder->getTranslations(),
+        'none' => $nativeSortOrder->getTranslation(),
+    ], mayFail: true)],
 ];
 
 foreach (['eg', 'is', 'pa', 'ph', 'tm', 'uy', 'aq'] as $code) {
@@ -730,6 +785,9 @@ $validationInputs = [
     'kelvin-sign' => "\u{212A}R", 'long-s' => "u\u{017F}d", 'capital-i-with-dot' => "\u{0130}T",
     'dotless-i' => "ıdr", 'trailing-space' => 'us ', 'leading-space' => ' us', 'flag-emoji' => "\u{1F1FA}\u{1F1F8}",
     'digit' => 'U1', 'hyphen' => 'US-', 'newline' => "US\n", 'combining-mark' => "US\u{0301}",
+    // What Laravel treats as blank, the characters of PHP's trim(), and what only looks blank.
+    'nul' => "\0", 'tab' => "\t", 'vertical-tab' => "\u{b}", 'form-feed' => "\u{c}", 'carriage-return' => "\r",
+    'nbsp' => "\u{a0}", 'em-space' => "\u{2003}", 'ideographic-space' => "\u{3000}", 'zero-width-space' => "\u{200b}",
 ];
 $validation = ['rules' => []];
 foreach (['country', 'currency'] as $rule) {

@@ -11,6 +11,17 @@ is used and then kept in memory for the life of the process.
 
 The data changes only with a new release of this crate that follows a new rinvex/countries release.
 
+### Licences of the data
+
+The data files keep the licences of their sources. The country data, the divisions and the
+translations come under MIT. The boundaries and the SVG flags are from
+[mledoze/countries](https://github.com/mledoze/countries): its database is under the Open Database
+License 1.0 and its contents under the Database Contents License 1.0. Read those terms before you
+redistribute the files or build on them. They sit in folders of their own in the crate, which ships
+both licence texts in `LICENSES/`. The time zone and locale tables are from the IANA time zone
+database, which is in the public domain, and from ICU data, under the Unicode License.
+[`NOTICE`](https://github.com/bowerbird-si/laravel-rust-countries/blob/main/NOTICE) names every source.
+
 ## Three sources per country
 
 Like the PHP package, the data holds each country in three places, and they don't always agree:

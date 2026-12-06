@@ -25,7 +25,7 @@ outputs = ["conformance/fixtures"]
 
 [fixtures]
 # The counting rule is in conformance/README.md.
-count = 7257
+count = 7285
 source = "self"
 
 [parity]
@@ -68,6 +68,19 @@ tests = [
     "crates/laravel-rust-countries-core/tests/conformance.rs::loader_errors_currencies_and_helpers_match_php",
     "conformance/fixtures/loader.json#country-traversal-translations-raw",
 ]
+
+[[ability]]
+id = "countries.loader.code_named_like_a_list"
+upstream = "CountryLoader::country('longlist', false), country('longlist') and country('shortlist')"
+status = "diverged"
+reason = "PHP builds a file path from the code, so these read the package's own list files: raw, every country comes back as one record; hydrated, all are decoded and then the mandatory attributes are found missing, on every call. The port looks a code of two characters up and gives InvalidCountry at once."
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::loader_errors_currencies_and_helpers_match_php",
+    "conformance/fixtures/loader.json#country-named-like-the-long-list-raw",
+    "conformance/fixtures/loader.json#country-named-like-the-long-list",
+    "conformance/fixtures/loader.json#country-named-like-the-short-list",
+]
+core = true
 
 [[ability]]
 id = "countries.loader.invalid_country"
@@ -181,7 +194,7 @@ tests = [
 id = "countries.country.getters_on_reshaped_attributes"
 upstream = "The list and map getters, such as getTlds(), getBorders() and getTranslation(), on an attribute that set() gave another shape"
 status = "diverged"
-reason = "PHP's `?array` getters return whatever array the attribute holds. The port's are typed: a list getter gives None for a map, a map getter gives None for a non-empty list, and translation() gives None where PHP returns a list or throws a TypeError for a scalar. The shipped data always has the declared shape, so this shows only after set(). With ten or more integer native language keys, translations() orders those keys as text where PHP orders them as numbers."
+reason = "PHP's `?array` getters return whatever array the attribute holds. The port's are typed: a list getter gives None for a map, a map getter gives None for a non-empty list, and translation() gives None where PHP returns a list or throws a TypeError for a scalar. The shipped data always has the declared shape, so this shows only after set()."
 tests = [
     "crates/laravel-rust-countries-core/tests/conformance.rs::lookups_by_code_match_php",
     "crates/laravel-rust-countries-core/tests/conformance.rs::translations_after_set_match_php",
@@ -223,6 +236,7 @@ status = "covered"
 tests = [
     "crates/laravel-rust-countries-core/tests/conformance.rs::attribute_access_matches_php",
     "conformance/fixtures/country.json#country-get:geo.borders.00",
+    "conformance/fixtures/country.json#country-get:extra.eu_member",
 ]
 core = true
 
@@ -408,6 +422,9 @@ tests = [
     "conformance/fixtures/country.json#country-translations-ch",
     "crates/laravel-rust-countries-core/tests/conformance.rs::translations_after_set_match_php",
     "conformance/fixtures/country.json#country-translations-numeric-native-key",
+    "conformance/fixtures/country.json#country-translations-sort-order",
+    "conformance/fixtures/country.json#country-translations-integer-native-keys",
+    "conformance/fixtures/country.json#country-translations-native-list-of-lists",
 ]
 
 [[ability]]
@@ -418,6 +435,9 @@ tests = [
     "crates/laravel-rust-countries-core/tests/conformance.rs::translations_match_php",
     "conformance/fixtures/country.json#country-translations-eg",
     "conformance/fixtures/country.json#country-translation-native-null",
+    "crates/laravel-rust-countries-core/tests/conformance.rs::translations_after_set_match_php",
+    "conformance/fixtures/country.json#country-translation-native-names-scalar",
+    "conformance/fixtures/country.json#country-translations-integer-key-limits",
 ]
 
 # --- Country: geography ---

@@ -24,7 +24,8 @@ have rules of their own that a Rust `PartialOrd` can't stand in for:
 ## Decision
 
 `where_eval.rs` implements the lookup and the operators as PHP 8 does. The comparison of arrays
-builds both as PHP arrays, keyed by an int or a string, in order. The conformance fixtures hold a
+walks both as PHP arrays, keyed by an int or a string, in order, borrowing every entry: it compares
+the counts first and allocates nothing.
 matrix that PHP produced through reflection on `operatorForWhere()`: all 5,476 pairs of 74 values
 under 11 operators. A test runs the port over all of it, and again with every list written as a
 JSON object with int keys, which must not change a result. Another fixture holds `get()` over 33
@@ -38,3 +39,6 @@ keys on a crafted target.
 - The matrix pins the behaviour of PHP 8.5. A future PHP version that changes the rules shows up as
   a fixture diff when the oracle is re-pinned.
 - A path with `*` allocates the list it compares; a path without it borrows from the long list.
+- The number of a numeric string in the compared value is found once per query, not once per
+  country, and a string is only walked for a number when the other one is numeric: a long request
+  value costs one walk over the long list.

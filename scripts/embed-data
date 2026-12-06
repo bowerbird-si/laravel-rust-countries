@@ -33,6 +33,12 @@ FOLDERS = {
     "geodata": "geodata",
 }
 
+# bundle name -> folder under the crate's data/ that holds it
+OWN_FOLDERS = {
+    "geodata": "geojson",
+    "flags": "flags",
+}
+
 
 def read_text(path: Path) -> str:
     """The file's bytes as text; every upstream file is UTF-8."""
@@ -41,7 +47,10 @@ def read_text(path: Path) -> str:
 
 def write_bundle(name: str, payload: dict) -> None:
     """Write one deterministic bundle: fixed key order, no timestamps, maximum compression."""
-    target = DATA / f"{name}.json.gz"
+    # The boundaries and the SVG flags keep the licences of their source, mledoze/countries, so
+    # each sits in a folder of its own (see NOTICE and LICENSES/).
+    target = DATA / OWN_FOLDERS.get(name, "") / f"{name}.json.gz"
+    target.parent.mkdir(parents=True, exist_ok=True)
     raw = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     target.write_bytes(gzip.compress(raw, compresslevel=9, mtime=0))
     print(f"{target.relative_to(ROOT)}: {len(payload)} entries, {len(raw):,} bytes -> {target.stat().st_size:,}")

@@ -11,7 +11,7 @@ use indexmap::IndexMap;
 use serde_json::{Map, Value};
 
 #[cfg(feature = "translations")]
-use std::collections::BTreeMap;
+use std::cmp::Ordering;
 use std::sync::LazyLock;
 
 #[cfg(any(
@@ -26,7 +26,7 @@ use crate::data;
 use crate::error::CountryError;
 use crate::lookup::{Fold, folded_in};
 #[cfg(feature = "translations")]
-use crate::where_eval::Key;
+use crate::where_eval::compare_values;
 use crate::where_eval::{array_key, lookup};
 
 static EMPTY_MAP: LazyLock<Map<String, Value>> = LazyLock::new(Map::new);
@@ -381,89 +381,94 @@ impl Country {
         self.map_at("languages")
     }
 
-    /// Every name of the country by language code, sorted by code.
+    /// Every name of the country by language code, in PHP's order after its `ksort()`: numbers
+    /// first, by value, then the other codes as text.
     ///
     /// Mirrors `Country::getTranslations()`: the package's translations, overridden by the native
-    /// names, overridden by `eng`, which holds the English names. As in PHP, a native name with
-    /// an integer key is renumbered.
+    /// names, overridden by `eng`, which holds the English names. As in PHP's `array_merge()`, a
+    /// name with an integer key gets a number of its own, from 0 in order of appearance.
     #[cfg(feature = "translations")]
     #[must_use]
-    pub fn translations(&self) -> BTreeMap<String, Value> {
-        let mut merged = BTreeMap::new();
-        if let Some(file) = self.translation_file().and_then(Value::as_object) {
-            merged.extend(file.iter().map(|(code, name)| (code.clone(), name.clone())));
-        }
-        // PHP's array_merge() renumbers integer keys, in order.
-        let mut index = 0;
-        if let Some(natives) = self.native_names() {
-            for (code, name) in natives {
-                match array_key(code) {
-                    Key::Index(_) => {
-                        merged.insert(index.to_string(), name.clone());
-                        index += 1;
-                    }
-                    Key::Name(_) => {
-                        merged.insert(code.clone(), name.clone());
-                    }
+    pub fn translations(&self) -> IndexMap<String, Value> {
+        let mut merged = IndexMap::new();
+        let mut next_integer_key = 0;
+        // A string key is overridden where it stands. An integer key is numbered from 0, in order
+        // of appearance, across the three arrays as PHP's array_merge() does.
+        let mut merge = |names: Vec<(String, Value)>| {
+            for (code, name) in names {
+                if php_integer_key(&code).is_some() {
+                    merged.insert(next_integer_key.to_string(), name);
+                    next_integer_key += 1;
+                } else {
+                    merged.insert(code, name);
                 }
             }
+        };
+        if let Some(file) = self.translation_file().and_then(Value::as_object) {
+            merge(
+                file.iter()
+                    .map(|(code, name)| (code.clone(), name.clone()))
+                    .collect(),
+            );
         }
-        merged.insert("eng".to_owned(), Value::Object(self.english_names().collect()));
-        merged
+        // `getNativeNames() ?: []`: a list or a map, each element an entry of PHP's array.
+        match self.get("name.native") {
+            Some(Value::Object(natives)) => {
+                merge(
+                    natives
+                        .iter()
+                        .map(|(code, name)| (code.clone(), name.clone()))
+                        .collect(),
+                );
+            }
+            Some(Value::Array(natives)) => {
+                merge(
+                    natives
+                        .iter()
+                        .enumerate()
+                        .map(|(index, name)| (index.to_string(), name.clone()))
+                        .collect(),
+                );
+            }
+            _ => {}
+        }
+        merge(vec![(
+            "eng".to_owned(),
+            Value::Object(self.english_names().collect()),
+        )]);
+        // `ksort($result)` with its default flags. PHP's sort is stable, as is this one.
+        let mut sorted: Vec<(String, Value)> = merged.into_iter().collect();
+        sorted.sort_by(|(a, _), (b, _)| ksort_order(a, b));
+        sorted.into_iter().collect()
     }
 
     /// The name of the country in `language_code`, which is case-sensitive as in PHP. An unknown
-    /// code, or none, gives the first language in alphabetical order.
+    /// code, or none, gives the first language of [`translations`](Self::translations).
     ///
     /// Mirrors `Country::getTranslation($languageCode)`. The map is a copy, as PHP returns an
     /// array by value.
     #[cfg(feature = "translations")]
     #[must_use]
     pub fn translation(&self, language_code: Option<&str>) -> Option<Map<String, Value>> {
-        match self.translation_in(language_code.unwrap_or("")) {
-            Some(Value::Object(map)) => Some(map),
-            // `??`: a language that is missing or holds null gives the first one.
-            None | Some(Value::Null) => {
-                self.translation_in(self.first_translation_code()?)
-                    .and_then(|name| match name {
-                        Value::Object(map) => Some(map),
-                        _ => None,
-                    })
-            }
-            // PHP returns a list as it is, and throws a TypeError for a scalar. A map holds
-            // neither, so this gives None either way.
-            Some(_) => None,
+        // A scalar there is a TypeError in `getNativeNames()`, which is typed `?array`.
+        if self
+            .get("name.native")
+            .is_some_and(|natives| !natives.is_array() && !natives.is_object())
+        {
+            return None;
         }
-    }
-
-    /// The name stored under exactly `code`, a copy, in the precedence of `getTranslations()`.
-    #[cfg(feature = "translations")]
-    fn translation_in(&self, code: &str) -> Option<Value> {
-        if code == "eng" {
-            return Some(Value::Object(self.english_names().collect()));
+        let merged = self.translations();
+        // `?? current()`: a language that is missing or holds null gives the first one.
+        let found = language_code
+            .and_then(|code| merged.get(code))
+            .filter(|name| !name.is_null())
+            .or_else(|| merged.values().next());
+        // PHP returns a list as it is, and throws a TypeError for a scalar. A map holds neither,
+        // so this gives None either way.
+        match found {
+            Some(Value::Object(map)) => Some(map.clone()),
+            _ => None,
         }
-        self.native_names()
-            .and_then(|natives| natives.get(code))
-            .or_else(|| self.translation_file().and_then(|file| file.get(code)))
-            .cloned()
-    }
-
-    /// The smallest language code of the three sources: the first after PHP's `ksort`.
-    #[cfg(feature = "translations")]
-    fn first_translation_code(&self) -> Option<&str> {
-        let mut first = Some("eng");
-        let sources = [
-            self.translation_file()
-                .and_then(Value::as_object)
-                .map(|file| file.keys()),
-            self.native_names().map(|natives| natives.keys()),
-        ];
-        for code in sources.into_iter().flatten().flatten() {
-            if first.is_none_or(|current| code.as_str() < current) {
-                first = Some(code);
-            }
-        }
-        first
     }
 
     /// The package's translations for this country: `translations/<code>.json`, with the code
@@ -1005,6 +1010,32 @@ fn is_empty_array(value: &Value) -> bool {
         Value::Object(map) => map.is_empty(),
         _ => true,
     }
+}
+
+/// Whether PHP stores `code` as an integer array key: a canonical decimal, with a `-` or without,
+/// that fits its 64-bit integer. `-0` and a number beyond the range stay string keys.
+#[cfg(feature = "translations")]
+fn php_integer_key(code: &str) -> Option<i64> {
+    let (negative, digits) = code
+        .strip_prefix('-')
+        .map_or((false, code), |digits| (true, digits));
+    let canonical = match digits.as_bytes() {
+        [b'0'] => !negative,
+        [first, rest @ ..] => first.is_ascii_digit() && *first != b'0' && rest.iter().all(u8::is_ascii_digit),
+        _ => false,
+    };
+    canonical.then(|| code.parse().ok()).flatten()
+}
+
+/// PHP's `ksort()` with its default flags, on two keys: an integer key compares as a number and a
+/// string key as PHP compares strings, so a numeric string ranks by its value among the numbers.
+#[cfg(feature = "translations")]
+fn ksort_order(a: &str, b: &str) -> Ordering {
+    let key = |code: &str| match php_integer_key(code) {
+        Some(integer) => Value::from(integer),
+        None => Value::String(code.to_owned()),
+    };
+    compare_values(&key(a), &key(b)).unwrap_or(Ordering::Equal)
 }
 
 #[cfg(feature = "timezones")]

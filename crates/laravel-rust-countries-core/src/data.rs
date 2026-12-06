@@ -2,7 +2,9 @@
 //!
 //! Provenance: each bundle holds every file of one resource folder of `rinvex/countries` v9.1.0
 //! (`7ece458023997be0a1ea2b547b3919818b70a6c1`, MIT), keyed by ISO 3166-1 alpha-2 code and stored
-//! as raw text, byte for byte as PHP reads it. `scripts/embed-data` rebuilds the bundles.
+//! as raw text, byte for byte as PHP reads it. `scripts/embed-data` rebuilds the bundles. The
+//! boundaries and the SVG flags come from mledoze/countries and keep its licences: they sit in
+//! folders of their own, and `NOTICE` and `LICENSES/` in the crate have the terms.
 //!
 //! `timezones_locales.json.gz` is not upstream data: PHP computes those two lists from its runtime
 //! (ICU and tzdata), not from the package. The bundle holds what the pinned conformance image
@@ -44,10 +46,11 @@ static DIVISIONS: LazyLock<Maps> =
     LazyLock::new(|| decode_values(include_bytes!("../data/divisions.json.gz")));
 
 #[cfg(feature = "flags")]
-static FLAGS: LazyLock<RawBundle> = LazyLock::new(|| decode(include_bytes!("../data/flags.json.gz")));
+static FLAGS: LazyLock<RawBundle> = LazyLock::new(|| decode(include_bytes!("../data/flags/flags.json.gz")));
 
 #[cfg(feature = "geodata")]
-static GEODATA: LazyLock<RawBundle> = LazyLock::new(|| decode(include_bytes!("../data/geodata.json.gz")));
+static GEODATA: LazyLock<RawBundle> =
+    LazyLock::new(|| decode(include_bytes!("../data/geojson/geodata.json.gz")));
 
 #[cfg(any(feature = "timezones", feature = "locales"))]
 #[derive(serde::Deserialize)]
@@ -103,8 +106,13 @@ fn countries_file(stem: &str) -> &'static str {
 }
 
 /// Decode `data/<code>.json`, PHP's source for `CountryLoader::country($code, false)`. As in
-/// PHP, the code is matched without regard to case.
+/// PHP, the code is matched without regard to case. Only a code of two characters is looked up:
+/// PHP reads `data/longlist.json` for `longlist`, decodes every country and then fails on the
+/// mandatory attributes, on every call.
 pub(crate) fn country(code: &str) -> Option<IndexMap<String, Value>> {
+    if code.chars().count() != 2 {
+        return None;
+    }
     folded_get(&COUNTRIES, code, Fold::Lower).map(|raw| parse(raw))
 }
 

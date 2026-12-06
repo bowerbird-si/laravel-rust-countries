@@ -115,6 +115,26 @@ fn modified(code: &str, attributes: &[(&str, Value)]) -> Country {
     country
 }
 
+/// The same value with every list written as a JSON object with int keys: PHP's `json_decode()`
+/// makes one array of both.
+fn object_form(value: &Value) -> Value {
+    match value {
+        Value::Array(items) => Value::Object(
+            items
+                .iter()
+                .enumerate()
+                .map(|(index, value)| (index.to_string(), object_form(value)))
+                .collect(),
+        ),
+        Value::Object(map) => Value::Object(
+            map.iter()
+                .map(|(key, value)| (key.clone(), object_form(value)))
+                .collect(),
+        ),
+        other => other.clone(),
+    }
+}
+
 #[cfg(any(feature = "timezones", feature = "locales"))]
 fn strings(values: Option<&[String]>) -> Value {
     Value::Array(
@@ -300,6 +320,31 @@ fn loader_errors_currencies_and_helpers_match_php() {
         assert!(country_raw(code).is_err(), "{id}: PHP gave {expected}");
         assert!(country(code).is_err(), "{id}: PHP gave {expected}");
     }
+
+    // PHP reads `data/longlist.json` for `longlist`: raw, it returns every country; hydrated, it
+    // decodes them all and then throws on the mandatory attributes. The port looks a code of two
+    // characters up, so these are not found at all.
+    let expected = &case(rows, "country-named-like-the-long-list-raw")["value"];
+    assert_eq!(
+        expected,
+        &json!({"ok": true, "value": 250}),
+        "PHP returns the long list"
+    );
+    for (id, code) in [
+        ("country-named-like-the-long-list-raw", "longlist"),
+        ("country-named-like-the-long-list", "longlist"),
+        ("country-named-like-the-short-list", "SHORTLIST"),
+    ] {
+        if id != "country-named-like-the-long-list-raw" {
+            assert_eq!(case(rows, id)["value"]["error"], "Exception", "{id}: PHP throws");
+        }
+        for error in [country(code).unwrap_err(), country_raw(code).unwrap_err()] {
+            assert!(
+                matches!(error, CountryError::InvalidCountry { .. }),
+                "{id}: {error:?}"
+            );
+        }
+    }
     assert!(case(rows, "country-uppercase-code")["value"].as_bool().unwrap());
     assert!(deep_equal(
         &json!(country_raw("EG").unwrap()),
@@ -374,34 +419,42 @@ fn where_matches_php() {
         let Some(args) = spec["args"].as_array() else {
             continue;
         };
-        let run = |key: WhereKey<'_>| {
+        let run = |key: WhereKey<'_>, value: &Value| {
             if args.len() == 2 {
-                where_eq(key, args[1].clone())
+                where_eq(key, value.clone())
             } else {
-                where_countries(key, WhereOp::from(args[1].as_str().unwrap()), args[2].clone())
+                where_countries(key, WhereOp::from(args[1].as_str().unwrap()), value.clone())
             }
         };
-        let result = match &args[0] {
-            Value::Null => run(WhereKey::All),
-            Value::String(key) => run(WhereKey::Dot(key)),
+        let query = |value: &Value| match &args[0] {
+            Value::Null => run(WhereKey::All, value),
+            Value::String(key) => run(WhereKey::Dot(key), value),
             Value::Array(segments) => {
                 let owned: Vec<String> = segments
                     .iter()
                     .map(|segment| segment.as_str().unwrap().to_owned())
                     .collect();
                 let segments: Vec<&str> = owned.iter().map(String::as_str).collect();
-                run(WhereKey::Segments(&segments))
+                run(WhereKey::Segments(&segments), value)
             }
             other => panic!("{id}: unexpected key {other}"),
         };
-        let codes: Vec<&str> = result.keys().copied().collect();
         let expected: Vec<&str> = spec["codes"]
             .as_array()
             .into_iter()
             .flatten()
             .map(|code| code.as_str().unwrap())
             .collect();
-        assert_eq!(codes, expected, "{id}");
+        let value = &args[args.len() - 1];
+        let result = query(value);
+        assert_eq!(result.keys().copied().collect::<Vec<_>>(), expected, "{id}");
+        // The same value with every list written as a JSON object with int keys: PHP's
+        // `json_decode()` makes one array of both, so both find the same countries.
+        let as_object = object_form(value);
+        if &as_object != value {
+            let codes: Vec<_> = query(&as_object).keys().copied().collect();
+            assert_eq!(codes, expected, "{id}: lists as objects");
+        }
         if let Some(flag) = spec.get("includes-nl-whose-own-file-says-9") {
             assert!(flag.as_bool().unwrap(), "{id}");
             // The match is the long list's own record, not a copy of the country's.
@@ -565,7 +618,12 @@ fn attribute_access_matches_php() {
             continue;
         };
         let expected = &row["value"];
-        assert_same(subject.get(key).unwrap_or(&Value::Null), &expected["value"], id);
+        // A stored null and a missing key both read as None: `Some(Null)` is not the same.
+        if expected["value"].is_null() {
+            assert_eq!(subject.get(key), None, "{id}: null");
+        } else {
+            assert_same(subject.get(key).unwrap(), &expected["value"], id);
+        }
         assert_eq!(
             subject.get_or(key, &json!("DEFAULT")),
             &expected["with-default"],
@@ -851,10 +909,13 @@ fn translations_match_php() {
             assert_same(&translation, &row[name], &format!("{id}: {name}"));
         }
         // Every language, asked for by name.
-        let keys: Vec<&String> = row["all"].as_object().unwrap().keys().collect();
-        let named = row["named"].as_array().unwrap();
-        assert_eq!(keys.len(), named.len(), "{id}: one named result per language");
-        for (language, expected) in keys.iter().zip(named) {
+        let named = row["named"].as_object().unwrap();
+        assert_eq!(
+            row["all"].as_object().unwrap().len(),
+            named.len(),
+            "{id}: one named result per language"
+        );
+        for (language, expected) in named {
             let translation = country
                 .translation(Some(language))
                 .map_or(Value::Null, Value::Object);
@@ -916,6 +977,84 @@ fn translations_after_set_match_php() {
     );
     let expected = case(rows, "country-translations-numeric-native-key")["result"]["value"].clone();
     assert_same(&json!(numeric.translations()), &expected, "integer native key");
+
+    // PHP numbers integer keys from 0 in order of appearance, whatever their sign, and the name
+    // is asked for by that number. A key beyond PHP's integer range stays a string, and a list
+    // of names is merged under 0, 1, ... as well.
+    for (id, natives) in [
+        (
+            "country-translations-integer-native-keys",
+            json!({"20": {"common": "twenty"}, "10": {"common": "ten"}, "-2": {"common": "minus two"}}),
+        ),
+        (
+            "country-translations-integer-key-limits",
+            json!({
+                "9223372036854775808": {"common": "over"},
+                "-9223372036854775808": {"common": "under"},
+                "05": {"common": "padded"},
+                "20": {"common": "twenty"},
+            }),
+        ),
+        (
+            "country-translations-native-list-of-lists",
+            json!([{"common": "first"}, {"common": "second"}]),
+        ),
+        (
+            "country-translations-sort-order",
+            json!({
+                "20": {"common": "key 20"},
+                "11": {"common": "key 11"},
+                "9": {"common": "key 9"},
+                "8": {"common": "key 8"},
+                "7": {"common": "key 7"},
+                "6": {"common": "key 6"},
+                "5": {"common": "key 5"},
+                "4": {"common": "key 4"},
+                "3": {"common": "key 3"},
+                "2": {"common": "key 2"},
+                "10": {"common": "key 10"},
+                "-0": {"common": "key -0"},
+                "1.5": {"common": "key 1.5"},
+                "1e3": {"common": "key 1e3"},
+                "05": {"common": "key 05"},
+            }),
+        ),
+    ] {
+        let value = &case(rows, id)["result"]["value"];
+        let country = modified("aq", &[("name.native", natives)]);
+        assert_same(&json!(country.translations()), &value["all"], id);
+        for (language, expected) in value["named"].as_object().into_iter().flatten() {
+            let translation = country
+                .translation(Some(language))
+                .map_or(Value::Null, Value::Object);
+            assert_same(&translation, expected, &format!("{id}: {language}"));
+        }
+        let none = country.translation(None).map_or(Value::Null, Value::Object);
+        assert_same(&none, &value["none"], &format!("{id}: none"));
+    }
+    // A key that was renumbered is gone: `-2` is now `2`, so PHP gives the first language.
+    let integer_keys = modified(
+        "aq",
+        &[(
+            "name.native",
+            json!({"20": {"common": "twenty"}, "10": {"common": "ten"}, "-2": {"common": "minus two"}}),
+        )],
+    );
+    let expected = &case(rows, "country-translations-integer-native-keys")["result"]["value"]["minus_two"];
+    assert_same(
+        &integer_keys
+            .translation(Some("-2"))
+            .map_or(Value::Null, Value::Object),
+        expected,
+        "minus two after renumbering",
+    );
+
+    // Native names that are a scalar: a TypeError in PHP, typed `?array` as `getNativeNames()` is.
+    let scalar_names = modified("aq", &[("name.native", json!("oops"))]);
+    assert!(scalar_names.translation(Some("deu")).is_none(), "scalar natives");
+
+    let result = &case(rows, "country-translation-native-names-scalar")["result"];
+    assert_eq!(result["error"], "TypeError", "native names that are a scalar");
 }
 
 #[test]

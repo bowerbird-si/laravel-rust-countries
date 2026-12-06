@@ -39,28 +39,29 @@
 //! PHP registers the rules by name, to write `'country'` in a rules array. Laravel for Rust has no
 //! such registry: a rule is a type, used on a field as above or passed to
 //! [`Rules::field`](laravel::validation::Rules::field).
+// The README and the guides live in the repository, and their code blocks run as doctests of the
+// crate, so they can't go stale. build.rs sets `user_docs` when the files are there: a packaged
+// crate ships without them. The guides call the methods of every feature, so they run only when
+// all six are on.
+#![cfg_attr(
+    all(
+        doctest,
+        user_docs,
+        feature = "divisions",
+        feature = "flags",
+        feature = "geodata",
+        feature = "translations",
+        feature = "timezones",
+        feature = "locales"
+    ),
+    doc = include_str!("../../../README.md"),
+    doc = include_str!("../../../docs/index.md"),
+    doc = include_str!("../../../docs/getting-started.md"),
+    doc = include_str!("../../../docs/migrating-from-php.md")
+)]
 
 pub use laravel_rust_countries_core::*;
 
 mod rules;
 
 pub use crate::rules::{CountryRule, CurrencyRule, INVALID_COUNTRY_MESSAGE, INVALID_CURRENCY_MESSAGE};
-
-// The README and the guides live in the repository, and their code blocks run as doctests, so
-// they can't go stale. The guides call the methods of every feature, so they run only when all
-// six are on.
-#[cfg(all(
-    doctest,
-    feature = "divisions",
-    feature = "flags",
-    feature = "geodata",
-    feature = "translations",
-    feature = "timezones",
-    feature = "locales"
-))]
-#[doc = include_str!("../../../README.md")]
-#[doc = include_str!("../../../docs/index.md")]
-#[doc = include_str!("../../../docs/getting-started.md")]
-#[doc = include_str!("../../../docs/migrating-from-php.md")]
-#[allow(dead_code)]
-pub struct __UserDocs;
