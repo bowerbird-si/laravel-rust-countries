@@ -5107,6 +5107,38 @@
             }
         },
         {
+            "id": "where-strict-eq-calling-code-list-from-json-object",
+            "value": {
+                "args": [
+                    "dialling.calling_code",
+                    "===",
+                    [
+                        "20"
+                    ]
+                ],
+                "codes": [
+                    "eg"
+                ]
+            }
+        },
+        {
+            "id": "where-eq-borders-list-from-json-object",
+            "value": {
+                "args": [
+                    "geo.borders",
+                    "==",
+                    [
+                        "ISR",
+                        "LBY",
+                        "SDN"
+                    ]
+                ],
+                "codes": [
+                    "eg"
+                ]
+            }
+        },
+        {
             "id": "where-filters-the-longlist",
             "value": {
                 "args": [

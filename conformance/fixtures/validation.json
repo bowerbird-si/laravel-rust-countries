@@ -280,6 +280,89 @@
                 ]
             },
             {
+                "id": "validation-country-nul",
+                "value": "\u0000",
+                "passes": true,
+                "messages": [],
+                "translated-messages": []
+            },
+            {
+                "id": "validation-country-tab",
+                "value": "\t",
+                "passes": true,
+                "messages": [],
+                "translated-messages": []
+            },
+            {
+                "id": "validation-country-vertical-tab",
+                "value": "\u000b",
+                "passes": true,
+                "messages": [],
+                "translated-messages": []
+            },
+            {
+                "id": "validation-country-form-feed",
+                "value": "\f",
+                "passes": false,
+                "messages": [
+                    "validation.invalid_country"
+                ],
+                "translated-messages": [
+                    "The x is not a valid country."
+                ]
+            },
+            {
+                "id": "validation-country-carriage-return",
+                "value": "\r",
+                "passes": true,
+                "messages": [],
+                "translated-messages": []
+            },
+            {
+                "id": "validation-country-nbsp",
+                "value": " ",
+                "passes": false,
+                "messages": [
+                    "validation.invalid_country"
+                ],
+                "translated-messages": [
+                    "The x is not a valid country."
+                ]
+            },
+            {
+                "id": "validation-country-em-space",
+                "value": " ",
+                "passes": false,
+                "messages": [
+                    "validation.invalid_country"
+                ],
+                "translated-messages": [
+                    "The x is not a valid country."
+                ]
+            },
+            {
+                "id": "validation-country-ideographic-space",
+                "value": "　",
+                "passes": false,
+                "messages": [
+                    "validation.invalid_country"
+                ],
+                "translated-messages": [
+                    "The x is not a valid country."
+                ]
+            },
+            {
+                "id": "validation-country-zero-width-space",
+                "value": "​",
+                "passes": false,
+                "messages": [
+                    "validation.invalid_country"
+                ],
+                "translated-messages": [
+                    "The x is not a valid country."
+                ]
+            },
+            {
                 "id": "validation-country-missing",
                 "value": null,
                 "passes": true,
@@ -566,6 +649,89 @@
             {
                 "id": "validation-currency-combining-mark",
                 "value": "UŚ",
+                "passes": false,
+                "messages": [
+                    "validation.invalid_currency"
+                ],
+                "translated-messages": [
+                    "The x is not a valid currency."
+                ]
+            },
+            {
+                "id": "validation-currency-nul",
+                "value": "\u0000",
+                "passes": true,
+                "messages": [],
+                "translated-messages": []
+            },
+            {
+                "id": "validation-currency-tab",
+                "value": "\t",
+                "passes": true,
+                "messages": [],
+                "translated-messages": []
+            },
+            {
+                "id": "validation-currency-vertical-tab",
+                "value": "\u000b",
+                "passes": true,
+                "messages": [],
+                "translated-messages": []
+            },
+            {
+                "id": "validation-currency-form-feed",
+                "value": "\f",
+                "passes": false,
+                "messages": [
+                    "validation.invalid_currency"
+                ],
+                "translated-messages": [
+                    "The x is not a valid currency."
+                ]
+            },
+            {
+                "id": "validation-currency-carriage-return",
+                "value": "\r",
+                "passes": true,
+                "messages": [],
+                "translated-messages": []
+            },
+            {
+                "id": "validation-currency-nbsp",
+                "value": " ",
+                "passes": false,
+                "messages": [
+                    "validation.invalid_currency"
+                ],
+                "translated-messages": [
+                    "The x is not a valid currency."
+                ]
+            },
+            {
+                "id": "validation-currency-em-space",
+                "value": " ",
+                "passes": false,
+                "messages": [
+                    "validation.invalid_currency"
+                ],
+                "translated-messages": [
+                    "The x is not a valid currency."
+                ]
+            },
+            {
+                "id": "validation-currency-ideographic-space",
+                "value": "　",
+                "passes": false,
+                "messages": [
+                    "validation.invalid_currency"
+                ],
+                "translated-messages": [
+                    "The x is not a valid currency."
+                ]
+            },
+            {
+                "id": "validation-currency-zero-width-space",
+                "value": "​",
                 "passes": false,
                 "messages": [
                     "validation.invalid_currency"

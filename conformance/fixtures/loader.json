@@ -101,6 +101,29 @@
             }
         },
         {
+            "id": "country-named-like-the-long-list-raw",
+            "value": {
+                "ok": true,
+                "value": 250
+            }
+        },
+        {
+            "id": "country-named-like-the-long-list",
+            "value": {
+                "ok": false,
+                "error": "Exception",
+                "message": "Missing mandatory country attributes!"
+            }
+        },
+        {
+            "id": "country-named-like-the-short-list",
+            "value": {
+                "ok": false,
+                "error": "Exception",
+                "message": "Missing mandatory country attributes!"
+            }
+        },
+        {
             "id": "currency-loader-shortlist",
             "value": {
                 "AED": "AED",

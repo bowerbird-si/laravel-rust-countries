@@ -1610,60 +1610,60 @@
                     "official": "República Árabe de Egipto"
                 }
             },
-            "named": [
-                {
+            "named": {
+                "ara": {
                     "common": "مصر",
                     "official": "جمهورية مصر العربية"
                 },
-                {
+                "cym": {
                     "common": "Yr Aifft",
                     "official": "Arab Republic of Egypt"
                 },
-                {
+                "deu": {
                     "common": "Ägypten",
                     "official": "Arabische Republik Ägypten"
                 },
-                {
+                "eng": {
                     "common": "Egypt",
                     "official": "Arab Republic of Egypt"
                 },
-                {
+                "fin": {
                     "common": "Egypti",
                     "official": "Egyptin arabitasavalta"
                 },
-                {
+                "fra": {
                     "common": "Égypte",
                     "official": "République arabe d'Égypte"
                 },
-                {
+                "hrv": {
                     "common": "Egipat",
                     "official": "Arapska Republika Egipat"
                 },
-                {
+                "ita": {
                     "common": "Egitto",
                     "official": "Repubblica araba d'Egitto"
                 },
-                {
+                "jpn": {
                     "common": "エジプト",
                     "official": "エジプト·アラブ共和国"
                 },
-                {
+                "nld": {
                     "common": "Egypte",
                     "official": "Arabische Republiek Egypte"
                 },
-                {
+                "por": {
                     "common": "Egito",
                     "official": "República Árabe do Egipto"
                 },
-                {
+                "rus": {
                     "common": "Египет",
                     "official": "Арабская Республика Египет"
                 },
-                {
+                "spa": {
                     "common": "Egipto",
                     "official": "República Árabe de Egipto"
                 }
-            ],
+            },
             "eng": {
                 "common": "Egypt",
                 "official": "Arab Republic of Egypt"
@@ -1737,60 +1737,60 @@
                     "official": "Confederación Suiza"
                 }
             },
-            "named": [
-                {
+            "named": {
+                "deu": {
                     "common": "Schweiz",
                     "official": "Schweizerische Eidgenossenschaft"
                 },
-                {
+                "eng": {
                     "common": "Switzerland",
                     "official": "Swiss Confederation"
                 },
-                {
+                "fin": {
                     "common": "Sveitsi",
                     "official": "Sveitsin valaliitto"
                 },
-                {
+                "fra": {
                     "common": "Suisse",
                     "official": "Confédération suisse"
                 },
-                {
+                "gsw": {
                     "common": "Schweiz",
                     "official": "Schweizerische Eidgenossenschaft"
                 },
-                {
+                "hrv": {
                     "common": "Švicarska",
                     "official": "švicarska Konfederacija"
                 },
-                {
+                "ita": {
                     "common": "Svizzera",
                     "official": "Confederazione Svizzera"
                 },
-                {
+                "jpn": {
                     "common": "スイス",
                     "official": "スイス連邦"
                 },
-                {
+                "nld": {
                     "common": "Zwitserland",
                     "official": "Zwitserse Confederatie"
                 },
-                {
+                "por": {
                     "common": "Suíça",
                     "official": "Confederação Suíça"
                 },
-                {
+                "roh": {
                     "common": "Svizra",
                     "official": "Confederaziun svizra"
                 },
-                {
+                "rus": {
                     "common": "Швейцария",
                     "official": "Швейцарская Конфедерация"
                 },
-                {
+                "spa": {
                     "common": "Suiza",
                     "official": "Confederación Suiza"
                 }
-            ],
+            },
             "eng": {
                 "common": "Switzerland",
                 "official": "Swiss Confederation"
@@ -1820,16 +1820,16 @@
                     "official": "Bonaire, Sint Eustatius and Saba"
                 }
             },
-            "named": [
-                {
+            "named": {
+                "dut": {
                     "common": "Besondere Gemeinde (Niederlande)",
                     "official": "Bonaire, Sint Eustatius und Saba"
                 },
-                {
+                "eng": {
                     "common": "Caribbean Netherlands",
                     "official": "Bonaire, Sint Eustatius and Saba"
                 }
-            ],
+            },
             "eng": {
                 "common": "Caribbean Netherlands",
                 "official": "Bonaire, Sint Eustatius and Saba"
@@ -1855,12 +1855,12 @@
                     "official": "Saint Helena, Ascension and Tristan da Cunha"
                 }
             },
-            "named": [
-                {
+            "named": {
+                "eng": {
                     "common": "Saint Helena",
                     "official": "Saint Helena, Ascension and Tristan da Cunha"
                 }
-            ],
+            },
             "eng": {
                 "common": "Saint Helena",
                 "official": "Saint Helena, Ascension and Tristan da Cunha"
@@ -1926,52 +1926,52 @@
                     "official": "Estados Unidos de América"
                 }
             },
-            "named": [
-                {
+            "named": {
+                "deu": {
                     "common": "Vereinigte Staaten von Amerika",
                     "official": "Vereinigte Staaten von Amerika"
                 },
-                {
+                "eng": {
                     "common": "United States",
                     "official": "United States of America"
                 },
-                {
+                "fin": {
                     "common": "Yhdysvallat",
                     "official": "Amerikan yhdysvallat"
                 },
-                {
+                "fra": {
                     "common": "États-Unis",
                     "official": "Les états-unis d'Amérique"
                 },
-                {
+                "hrv": {
                     "common": "Sjedinjene Američke Države",
                     "official": "Sjedinjene Države Amerike"
                 },
-                {
+                "ita": {
                     "common": "Stati Uniti d'America",
                     "official": "Stati Uniti d'America"
                 },
-                {
+                "jpn": {
                     "common": "アメリカ合衆国",
                     "official": "アメリカ合衆国"
                 },
-                {
+                "nld": {
                     "common": "Verenigde Staten",
                     "official": "Verenigde Staten van Amerika"
                 },
-                {
+                "por": {
                     "common": "Estados Unidos",
                     "official": "Estados Unidos da América"
                 },
-                {
+                "rus": {
                     "common": "Соединённые Штаты Америки",
                     "official": "Соединенные Штаты Америки"
                 },
-                {
+                "spa": {
                     "common": "Estados Unidos",
                     "official": "Estados Unidos de América"
                 }
-            ],
+            },
             "eng": {
                 "common": "United States",
                 "official": "United States of America"
@@ -2041,56 +2041,56 @@
                     "official": "Antártida"
                 }
             },
-            "named": [
-                {
+            "named": {
+                "cym": {
                     "common": "Antarctica",
                     "official": "Antarctica"
                 },
-                {
+                "deu": {
                     "common": "Antarktis",
                     "official": "Antarktika"
                 },
-                {
+                "eng": {
                     "common": "Antarctica",
                     "official": "Antarctica"
                 },
-                {
+                "fin": {
                     "common": "Etelämanner",
                     "official": "Etelämanner"
                 },
-                {
+                "fra": {
                     "common": "Antarctique",
                     "official": "Antarctique"
                 },
-                {
+                "hrv": {
                     "common": "Antarktika",
                     "official": "Antarktika"
                 },
-                {
+                "ita": {
                     "common": "Antartide",
                     "official": "Antartide"
                 },
-                {
+                "jpn": {
                     "common": "南極",
                     "official": "南極大陸"
                 },
-                {
+                "nld": {
                     "common": "Antarctica",
                     "official": "Antarctica"
                 },
-                {
+                "por": {
                     "common": "Antártida",
                     "official": "Antártica"
                 },
-                {
+                "rus": {
                     "common": "Антарктида",
                     "official": "Антарктида"
                 },
-                {
+                "spa": {
                     "common": "Antártida",
                     "official": "Antártida"
                 }
-            ],
+            },
             "eng": {
                 "common": "Antarctica",
                 "official": "Antarctica"
@@ -2702,7 +2702,7 @@
                     "en_001",
                     "eo_001",
                     "ia_001",
-                    "yi_001"
+                    "tok_001"
                 ]
             },
             "flag": null,
@@ -2851,6 +2851,510 @@
                     "spa": {
                         "common": "Antártida",
                         "official": "Antártida"
+                    }
+                }
+            }
+        },
+        {
+            "id": "country-translations-integer-native-keys",
+            "result": {
+                "ok": true,
+                "value": {
+                    "all": {
+                        "0": {
+                            "common": "twenty"
+                        },
+                        "1": {
+                            "common": "ten"
+                        },
+                        "2": {
+                            "common": "minus two"
+                        },
+                        "cym": {
+                            "common": "Antarctica",
+                            "official": "Antarctica"
+                        },
+                        "deu": {
+                            "common": "Antarktis",
+                            "official": "Antarktika"
+                        },
+                        "eng": {
+                            "common": "Antarctica",
+                            "official": "Antarctica"
+                        },
+                        "fin": {
+                            "common": "Etelämanner",
+                            "official": "Etelämanner"
+                        },
+                        "fra": {
+                            "common": "Antarctique",
+                            "official": "Antarctique"
+                        },
+                        "hrv": {
+                            "common": "Antarktika",
+                            "official": "Antarktika"
+                        },
+                        "ita": {
+                            "common": "Antartide",
+                            "official": "Antartide"
+                        },
+                        "jpn": {
+                            "common": "南極",
+                            "official": "南極大陸"
+                        },
+                        "nld": {
+                            "common": "Antarctica",
+                            "official": "Antarctica"
+                        },
+                        "por": {
+                            "common": "Antártida",
+                            "official": "Antártica"
+                        },
+                        "rus": {
+                            "common": "Антарктида",
+                            "official": "Антарктида"
+                        },
+                        "spa": {
+                            "common": "Antártida",
+                            "official": "Antártida"
+                        }
+                    },
+                    "named": {
+                        "0": {
+                            "common": "twenty"
+                        },
+                        "1": {
+                            "common": "ten"
+                        },
+                        "2": {
+                            "common": "minus two"
+                        },
+                        "cym": {
+                            "common": "Antarctica",
+                            "official": "Antarctica"
+                        },
+                        "deu": {
+                            "common": "Antarktis",
+                            "official": "Antarktika"
+                        },
+                        "eng": {
+                            "common": "Antarctica",
+                            "official": "Antarctica"
+                        },
+                        "fin": {
+                            "common": "Etelämanner",
+                            "official": "Etelämanner"
+                        },
+                        "fra": {
+                            "common": "Antarctique",
+                            "official": "Antarctique"
+                        },
+                        "hrv": {
+                            "common": "Antarktika",
+                            "official": "Antarktika"
+                        },
+                        "ita": {
+                            "common": "Antartide",
+                            "official": "Antartide"
+                        },
+                        "jpn": {
+                            "common": "南極",
+                            "official": "南極大陸"
+                        },
+                        "nld": {
+                            "common": "Antarctica",
+                            "official": "Antarctica"
+                        },
+                        "por": {
+                            "common": "Antártida",
+                            "official": "Antártica"
+                        },
+                        "rus": {
+                            "common": "Антарктида",
+                            "official": "Антарктида"
+                        },
+                        "spa": {
+                            "common": "Antártida",
+                            "official": "Antártida"
+                        }
+                    },
+                    "none": {
+                        "common": "twenty"
+                    },
+                    "minus_two": {
+                        "common": "twenty"
+                    }
+                }
+            }
+        },
+        {
+            "id": "country-translations-integer-key-limits",
+            "result": {
+                "ok": true,
+                "value": {
+                    "all": {
+                        "0": {
+                            "common": "under"
+                        },
+                        "1": {
+                            "common": "twenty"
+                        },
+                        "05": {
+                            "common": "padded"
+                        },
+                        "9223372036854775808": {
+                            "common": "over"
+                        },
+                        "cym": {
+                            "common": "Antarctica",
+                            "official": "Antarctica"
+                        },
+                        "deu": {
+                            "common": "Antarktis",
+                            "official": "Antarktika"
+                        },
+                        "eng": {
+                            "common": "Antarctica",
+                            "official": "Antarctica"
+                        },
+                        "fin": {
+                            "common": "Etelämanner",
+                            "official": "Etelämanner"
+                        },
+                        "fra": {
+                            "common": "Antarctique",
+                            "official": "Antarctique"
+                        },
+                        "hrv": {
+                            "common": "Antarktika",
+                            "official": "Antarktika"
+                        },
+                        "ita": {
+                            "common": "Antartide",
+                            "official": "Antartide"
+                        },
+                        "jpn": {
+                            "common": "南極",
+                            "official": "南極大陸"
+                        },
+                        "nld": {
+                            "common": "Antarctica",
+                            "official": "Antarctica"
+                        },
+                        "por": {
+                            "common": "Antártida",
+                            "official": "Antártica"
+                        },
+                        "rus": {
+                            "common": "Антарктида",
+                            "official": "Антарктида"
+                        },
+                        "spa": {
+                            "common": "Antártida",
+                            "official": "Antártida"
+                        }
+                    },
+                    "named": {
+                        "0": {
+                            "common": "under"
+                        },
+                        "1": {
+                            "common": "twenty"
+                        },
+                        "05": {
+                            "common": "padded"
+                        },
+                        "9223372036854775808": {
+                            "common": "over"
+                        },
+                        "cym": {
+                            "common": "Antarctica",
+                            "official": "Antarctica"
+                        },
+                        "deu": {
+                            "common": "Antarktis",
+                            "official": "Antarktika"
+                        },
+                        "eng": {
+                            "common": "Antarctica",
+                            "official": "Antarctica"
+                        },
+                        "fin": {
+                            "common": "Etelämanner",
+                            "official": "Etelämanner"
+                        },
+                        "fra": {
+                            "common": "Antarctique",
+                            "official": "Antarctique"
+                        },
+                        "hrv": {
+                            "common": "Antarktika",
+                            "official": "Antarktika"
+                        },
+                        "ita": {
+                            "common": "Antartide",
+                            "official": "Antartide"
+                        },
+                        "jpn": {
+                            "common": "南極",
+                            "official": "南極大陸"
+                        },
+                        "nld": {
+                            "common": "Antarctica",
+                            "official": "Antarctica"
+                        },
+                        "por": {
+                            "common": "Antártida",
+                            "official": "Antártica"
+                        },
+                        "rus": {
+                            "common": "Антарктида",
+                            "official": "Антарктида"
+                        },
+                        "spa": {
+                            "common": "Antártida",
+                            "official": "Antártida"
+                        }
+                    },
+                    "none": {
+                        "common": "under"
+                    }
+                }
+            }
+        },
+        {
+            "id": "country-translations-native-list-of-lists",
+            "result": {
+                "ok": true,
+                "value": {
+                    "all": {
+                        "0": {
+                            "common": "first"
+                        },
+                        "1": {
+                            "common": "second"
+                        },
+                        "cym": {
+                            "common": "Antarctica",
+                            "official": "Antarctica"
+                        },
+                        "deu": {
+                            "common": "Antarktis",
+                            "official": "Antarktika"
+                        },
+                        "eng": {
+                            "common": "Antarctica",
+                            "official": "Antarctica"
+                        },
+                        "fin": {
+                            "common": "Etelämanner",
+                            "official": "Etelämanner"
+                        },
+                        "fra": {
+                            "common": "Antarctique",
+                            "official": "Antarctique"
+                        },
+                        "hrv": {
+                            "common": "Antarktika",
+                            "official": "Antarktika"
+                        },
+                        "ita": {
+                            "common": "Antartide",
+                            "official": "Antartide"
+                        },
+                        "jpn": {
+                            "common": "南極",
+                            "official": "南極大陸"
+                        },
+                        "nld": {
+                            "common": "Antarctica",
+                            "official": "Antarctica"
+                        },
+                        "por": {
+                            "common": "Antártida",
+                            "official": "Antártica"
+                        },
+                        "rus": {
+                            "common": "Антарктида",
+                            "official": "Антарктида"
+                        },
+                        "spa": {
+                            "common": "Antártida",
+                            "official": "Antártida"
+                        }
+                    },
+                    "named": {
+                        "0": {
+                            "common": "first"
+                        },
+                        "1": {
+                            "common": "second"
+                        },
+                        "cym": {
+                            "common": "Antarctica",
+                            "official": "Antarctica"
+                        },
+                        "deu": {
+                            "common": "Antarktis",
+                            "official": "Antarktika"
+                        },
+                        "eng": {
+                            "common": "Antarctica",
+                            "official": "Antarctica"
+                        },
+                        "fin": {
+                            "common": "Etelämanner",
+                            "official": "Etelämanner"
+                        },
+                        "fra": {
+                            "common": "Antarctique",
+                            "official": "Antarctique"
+                        },
+                        "hrv": {
+                            "common": "Antarktika",
+                            "official": "Antarktika"
+                        },
+                        "ita": {
+                            "common": "Antartide",
+                            "official": "Antartide"
+                        },
+                        "jpn": {
+                            "common": "南極",
+                            "official": "南極大陸"
+                        },
+                        "nld": {
+                            "common": "Antarctica",
+                            "official": "Antarctica"
+                        },
+                        "por": {
+                            "common": "Antártida",
+                            "official": "Antártica"
+                        },
+                        "rus": {
+                            "common": "Антарктида",
+                            "official": "Антарктида"
+                        },
+                        "spa": {
+                            "common": "Antártida",
+                            "official": "Antártida"
+                        }
+                    },
+                    "none": {
+                        "common": "first"
+                    }
+                }
+            }
+        },
+        {
+            "id": "country-translation-native-names-scalar",
+            "result": {
+                "ok": false,
+                "error": "TypeError",
+                "message": "Rinvex\\Country\\Country::getNativeNames(): Return value must be of type ?array, string returned"
+            }
+        },
+        {
+            "id": "country-translations-sort-order",
+            "result": {
+                "ok": true,
+                "value": {
+                    "all": {
+                        "0": {
+                            "common": "key 20"
+                        },
+                        "-0": {
+                            "common": "key -0"
+                        },
+                        "1": {
+                            "common": "key 11"
+                        },
+                        "1.5": {
+                            "common": "key 1.5"
+                        },
+                        "2": {
+                            "common": "key 9"
+                        },
+                        "3": {
+                            "common": "key 8"
+                        },
+                        "4": {
+                            "common": "key 7"
+                        },
+                        "5": {
+                            "common": "key 6"
+                        },
+                        "05": {
+                            "common": "key 05"
+                        },
+                        "6": {
+                            "common": "key 5"
+                        },
+                        "7": {
+                            "common": "key 4"
+                        },
+                        "8": {
+                            "common": "key 3"
+                        },
+                        "9": {
+                            "common": "key 2"
+                        },
+                        "10": {
+                            "common": "key 10"
+                        },
+                        "1e3": {
+                            "common": "key 1e3"
+                        },
+                        "cym": {
+                            "common": "Antarctica",
+                            "official": "Antarctica"
+                        },
+                        "deu": {
+                            "common": "Antarktis",
+                            "official": "Antarktika"
+                        },
+                        "eng": {
+                            "common": "Antarctica",
+                            "official": "Antarctica"
+                        },
+                        "fin": {
+                            "common": "Etelämanner",
+                            "official": "Etelämanner"
+                        },
+                        "fra": {
+                            "common": "Antarctique",
+                            "official": "Antarctique"
+                        },
+                        "hrv": {
+                            "common": "Antarktika",
+                            "official": "Antarktika"
+                        },
+                        "ita": {
+                            "common": "Antartide",
+                            "official": "Antartide"
+                        },
+                        "jpn": {
+                            "common": "南極",
+                            "official": "南極大陸"
+                        },
+                        "nld": {
+                            "common": "Antarctica",
+                            "official": "Antarctica"
+                        },
+                        "por": {
+                            "common": "Antártida",
+                            "official": "Antártica"
+                        },
+                        "rus": {
+                            "common": "Антарктида",
+                            "official": "Антарктида"
+                        },
+                        "spa": {
+                            "common": "Antártida",
+                            "official": "Antártida"
+                        }
+                    },
+                    "none": {
+                        "common": "key 20"
                     }
                 }
             }
