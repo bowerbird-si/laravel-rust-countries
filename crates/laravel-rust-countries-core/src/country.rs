@@ -26,7 +26,7 @@ use crate::data;
 use crate::error::CountryError;
 use crate::lookup::{Fold, folded_in};
 #[cfg(feature = "translations")]
-use crate::where_eval::compare_values;
+use crate::where_eval::PhpKey;
 use crate::where_eval::{array_key, lookup};
 
 static EMPTY_MAP: LazyLock<Map<String, Value>> = LazyLock::new(Map::new);
@@ -381,8 +381,9 @@ impl Country {
         self.map_at("languages")
     }
 
-    /// Every name of the country by language code, in PHP's order after its `ksort()`: numbers
-    /// first, by value, then the other codes as text.
+    /// Every name of the country by language code, in PHP's order after its `ksort()`: an integer
+    /// key compares as a number and a string key as PHP compares strings, so a numeric string
+    /// ranks by its value among the numbers, and the other keys as text.
     ///
     /// Mirrors `Country::getTranslations()`: the package's translations, overridden by the native
     /// names, overridden by `eng`, which holds the English names. As in PHP's `array_merge()`, a
@@ -440,10 +441,32 @@ impl Country {
             "eng".to_owned(),
             Value::Object(self.english_names().collect()),
         )]);
-        // `ksort($result)` with its default flags. PHP's sort is stable, as is this one.
-        let mut sorted: Vec<(String, Value)> = merged.into_iter().collect();
-        sorted.sort_by(|(a, _), (b, _)| ksort_order(a, b));
-        sorted.into_iter().collect()
+        // `ksort($result)` with its default flags: each key is classified once, and an insertion
+        // sort keeps PHP's stable order. It also keeps its head where keys make PHP's comparison
+        // circular, where Rust's `sort_by` may panic and PHP's order is its own.
+        let mut codes: Vec<String> = merged.keys().cloned().collect();
+        let keys: Vec<PhpKey<'_>> = codes.iter().map(|code| PhpKey::of(code)).collect();
+        let mut names: Vec<Value> = merged.into_values().collect();
+        let mut positions: Vec<usize> = (0..keys.len()).collect();
+        for i in 1..positions.len() {
+            let mut slot = i;
+            while slot > 0 && keys[positions[i]].compare(keys[positions[slot - 1]]) == Ordering::Less {
+                slot -= 1;
+            }
+            if slot != i {
+                let position = positions.remove(i);
+                positions.insert(slot, position);
+            }
+        }
+        positions
+            .into_iter()
+            .map(|position| {
+                (
+                    std::mem::take(&mut codes[position]),
+                    std::mem::take(&mut names[position]),
+                )
+            })
+            .collect()
     }
 
     /// The name of the country in `language_code`, which is case-sensitive as in PHP. An unknown
@@ -1019,7 +1042,7 @@ fn is_empty_array(value: &Value) -> bool {
 /// Whether PHP stores `code` as an integer array key: a canonical decimal, with a `-` or without,
 /// that fits its 64-bit integer. `-0` and a number beyond the range stay string keys.
 #[cfg(feature = "translations")]
-fn php_integer_key(code: &str) -> Option<i64> {
+pub(crate) fn php_integer_key(code: &str) -> Option<i64> {
     let (negative, digits) = code
         .strip_prefix('-')
         .map_or((false, code), |digits| (true, digits));
@@ -1029,17 +1052,6 @@ fn php_integer_key(code: &str) -> Option<i64> {
         _ => false,
     };
     canonical.then(|| code.parse().ok()).flatten()
-}
-
-/// PHP's `ksort()` with its default flags, on two keys: an integer key compares as a number and a
-/// string key as PHP compares strings, so a numeric string ranks by its value among the numbers.
-#[cfg(feature = "translations")]
-fn ksort_order(a: &str, b: &str) -> Ordering {
-    let key = |code: &str| match php_integer_key(code) {
-        Some(integer) => Value::from(integer),
-        None => Value::String(code.to_owned()),
-    };
-    compare_values(&key(a), &key(b)).unwrap_or(Ordering::Equal)
 }
 
 #[cfg(feature = "timezones")]

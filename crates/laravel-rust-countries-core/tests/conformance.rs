@@ -857,6 +857,18 @@ fn lookups_by_code_match_php() {
                 let c = modified("be", &[("languages", Value::Object(languages))]);
                 json!([text(c.language(Some("fra"))), text(c.language(None))])
             }
+            // A literal dotted key next to the map: `get()` finds it first, and so does language().
+            "country-language-literal-key-beside-the-map" => {
+                let mut attributes = country_raw("eg").unwrap();
+                attributes.insert("languages.ara".to_owned(), json!("literal"));
+                let c = Country::new(attributes).unwrap();
+                json!([
+                    text(c.get("languages.ara").and_then(Value::as_str)),
+                    text(c.language(Some("ara"))),
+                    text(c.language(Some("ARA"))),
+                    text(c.language(Some("deu"))),
+                ])
+            }
             other => panic!("no lookup for {other}"),
         };
         if id == "country-tld-on-a-map" {

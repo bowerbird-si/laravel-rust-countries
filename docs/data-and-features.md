@@ -13,13 +13,15 @@ The data changes only with a new release of this crate that follows a new rinvex
 
 ### Licences of the data
 
-The data files keep the terms of their sources. The country data and the divisions come under MIT,
-and so do the SVG flags, which come with the upstream package. The translations and the boundaries
-are from [mledoze/countries](https://github.com/mledoze/countries): its database is under the Open
-Database License 1.0 and its contents under the Database Contents License 1.0. Read those terms
-before you redistribute the files or build on them. They sit in folders of their own in the crate,
-which ships both licence texts in `LICENSES/`. The time zone and locale tables are from the IANA
-time zone database, which is in the public domain, and from ICU data, under the Unicode License.
+The data files keep the terms of their sources. The country data and the divisions come under MIT.
+The SVG flags come with the upstream package, which is released under the MIT License;
+mledoze/countries, which the upstream credits for them, says they are not licensed under the ODbL.
+The translations and the boundaries are from
+[mledoze/countries](https://github.com/mledoze/countries): its database is under the Open Database
+License 1.0 and its contents under the Database Contents License 1.0. Read those terms before you
+redistribute the files or build on them. They sit in folders of their own in the crate, which ships
+both licence texts in `LICENSES/`. The time zone and locale tables are from the IANA time zone
+database, which is in the public domain, and from ICU data, under the Unicode License.
 [`NOTICE`](https://github.com/bowerbird-si/laravel-rust-countries/blob/main/NOTICE) names every source.
 
 ## Three sources per country

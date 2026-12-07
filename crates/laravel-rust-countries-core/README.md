@@ -25,5 +25,6 @@ both.
 Community package, not affiliated with Laravel. The code is MIT licensed, see [LICENSE](LICENSE). The
 embedded translations and boundaries are from [mledoze/countries](https://github.com/mledoze/countries)
 and keep its licences, the Open Database License 1.0 and the Database Contents License 1.0, whose
-texts are in [`LICENSES/`](LICENSES/). Its SVG flags come with the upstream package, under the MIT
-License; [`NOTICE`](NOTICE) has every data credit.
+texts are in [`LICENSES/`](LICENSES/). The SVG flags come with the upstream package, which is released
+under the MIT License; mledoze/countries, which the upstream credits for them, says they are not
+licensed under the ODbL. [`NOTICE`](NOTICE) has every data credit.

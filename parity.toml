@@ -25,7 +25,7 @@ outputs = ["conformance/fixtures"]
 
 [fixtures]
 # The counting rule is in conformance/README.md.
-count = 8211
+count = 8870
 source = "self"
 
 [parity]
@@ -123,6 +123,7 @@ tests = [
     "crates/laravel-rust-countries-core/src/where_eval.rs::get_follows_php_dot_and_wildcard_rules",
     "conformance/fixtures/where.json#where-lt-area-non-numeric-string",
     "conformance/fixtures/where.json#where-two-arg-region-africa",
+    "conformance/fixtures/where.json#where-eq-numeric-with-overflowing-exponent",
     "conformance/fixtures/where.json#where-gt-whole-geo-reordered",
     "conformance/fixtures/where.json#where-strict-eq-empty-list",
 ]
@@ -400,6 +401,7 @@ tests = [
     "conformance/fixtures/country.json#country-language-ch-fra",
     "conformance/fixtures/country.json#country-language-final-sigma",
     "conformance/fixtures/country.json#country-language-literal-dotted-key",
+    "conformance/fixtures/country.json#country-language-literal-key-beside-the-map",
     "conformance/fixtures/country.json#country-language-dotted-code",
     "conformance/fixtures/country.json#country-language-dotted-code-int",
 ]
@@ -433,7 +435,7 @@ tests = [
 id = "countries.country.translations_circular_keys"
 upstream = "Country::getTranslations() with native language keys that make PHP's comparison circular"
 status = "diverged"
-reason = "PHP's ksort() orders keys with a comparison that keys such as ` 10`, `!` and `10` make circular: a number next to one, a text next to the other. PHP's order then comes from its own sort algorithm. The port holds the same names and answers every one of them the same; only which one comes first for getTranslation(null) may differ."
+reason = "PHP's ksort() orders keys with a comparison that keys such as ` 10`, `!` and `10` (renumbered to `0` by the merge) make circular: a number next to one, a text next to the other. PHP's order then comes from its own sort algorithm. The port holds the same names and answers every one of them the same; only which one comes first for getTranslation(null) may differ."
 tests = [
     "crates/laravel-rust-countries-core/tests/conformance.rs::translations_after_set_match_php",
     "conformance/fixtures/country.json#country-translations-circular-keys",

@@ -131,20 +131,27 @@ pub(crate) fn lookup<'t>(target: &'t Value, key: Key<'_>) -> Option<&'t Value> {
 }
 
 /// The entries of a PHP array, in order, borrowed. After `json_decode($json, true)` a JSON list and
-/// a JSON object are the same thing, and an object's canonical decimal keys are int keys.
-enum Entries<'v> {
+/// a JSON object are the same thing, and an object's canonical decimal keys are int keys. The keys
+/// of the compared value's objects were classified once, in its [`Numbers`].
+struct Entries<'v> {
+    kind: EntriesKind<'v>,
+    numbers: &'v Numbers,
+}
+
+enum EntriesKind<'v> {
     List(std::iter::Enumerate<std::slice::Iter<'v, Value>>),
     Object(<&'v serde_json::Map<String, Value> as IntoIterator>::IntoIter),
     None,
 }
 
 impl<'v> Entries<'v> {
-    fn new(value: &'v Value) -> Self {
-        match value {
-            Value::Array(items) => Self::List(items.iter().enumerate()),
-            Value::Object(map) => Self::Object(map.iter()),
-            _ => Self::None,
-        }
+    fn new(value: &'v Value, numbers: &'v Numbers) -> Self {
+        let kind = match value {
+            Value::Array(items) => EntriesKind::List(items.iter().enumerate()),
+            Value::Object(map) => EntriesKind::Object(map.iter()),
+            _ => EntriesKind::None,
+        };
+        Self { kind, numbers }
     }
 }
 
@@ -152,10 +159,10 @@ impl<'v> Iterator for Entries<'v> {
     type Item = (Key<'v>, &'v Value);
 
     fn next(&mut self) -> Option<Self::Item> {
-        match self {
-            Self::List(list) => list.next().map(|(index, value)| (Key::Index(index), value)),
-            Self::Object(map) => map.next().map(|(key, value)| (array_key(key), value)),
-            Self::None => None,
+        match &mut self.kind {
+            EntriesKind::List(list) => list.next().map(|(index, value)| (Key::Index(index), value)),
+            EntriesKind::Object(map) => map.next().map(|(key, value)| (self.numbers.key(key), value)),
+            EntriesKind::None => None,
         }
     }
 }
@@ -195,9 +202,12 @@ impl<'a> Path<'a> {
                 }
             })
             .collect();
-        let wildcard_from: Vec<bool> = (0..=steps.len())
-            .map(|position| steps[position..].iter().any(Step::is_wildcard))
-            .collect();
+        // One pass from the end: a `*` is at or after a step when the next step says so, or when
+        // the step is one.
+        let mut wildcard_from = vec![false; steps.len() + 1];
+        for position in (0..steps.len()).rev() {
+            wildcard_from[position] = wildcard_from[position + 1] || steps[position].is_wildcard();
+        }
         Self { steps, wildcard_from }
     }
 
@@ -315,8 +325,8 @@ pub(crate) fn evaluate_against(retrieved: &Value, operator: WhereOp, value: &Sid
         WhereOp::Gt => compare(value, &retrieved) == Some(Ordering::Less),
         WhereOp::Lte => matches!(compare(&retrieved, value), Some(Ordering::Less | Ordering::Equal)),
         WhereOp::Gte => matches!(compare(value, &retrieved), Some(Ordering::Less | Ordering::Equal)),
-        WhereOp::StrictEq => strict_eq(retrieved.value, value.value),
-        WhereOp::StrictNotEq => !strict_eq(retrieved.value, value.value),
+        WhereOp::StrictEq => strict_eq(&retrieved, value),
+        WhereOp::StrictNotEq => !strict_eq(&retrieved, value),
     }
 }
 
@@ -327,28 +337,59 @@ pub(crate) fn evaluate(retrieved: &Value, operator: WhereOp, value: &Value) -> b
     evaluate_against(retrieved, operator, &Side::new(value, &numbers))
 }
 
-/// The numbers of the numeric strings in a `where()` value and of every string inside it, each
-/// found once, by the address of the value that holds it.
+/// What a query finds once in its compared value: the number of every numeric string in it, and
+/// the key of every entry of its objects, each by the address of what holds it.
 #[derive(Default)]
-pub(crate) struct Numbers(HashMap<usize, Option<Num>>);
+pub(crate) struct Numbers {
+    numbers: HashMap<usize, Option<Num>>,
+    keys: HashMap<usize, Option<usize>>,
+}
 
 impl Numbers {
     pub(crate) fn of(value: &Value) -> Self {
-        let mut numbers = Self::default();
-        numbers.collect(value);
-        numbers
+        let mut found = Self::default();
+        found.collect(value);
+        found
     }
 
     fn collect(&mut self, value: &Value) {
         if let Value::String(_) = value {
-            self.0
+            self.numbers
                 .insert(address(value), value.as_str().and_then(numeric_string));
         }
         match value {
             Value::Array(items) => items.iter().for_each(|item| self.collect(item)),
-            Value::Object(map) => map.values().for_each(|item| self.collect(item)),
+            Value::Object(map) => map.iter().for_each(|(key, item)| {
+                let index = match array_key(key) {
+                    Key::Index(index) => Some(index),
+                    Key::Name(_) => None,
+                };
+                self.keys.insert(key as *const String as usize, index);
+                self.collect(item);
+            }),
             _ => {}
         }
+    }
+
+    fn number_of(&self, value: &Value) -> Option<&Option<Num>> {
+        if self.numbers.is_empty() {
+            None
+        } else {
+            self.numbers.get(&address(value))
+        }
+    }
+
+    /// The key PHP finds for this entry of an object of the compared value.
+    fn key<'k>(&self, key: &'k String) -> Key<'k> {
+        if !self.keys.is_empty()
+            && let Some(index) = self.keys.get(&(key as *const String as usize))
+        {
+            return match *index {
+                Some(index) => Key::Index(index),
+                None => Key::Name(key),
+            };
+        }
+        array_key(key)
     }
 }
 
@@ -356,7 +397,7 @@ fn address(value: &Value) -> usize {
     value as *const Value as usize
 }
 
-/// One side of a comparison: a value and the numbers of the query's compared value.
+/// One side of a comparison: a value and what the query found once in its compared value.
 pub(crate) struct Side<'a> {
     value: &'a Value,
     numbers: &'a Numbers,
@@ -366,7 +407,7 @@ pub(crate) struct Side<'a> {
 static NO_NUMBERS: LazyLock<Numbers> = LazyLock::new(Numbers::default);
 
 impl<'a> Side<'a> {
-    /// The compared value of a query, with the numbers of its strings.
+    /// The compared value of a query, with what was found in its strings and keys.
     pub(crate) fn new(value: &'a Value, numbers: &'a Numbers) -> Self {
         Self { value, numbers }
     }
@@ -381,18 +422,69 @@ impl<'a> Side<'a> {
 
     /// The number of a numeric string, `None` for any other value.
     fn numeric(&self) -> Option<Num> {
-        if !self.numbers.0.is_empty()
-            && let Some(number) = self.numbers.0.get(&address(self.value))
-        {
+        if let Some(number) = self.numbers.number_of(self.value) {
             return *number;
         }
         self.value.as_str().and_then(numeric_string)
     }
 }
 
-/// PHP's loose comparison of two values outside a query.
-pub(crate) fn compare_values(a: &Value, b: &Value) -> Option<Ordering> {
-    compare(&Side::new(a, &NO_NUMBERS), &Side::new(b, &NO_NUMBERS))
+/// A key of a PHP array as `zend_compare()` sees it: an integer key as an integer, a string key
+/// as a numeric string or as text.
+#[cfg(feature = "translations")]
+#[derive(Clone, Copy)]
+pub(crate) struct PhpKey<'a>(PhpKeyKind<'a>);
+
+#[cfg(feature = "translations")]
+#[derive(Clone, Copy)]
+enum PhpKeyKind<'a> {
+    Int(i64),
+    Numeric(Num, &'a str),
+    Text(&'a str),
+}
+
+#[cfg(feature = "translations")]
+impl<'a> PhpKey<'a> {
+    pub(crate) fn of(key: &'a str) -> Self {
+        Self(match crate::country::php_integer_key(key) {
+            Some(integer) => PhpKeyKind::Int(integer),
+            None => match numeric_string(key) {
+                Some(number) => PhpKeyKind::Numeric(number, key),
+                None => PhpKeyKind::Text(key),
+            },
+        })
+    }
+
+    /// `zend_compare()` on two keys.
+    pub(crate) fn compare(self, other: Self) -> Ordering {
+        use PhpKeyKind::{Int, Numeric, Text};
+        match (self.0, other.0) {
+            (Int(x), Int(y)) => x.cmp(&y),
+            // An integer and a string: PHP compares them as numbers when the string is numeric,
+            // and as text otherwise.
+            (Int(x), Numeric(y, _)) => int_to_string(x, y),
+            (Numeric(x, _), Int(y)) => int_to_string(y, x).reverse(),
+            (Int(x), Text(y)) => text_cmp(&x.to_string(), y),
+            (Text(x), Int(y)) => text_cmp(x, &y.to_string()),
+            (Numeric(x, xt), Numeric(y, yt)) => smart_strcmp(x, y, xt, yt),
+            (Numeric(_, xt), Text(yt)) | (Text(xt), Numeric(_, yt)) => text_cmp(xt, yt),
+            (Text(x), Text(y)) => text_cmp(x, y),
+        }
+    }
+}
+
+/// PHP's `compare_long_to_string()`.
+#[cfg(feature = "translations")]
+fn int_to_string(int: i64, string: Num) -> Ordering {
+    match string {
+        Num::Int(y) => int.cmp(&y),
+        Num::Float(y) | Num::Overflowed(_, y) => (int as f64).partial_cmp(&y).unwrap_or(Ordering::Equal),
+    }
+}
+
+#[cfg(feature = "translations")]
+fn text_cmp(a: &str, b: &str) -> Ordering {
+    a.as_bytes().cmp(b.as_bytes())
 }
 
 /// PHP's loose comparison, `$a <=> $b`. `None` only for a NaN, which JSON can't carry.
@@ -432,8 +524,8 @@ pub(crate) fn compare(a: &Side<'_>, b: &Side<'_>) -> Option<Ordering> {
 }
 
 /// PHP's `===`: the same type and the same value, in the same order.
-fn strict_eq(a: &Value, b: &Value) -> bool {
-    match (a, b) {
+fn strict_eq(a: &Side<'_>, b: &Side<'_>) -> bool {
+    match (a.value, b.value) {
         (Value::Null, Value::Null) => true,
         (Value::Bool(x), Value::Bool(y)) => x == y,
         (Value::Number(x), Value::Number(y)) => {
@@ -446,10 +538,12 @@ fn strict_eq(a: &Value, b: &Value) -> bool {
         }
         (Value::String(x), Value::String(y)) => x == y,
         (Value::Array(_) | Value::Object(_), Value::Array(_) | Value::Object(_)) => {
-            count(a) == count(b)
-                && Entries::new(a)
-                    .zip(Entries::new(b))
-                    .all(|((a_key, a), (b_key, b))| a_key == b_key && strict_eq(a, b))
+            count(a.value) == count(b.value)
+                && Entries::new(a.value, a.numbers)
+                    .zip(Entries::new(b.value, b.numbers))
+                    .all(|((a_key, a_value), (b_key, b_value))| {
+                        a_key == b_key && strict_eq(&a.child(a_value), &b.child(b_value))
+                    })
         }
         _ => false,
     }
@@ -465,8 +559,8 @@ fn array_cmp(a: &Side<'_>, b: &Side<'_>) -> Option<Ordering> {
     if a_count != b_count {
         return Some(a_count.cmp(&b_count));
     }
-    for (key, a_value) in Entries::new(a.value) {
-        let b_value = Entries::new(b.value)
+    for (key, a_value) in Entries::new(a.value, a.numbers) {
+        let b_value = Entries::new(b.value, b.numbers)
             .find(|(b_key, _)| *b_key == key)
             .map(|(_, value)| value);
         match b_value {
@@ -573,60 +667,78 @@ fn number(n: &serde_json::Number) -> Num {
     }
 }
 
-/// `is_numeric($string)` and the number it stands for, in PHP 8: optional whitespace, a sign,
-/// digits with an optional fraction and an optional exponent. An integer that overflows is a
-/// float that remembers its overflow.
+/// PHP's `_is_numeric_string_ex()`: whether a string is numeric, the number it stands for, and
+/// whether its integer digits left the range of a PHP int. Optional whitespace, a sign, digits
+/// with an optional fraction and an optional exponent. Twenty significant integer digits, or
+/// nineteen above `9223372036854775808`, make a float that remembers the side it left on, even
+/// when a fraction or an exponent follows and the value would fit.
 fn numeric_string(s: &str) -> Option<Num> {
     const WS: &[char] = &[' ', '\t', '\n', '\r', '\u{b}', '\u{c}'];
-    let t = s.trim_matches(|c: char| WS.contains(&c));
-    let bytes = t.as_bytes();
-    let mut i = usize::from(matches!(bytes.first(), Some(b'+' | b'-')));
-    let int_start = i;
+    let lead = s.len() - s.trim_start_matches(|c| WS.contains(&c)).len();
+    let text = s[lead..].trim_end_matches(|c| WS.contains(&c));
+    // PHP compares nineteen digits as a C string that runs on into what follows: a trailing
+    // whitespace after `-9223372036854775808` pushes it over the edge, where it would fit.
+    let runs_on = lead + text.len() != s.len();
+    let bytes = text.as_bytes();
+    let negative = bytes.first() == Some(&b'-');
+    let sign = usize::from(matches!(bytes.first(), Some(b'+' | b'-')));
+    if !bytes
+        .get(sign)
+        .is_some_and(|byte| byte.is_ascii_digit() || *byte == b'.')
+    {
+        return None;
+    }
+    let mut i = sign;
+    while bytes.get(i) == Some(&b'0') {
+        i += 1;
+    }
+    let digits_start = i;
     while bytes.get(i).is_some_and(u8::is_ascii_digit) {
         i += 1;
     }
-    let int_digits = i - int_start;
-    let mut fraction_digits = 0;
-    let mut is_float = false;
-    let mut has_point = false;
-    if bytes.get(i) == Some(&b'.') {
-        has_point = true;
-        i += 1;
-        while bytes.get(i).is_some_and(u8::is_ascii_digit) {
-            i += 1;
-            fraction_digits += 1;
+    let digits = i - digits_start;
+    let side = if negative { -1 } else { 1 };
+    match bytes.get(i) {
+        // A fraction or an exponent follows: a double, unless the integer digits already left the
+        // range before PHP saw it.
+        Some(b'.') if digits > 0 || bytes.get(i + 1).is_some_and(u8::is_ascii_digit) => {
+            let value = text.parse::<f64>().ok()?;
+            Some(if digits >= 20 {
+                Num::Overflowed(side, value)
+            } else {
+                Num::Float(value)
+            })
         }
-        is_float = fraction_digits > 0;
-    }
-    if int_digits == 0 && fraction_digits == 0 {
-        return None;
-    }
-    if matches!(bytes.get(i), Some(b'e' | b'E')) {
-        i += 1;
-        if matches!(bytes.get(i), Some(b'+' | b'-')) {
-            i += 1;
+        Some(b'e' | b'E') => {
+            let exponent = i + 1 + usize::from(matches!(bytes.get(i + 1), Some(b'+' | b'-')));
+            if !bytes.get(exponent).is_some_and(u8::is_ascii_digit) {
+                return None;
+            }
+            let value = text.parse::<f64>().ok()?;
+            Some(if digits >= 20 {
+                Num::Overflowed(side, value)
+            } else {
+                Num::Float(value)
+            })
         }
-        let exponent_start = i;
-        while bytes.get(i).is_some_and(u8::is_ascii_digit) {
-            i += 1;
+        None => {
+            let overflows = if digits >= 20 {
+                true
+            } else if digits == 19 {
+                let mut order = bytes[digits_start..].cmp(b"9223372036854775808");
+                if order == Ordering::Equal && runs_on {
+                    order = Ordering::Greater;
+                }
+                !(order == Ordering::Less || (order == Ordering::Equal && negative))
+            } else {
+                false
+            };
+            if overflows {
+                return text.parse::<f64>().ok().map(|value| Num::Overflowed(side, value));
+            }
+            text.parse::<i64>().ok().map(Num::Int)
         }
-        if i == exponent_start {
-            return None;
-        }
-        is_float = true;
-    }
-    if i != bytes.len() {
-        return None;
-    }
-    if is_float || has_point {
-        t.parse::<f64>().ok().map(Num::Float)
-    } else {
-        // Only an integer's digits can leave the range: "1." is a float that fits.
-        t.parse::<i64>().ok().map(Num::Int).or_else(|| {
-            t.parse::<f64>()
-                .ok()
-                .map(|value| Num::Overflowed(i8::from(!t.starts_with('-')) * 2 - 1, value))
-        })
+        _ => None,
     }
 }
 

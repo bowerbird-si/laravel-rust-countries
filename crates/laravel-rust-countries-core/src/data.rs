@@ -3,8 +3,10 @@
 //! Provenance: each bundle holds every file of one resource folder of `rinvex/countries` v9.1.0
 //! (`7ece458023997be0a1ea2b547b3919818b70a6c1`), keyed by ISO 3166-1 alpha-2 code and stored
 //! as raw text, byte for byte as PHP reads it. `scripts/embed-data` rebuilds the bundles. The
-//! translations, the boundaries and the SVG flags come from mledoze/countries and keep its
-//! terms: each sits in a folder of its own, and `NOTICE` and `LICENSES/` in the crate have them.
+//! translations and the boundaries are mledoze/countries data and keep its terms: each sits in a
+//! folder of its own, and `NOTICE` and `LICENSES/` in the crate have them. The SVG flags, which
+//! the upstream credits to the same project, come with the upstream package and sit in a folder
+//! of their own too.
 //!
 //! `timezones_locales.json.gz` is not upstream data: PHP computes those two lists from its runtime
 //! (ICU and tzdata), not from the package. The bundle holds what the pinned conformance image

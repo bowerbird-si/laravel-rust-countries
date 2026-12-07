@@ -349,6 +349,9 @@ $whereSpecs = [
     // PHP's json_decode() makes a list of an object whose keys are 0, 1, ...
     'strict-eq-calling-code-list-from-json-object' => ['dialling.calling_code', '===', json_decode('{"0":"20"}', true)],
     'eq-borders-list-from-json-object' => ['geo.borders', '==', json_decode('{"0":"ISR","1":"LBY","2":"SDN"}', true)],
+    // Twenty integer digits mark an overflow before PHP reads the exponent, so this is not 20.
+    'eq-numeric-with-overflowing-exponent' => ['iso_3166_1_numeric', '==', '20000000000000000000e-18'],
+    'eq-numeric-string-020' => ['iso_3166_1_numeric', '==', '020'],
 ];
 $whereCases = [];
 foreach ($whereSpecs as $id => $args) {
@@ -416,6 +419,9 @@ $matrixValues = [
     // edge as a string, and two infinities: PHP compares some of these as strings.
     '9223372036854775807', '9223372036854775809', '-9223372036854775809',
     '10000000000000000000', '9999999999999999999', '1e500',
+    // PHP marks the overflow after twenty integer digits, before it reads a fraction or an
+    // exponent, and its nineteen-digit check reads on into a trailing whitespace.
+    '20000000000000000000e-18', '-9223372036854775808', '-9223372036854775808 ', '12345678901234567890.5',
 ];
 $operators = ['=', '==', '!=', '<>', '<', '>', '<=', '>=', '===', '!==', 'unknown'];
 $matrix = [];
@@ -541,6 +547,7 @@ $callingCodeBoolFirst = $modified('be', ['dialling.calling_code' => [true]]);
 $nullNativeField = $modified('be', ['name.native.deu.common' => null]);
 $nullLiteralLanguage = $modified('be', ['languages.fra' => null]);
 $nullFirstLanguage = $modified('be', ['languages' => ['fra' => null] + CountryLoader::country('be', false)['languages']]);
+$literalLanguageKey = new Country(['languages.ara' => 'literal'] + CountryLoader::country('eg', false));
 $byCode = [
     'native-name-eg-ara' => fn () => $egCountry->getNativeName('ara'),
     'native-name-eg-upper' => fn () => $egCountry->getNativeName('ARA'),
@@ -608,6 +615,13 @@ $byCode = [
     'native-name-null-field' => fn () => [$nullNativeField->getNativeName('DEU'), $nullNativeField->getNativeName('deu')],
     'language-null-literal' => fn () => $nullLiteralLanguage->getLanguage('FRA'),
     'language-null-first' => fn () => [$nullFirstLanguage->getLanguage('fra'), $nullFirstLanguage->getLanguage()],
+    // A literal dotted key next to the map: `get()` finds it first, and so does getLanguage().
+    'language-literal-key-beside-the-map' => fn () => [
+        $literalLanguageKey->get('languages.ara'),
+        $literalLanguageKey->getLanguage('ara'),
+        $literalLanguageKey->getLanguage('ARA'),
+        $literalLanguageKey->getLanguage('deu'),
+    ],
 ];
 foreach ($byCode as $id => $call) {
     $country['by_code'][] = ['id' => "country-{$id}", 'result' => outcome($call, mayFail: true)];
