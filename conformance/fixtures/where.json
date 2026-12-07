@@ -5139,6 +5139,30 @@
             }
         },
         {
+            "id": "where-eq-numeric-with-overflowing-exponent",
+            "value": {
+                "args": [
+                    "iso_3166_1_numeric",
+                    "==",
+                    "20000000000000000000e-18"
+                ],
+                "codes": []
+            }
+        },
+        {
+            "id": "where-eq-numeric-string-020",
+            "value": {
+                "args": [
+                    "iso_3166_1_numeric",
+                    "==",
+                    "020"
+                ],
+                "codes": [
+                    "ad"
+                ]
+            }
+        },
+        {
             "id": "where-filters-the-longlist",
             "value": {
                 "args": [

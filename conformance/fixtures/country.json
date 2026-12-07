@@ -1551,6 +1551,18 @@
                     null
                 ]
             }
+        },
+        {
+            "id": "country-language-literal-key-beside-the-map",
+            "result": {
+                "ok": true,
+                "value": [
+                    "literal",
+                    "literal",
+                    "literal",
+                    "Arabic"
+                ]
+            }
         }
     ],
     "translations": [
@@ -2702,7 +2714,7 @@
                     "en_001",
                     "eo_001",
                     "ia_001",
-                    "yi_001"
+                    "tok_001"
                 ]
             },
             "flag": null,
