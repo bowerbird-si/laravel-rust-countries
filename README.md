@@ -1,7 +1,7 @@
 # laravel-rust-countries
 
 <!-- kit:badges -->
-[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-countries/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-countries/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-countries?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-countries) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-countries?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-countries) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%2010%2C282%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT AND ODbL-1.0](https://img.shields.io/badge/licence-MIT%20AND%20ODbL--1.0-blue?style=flat)](#status-and-licence)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-countries/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-countries/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-countries?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-countries) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-countries?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-countries) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%2010%2C282%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT AND ODbL-1.0 AND Unicode-DFS-2016](https://img.shields.io/badge/licence-MIT%20AND%20ODbL--1.0%20AND%20Unicode--DFS--2016-blue?style=flat)](#status-and-licence)
 <!-- /kit:badges -->
 
 Rust port of [`rinvex/countries`](https://github.com/rinvex/countries): ISO 3166-1 country data for
@@ -226,10 +226,10 @@ all of the data. Its data credits [hexorx/countries](https://github.com/countrie
 ## Status and licence
 
 <!-- kit:licence -->
-Licence: `MIT AND ODbL-1.0`. The [MIT licence](LICENSE) covers the code.
+Licence: `MIT AND ODbL-1.0 AND Unicode-DFS-2016`. The [MIT licence](LICENSE) covers the code.
 
 - `laravel-rust-countries`: `MIT`.
-- `laravel-rust-countries-core`: `MIT AND ODbL-1.0`. See [NOTICE](https://github.com/bowerbird-si/laravel-rust-countries/blob/main/crates/laravel-rust-countries-core/NOTICE) and [LICENSES/](https://github.com/bowerbird-si/laravel-rust-countries/tree/main/crates/laravel-rust-countries-core/LICENSES/) for bundled data.
+- `laravel-rust-countries-core`: `MIT AND ODbL-1.0 AND Unicode-DFS-2016`. See [NOTICE](https://github.com/bowerbird-si/laravel-rust-countries/blob/main/crates/laravel-rust-countries-core/NOTICE) and [LICENSES/](https://github.com/bowerbird-si/laravel-rust-countries/tree/main/crates/laravel-rust-countries-core/LICENSES/) for bundled data.
 <!-- /kit:licence -->
 
 Maintenance status: active. The embedded data files keep the terms of their sources. The country
@@ -237,7 +237,8 @@ data and the divisions come under MIT. The translations and the boundaries are m
 data: its database is under the Open Database License 1.0 and its contents under the Database
 Contents License 1.0, and both texts ship in the core crate. The SVG flags come with the upstream
 package, which is released under the MIT License; mledoze/countries, which the upstream credits for
-them, says they are not licensed under the ODbL. The time zone and locale tables follow the terms
-named in [`NOTICE`](NOTICE).
+them, says they are not licensed under the ODbL. The time zone names are from the public-domain IANA
+time zone database, and the locale table is bundled ICU 72.1 data under `Unicode-DFS-2016`
+(`LICENSES/Unicode-DFS-2016.txt`); [`NOTICE`](NOTICE) names every source.
 
 Community package, not affiliated with Laravel.

@@ -6,6 +6,10 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+### Fixed
+
+- Declare `Unicode-DFS-2016` in `laravel-rust-countries-core`'s SPDX licence expression (`MIT AND ODbL-1.0 AND Unicode-DFS-2016`) and ship `LICENSES/Unicode-DFS-2016.txt` to cover the bundled ICU 72.1 locale data (#12).
+
 ## [0.1.1] - 2026-12-08
 
 ### Fixed

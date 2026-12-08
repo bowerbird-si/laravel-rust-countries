@@ -21,7 +21,8 @@ The translations and the boundaries are from
 License 1.0 and its contents under the Database Contents License 1.0. Read those terms before you
 redistribute the files or build on them. They sit in folders of their own in the crate, which ships
 both licence texts in `LICENSES/`. The time zone and locale tables are from the IANA time zone
-database, which is in the public domain, and from ICU data, under the Unicode License.
+database, which is in the public domain, and from ICU 72.1 data under `Unicode-DFS-2016`
+(`LICENSES/Unicode-DFS-2016.txt`).
 [`NOTICE`](https://github.com/bowerbird-si/laravel-rust-countries/blob/main/NOTICE) names every source.
 
 ## Three sources per country

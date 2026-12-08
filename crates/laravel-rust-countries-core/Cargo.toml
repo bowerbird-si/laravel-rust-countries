@@ -9,10 +9,10 @@ include = ["src/**", "data/**", "LICENSES/**", "README.md", "LICENSE", "NOTICE",
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
-# The bundled translations and boundaries are mledoze/countries data, under the Open Database
-# License; its contents are under the Database Contents License, which has no SPDX ID. NOTICE and
-# LICENSES/ have both terms.
-license = "MIT AND ODbL-1.0"
+# The bundled translations and boundaries are mledoze/countries data under ODbL-1.0 (contents under
+# DBCL-1.0, which has no SPDX ID), and the bundled ICU 72.1 locale table is under Unicode-DFS-2016.
+# NOTICE and LICENSES/ have all licence texts.
+license = "MIT AND ODbL-1.0 AND Unicode-DFS-2016"
 repository.workspace = true
 homepage.workspace = true
 authors.workspace = true
