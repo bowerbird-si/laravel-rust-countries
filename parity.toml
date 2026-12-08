@@ -25,7 +25,7 @@ outputs = ["conformance/fixtures"]
 
 [fixtures]
 # The counting rule is in conformance/README.md.
-count = 9385
+count = 9386
 source = "self"
 
 [parity]
@@ -435,12 +435,13 @@ tests = [
 
 [[ability]]
 id = "countries.country.translations_circular_keys"
-upstream = "Country::getTranslations() with native language keys that make PHP's comparison circular"
+upstream = "Country::getTranslations() with native language keys whose comparison is not a consistent order"
 status = "diverged"
-reason = "PHP's ksort() orders keys with a comparison that keys such as ` 10`, `!` and `10` (renumbered to `0` by the merge) make circular: a number next to one, a text next to the other. PHP's order then comes from its own sort algorithm. The port holds the same names and answers every one of them the same; only which one comes first for getTranslation(null) may differ."
+reason = "PHP's ksort() orders keys with a comparison that some keys leave without a consistent order: ` 10`, `!` and `10` (renumbered to `0` by the merge) make it circular, and two integers beyond PHP's range tie with their decimal form but not with each other. PHP's order then comes from its own sort algorithm. The port holds the same names and answers every one of them the same; only which one comes first for getTranslation(null) may differ."
 tests = [
     "crates/laravel-rust-countries-core/tests/conformance.rs::translations_after_set_match_php",
     "conformance/fixtures/country.json#country-translations-circular-keys",
+    "conformance/fixtures/country.json#country-translations-tied-overflow-keys",
 ]
 
 [[ability]]

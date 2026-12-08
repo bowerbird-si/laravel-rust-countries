@@ -147,8 +147,8 @@ gives each one in full. In short:
   `TypeError`.
 - `data_protection()` gives `None` for the Maldives, where PHP returns `false`.
 - `timezones()` and `locales()` are the lists of the pinned conformance environment, not of your server.
-  For `timezones()`, a code of the wrong length gives an empty list, where PHP throws a `ValueError`;
-  `locales()` matches any region ICU knows, as in PHP.
+  For `timezones()`, a non-empty code of the wrong byte length gives an empty list, where PHP throws
+  a `ValueError`; `locales()` matches any region ICU knows, as in PHP.
 - The rules ship an English message. PHP shows the untranslated key `validation.invalid_country` unless
   the application defines it.
 - There is no service provider: the rules are types.

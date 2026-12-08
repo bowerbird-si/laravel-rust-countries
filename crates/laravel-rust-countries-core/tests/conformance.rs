@@ -1099,29 +1099,41 @@ fn translations_after_set_match_php() {
         "translations() leaves a scalar out",
     );
 
-    // Keys that make PHP's comparison circular: " 10" is a number next to "0" and a text next to
-    // "!". PHP's sort of such a comparison is its own: the port holds the same names and answers
-    // every one of them the same, and only which one comes first may differ.
-    let value = &case(rows, "country-translations-circular-keys")["result"]["value"];
-    let circular = modified(
-        "aq",
-        &[(
-            "name.native",
-            json!({" 10": {"common": "spaced ten"}, "!": {"common": "bang"}, "10": {"common": "ten"}}),
-        )],
-    );
-    let merged = json!(circular.translations());
+    // Keys whose comparison is not a consistent order: " 10" is a number next to "0" and a text
+    // next to "!", and two integers beyond PHP's range tie with their decimal form but not with
+    // each other. PHP's sort of such a comparison is its own: the port holds the same names and
+    // answers every one of them the same, and only which one comes first may differ.
     let sorted = |value: &Value| {
         let mut keys: Vec<String> = value.as_object().unwrap().keys().cloned().collect();
         keys.sort();
         keys
     };
-    assert_eq!(sorted(&merged), sorted(&value["all"]), "the same names");
-    for (language, expected) in value["named"].as_object().unwrap() {
-        let translation = circular
-            .translation(Some(language))
-            .map_or(Value::Null, Value::Object);
-        assert_same(&translation, expected, &format!("circular: {language}"));
+    for (id, code, natives) in [
+        (
+            "country-translations-circular-keys",
+            "aq",
+            json!({" 10": {"common": "spaced ten"}, "!": {"common": "bang"}, "10": {"common": "ten"}}),
+        ),
+        (
+            "country-translations-tied-overflow-keys",
+            "eg",
+            json!({
+                "9223372036854775809": {"common": "9223372036854775809"},
+                "9223372036854775808.0": {"common": "9223372036854775808.0"},
+                "9223372036854775808": {"common": "9223372036854775808"},
+            }),
+        ),
+    ] {
+        let value = &case(rows, id)["result"]["value"];
+        let country = modified(code, &[("name.native", natives)]);
+        let merged = json!(country.translations());
+        assert_eq!(sorted(&merged), sorted(&value["all"]), "{id}: the same names");
+        for (language, expected) in value["named"].as_object().unwrap() {
+            let translation = country
+                .translation(Some(language))
+                .map_or(Value::Null, Value::Object);
+            assert_same(&translation, expected, &format!("{id}: {language}"));
+        }
     }
 }
 

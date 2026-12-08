@@ -74,8 +74,10 @@ ICU 72.1 and PHP's time zone database 2026.5 (the values `conformance/fixtures/m
 They are the same on every machine, and they change only when the fixtures are regenerated in a newer
 environment. If you need the lists of your own system's time zone database, use a time zone crate.
 
-A code that isn't two letters gives an empty list, where PHP throws a `ValueError`. Kosovo (`xk`) has no
-time zones in tzdata, so its list is empty, in PHP too.
+PHP throws a `ValueError` for a non-empty code of another byte length than two, and gives an empty
+list for two bytes that name no country. `timezones()` gives an empty list for both, and `None` for
+an empty code, as PHP gives `null`. Kosovo (`xk`) has no time zones in tzdata, so its list is empty,
+in PHP too.
 
 ## How the data is checked
 

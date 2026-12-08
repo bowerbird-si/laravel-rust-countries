@@ -390,8 +390,9 @@ impl Country {
     /// name with an integer key gets a number of its own, from 0 in order of appearance.
     ///
     /// Native names that are neither a list nor a map are left out; PHP throws a `TypeError`
-    /// for them. The order is PHP's for keys that compare consistently: keys that make PHP's
-    /// comparison circular, such as `" 10"`, `"!"` and `10`, can come out in another order.
+    /// for them. The order is PHP's for keys whose comparison is consistent: keys that make it
+    /// circular (`" 10"`, `"!"`, `10`) or tie one way and differ another (two integers beyond
+    /// PHP's range next to their decimal form) can come out in another order.
     #[cfg(feature = "translations")]
     #[must_use]
     pub fn translations(&self) -> IndexMap<String, Value> {
@@ -442,9 +443,9 @@ impl Country {
             Value::Object(self.english_names().collect()),
         )]);
         // `ksort($result)` with its default flags: each key is classified once, and a stable
-        // merge sort keeps PHP's stable order in n log n comparisons. It also keeps its head where
-        // keys make PHP's comparison circular, where Rust's `sort_by` may panic and PHP's order
-        // is its own.
+        // merge sort keeps PHP's stable order in n log n comparisons. It also keeps its head
+        // where keys compare without a consistent order, where Rust's `sort_by` may panic and
+        // PHP's order is its own.
         let mut codes: Vec<String> = merged.keys().cloned().collect();
         let keys: Vec<PhpKey<'_>> = codes.iter().map(|code| PhpKey::of(code)).collect();
         let mut names: Vec<Value> = merged.into_values().collect();

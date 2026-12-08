@@ -667,6 +667,7 @@ $nativeOverflowIntegerKeys = $modified('aq', ['name.native' => ['922337203685477
 $nativeCircularKeys = $modified('aq', ['name.native' => [' 10' => ['common' => 'spaced ten'], '!' => ['common' => 'bang'], '10' => ['common' => 'ten']]]);
 // "0." is a numeric string that equals zero: it sorts first, before "0.1".
 $nativeDecimalZeroKeys = $modified('aq', ['name.native' => ['+0.1' => ['common' => 'plus tenth'], '0.' => ['common' => 'zero point']]]);
+$nativeTiedOverflowKeys = $modified('eg', ['name.native' => ['9223372036854775809' => ['common' => '9223372036854775809'], '9223372036854775808.0' => ['common' => '9223372036854775808.0'], '9223372036854775808' => ['common' => '9223372036854775808']]]);
 $nativeTwoLists = $modified('aq', ['name.native' => [['common' => 'first'], ['common' => 'second']]]);
 $nativeNamesScalar = $modified('aq', ['name.native' => 'oops']);
 $nativeNamesFalsy = $modified('aq', ['name.native' => '0']);
@@ -729,6 +730,12 @@ $country['translations_after_set'] = [
         'all' => $nativeDecimalZeroKeys->getTranslations(),
         'named' => $askForAll($nativeDecimalZeroKeys),
         'none' => $nativeDecimalZeroKeys->getTranslation(),
+    ], mayFail: true)],
+    // Two integers beyond PHP's range tie with their decimal form but not with each other: PHP's
+    // order here comes from its sort of a comparison without a consistent order. As above.
+    ['id' => 'country-translations-tied-overflow-keys', 'result' => outcome(fn () => [
+        'all' => $nativeTiedOverflowKeys->getTranslations(),
+        'named' => $askForAll($nativeTiedOverflowKeys),
     ], mayFail: true)],
 ];
 
