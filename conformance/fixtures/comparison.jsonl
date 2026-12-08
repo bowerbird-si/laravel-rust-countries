@@ -82,6 +82,9 @@
 {"id":"compare:0:81","a":null,"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:0:82","a":null,"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:0:83","a":null,"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:0:84","a":null,"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:0:85","a":null,"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:0:86","a":null,"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:1:0","a":false,"b":null,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
 {"id":"compare:1:1","a":false,"b":false,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":true,"!==":false,"unknown":true}}
 {"id":"compare:1:2","a":false,"b":true,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
@@ -166,6 +169,9 @@
 {"id":"compare:1:81","a":false,"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:1:82","a":false,"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:1:83","a":false,"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:1:84","a":false,"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:1:85","a":false,"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:1:86","a":false,"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:2:0","a":true,"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:2:1","a":true,"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:2:2","a":true,"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":true,"!==":false,"unknown":true}}
@@ -250,6 +256,9 @@
 {"id":"compare:2:81","a":true,"b":"-9223372036854775808","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
 {"id":"compare:2:82","a":true,"b":"-9223372036854775808 ","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
 {"id":"compare:2:83","a":true,"b":"12345678901234567890.5","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:2:84","a":true,"b":"0.","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:2:85","a":true,"b":"-0.","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:2:86","a":true,"b":"00.e2","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
 {"id":"compare:3:0","a":0,"b":null,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
 {"id":"compare:3:1","a":0,"b":false,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
 {"id":"compare:3:2","a":0,"b":true,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
@@ -334,6 +343,9 @@
 {"id":"compare:3:81","a":0,"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:3:82","a":0,"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:3:83","a":0,"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:3:84","a":0,"b":"0.","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:3:85","a":0,"b":"-0.","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:3:86","a":0,"b":"00.e2","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
 {"id":"compare:4:0","a":1,"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:4:1","a":1,"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:4:2","a":1,"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -418,6 +430,9 @@
 {"id":"compare:4:81","a":1,"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:4:82","a":1,"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:4:83","a":1,"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:4:84","a":1,"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:4:85","a":1,"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:4:86","a":1,"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:5:0","a":-1,"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:5:1","a":-1,"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:5:2","a":-1,"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -502,6 +517,9 @@
 {"id":"compare:5:81","a":-1,"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:5:82","a":-1,"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:5:83","a":-1,"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:5:84","a":-1,"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:5:85","a":-1,"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:5:86","a":-1,"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:6:0","a":2,"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:6:1","a":2,"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:6:2","a":2,"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -586,6 +604,9 @@
 {"id":"compare:6:81","a":2,"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:6:82","a":2,"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:6:83","a":2,"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:6:84","a":2,"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:6:85","a":2,"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:6:86","a":2,"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:7:0","a":7,"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:7:1","a":7,"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:7:2","a":7,"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -670,6 +691,9 @@
 {"id":"compare:7:81","a":7,"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:7:82","a":7,"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:7:83","a":7,"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:7:84","a":7,"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:7:85","a":7,"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:7:86","a":7,"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:8:0","a":0.0,"b":null,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
 {"id":"compare:8:1","a":0.0,"b":false,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
 {"id":"compare:8:2","a":0.0,"b":true,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
@@ -754,6 +778,9 @@
 {"id":"compare:8:81","a":0.0,"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:8:82","a":0.0,"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:8:83","a":0.0,"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:8:84","a":0.0,"b":"0.","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:8:85","a":0.0,"b":"-0.","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:8:86","a":0.0,"b":"00.e2","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
 {"id":"compare:9:0","a":-0.0,"b":null,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
 {"id":"compare:9:1","a":-0.0,"b":false,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
 {"id":"compare:9:2","a":-0.0,"b":true,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
@@ -838,6 +865,9 @@
 {"id":"compare:9:81","a":-0.0,"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:9:82","a":-0.0,"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:9:83","a":-0.0,"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:9:84","a":-0.0,"b":"0.","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:9:85","a":-0.0,"b":"-0.","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:9:86","a":-0.0,"b":"00.e2","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
 {"id":"compare:10:0","a":1.0,"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:10:1","a":1.0,"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:10:2","a":1.0,"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -922,6 +952,9 @@
 {"id":"compare:10:81","a":1.0,"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:10:82","a":1.0,"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:10:83","a":1.0,"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:10:84","a":1.0,"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:10:85","a":1.0,"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:10:86","a":1.0,"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:11:0","a":2.02,"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:11:1","a":2.02,"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:11:2","a":2.02,"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -1006,6 +1039,9 @@
 {"id":"compare:11:81","a":2.02,"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:11:82","a":2.02,"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:11:83","a":2.02,"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:11:84","a":2.02,"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:11:85","a":2.02,"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:11:86","a":2.02,"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:12:0","a":-1.5,"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:12:1","a":-1.5,"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:12:2","a":-1.5,"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -1090,6 +1126,9 @@
 {"id":"compare:12:81","a":-1.5,"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:12:82","a":-1.5,"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:12:83","a":-1.5,"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:12:84","a":-1.5,"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:12:85","a":-1.5,"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:12:86","a":-1.5,"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:13:0","a":0.30000000000000004,"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:13:1","a":0.30000000000000004,"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:13:2","a":0.30000000000000004,"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -1174,6 +1213,9 @@
 {"id":"compare:13:81","a":0.30000000000000004,"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:13:82","a":0.30000000000000004,"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:13:83","a":0.30000000000000004,"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:13:84","a":0.30000000000000004,"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:13:85","a":0.30000000000000004,"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:13:86","a":0.30000000000000004,"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:14:0","a":1.0e+20,"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:14:1","a":1.0e+20,"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:14:2","a":1.0e+20,"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -1258,6 +1300,9 @@
 {"id":"compare:14:81","a":1.0e+20,"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:14:82","a":1.0e+20,"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:14:83","a":1.0e+20,"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:14:84","a":1.0e+20,"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:14:85","a":1.0e+20,"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:14:86","a":1.0e+20,"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:15:0","a":9223372036854775807,"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:15:1","a":9223372036854775807,"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:15:2","a":9223372036854775807,"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -1342,6 +1387,9 @@
 {"id":"compare:15:81","a":9223372036854775807,"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:15:82","a":9223372036854775807,"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:15:83","a":9223372036854775807,"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:15:84","a":9223372036854775807,"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:15:85","a":9223372036854775807,"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:15:86","a":9223372036854775807,"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:16:0","a":-9223372036854775808,"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:16:1","a":-9223372036854775808,"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:16:2","a":-9223372036854775808,"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -1426,6 +1474,9 @@
 {"id":"compare:16:81","a":-9223372036854775808,"b":"-9223372036854775808","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
 {"id":"compare:16:82","a":-9223372036854775808,"b":"-9223372036854775808 ","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
 {"id":"compare:16:83","a":-9223372036854775808,"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:16:84","a":-9223372036854775808,"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:16:85","a":-9223372036854775808,"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:16:86","a":-9223372036854775808,"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:17:0","a":9007199254740993,"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:17:1","a":9007199254740993,"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:17:2","a":9007199254740993,"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -1510,6 +1561,9 @@
 {"id":"compare:17:81","a":9007199254740993,"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:17:82","a":9007199254740993,"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:17:83","a":9007199254740993,"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:17:84","a":9007199254740993,"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:17:85","a":9007199254740993,"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:17:86","a":9007199254740993,"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:18:0","a":"","b":null,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
 {"id":"compare:18:1","a":"","b":false,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
 {"id":"compare:18:2","a":"","b":true,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
@@ -1594,6 +1648,9 @@
 {"id":"compare:18:81","a":"","b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:18:82","a":"","b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:18:83","a":"","b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:18:84","a":"","b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:18:85","a":"","b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:18:86","a":"","b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:19:0","a":"0","b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:19:1","a":"0","b":false,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
 {"id":"compare:19:2","a":"0","b":true,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
@@ -1678,6 +1735,9 @@
 {"id":"compare:19:81","a":"0","b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:19:82","a":"0","b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:19:83","a":"0","b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:19:84","a":"0","b":"0.","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:19:85","a":"0","b":"-0.","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:19:86","a":"0","b":"00.e2","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
 {"id":"compare:20:0","a":"1","b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:20:1","a":"1","b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:20:2","a":"1","b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -1762,6 +1822,9 @@
 {"id":"compare:20:81","a":"1","b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:20:82","a":"1","b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:20:83","a":"1","b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:20:84","a":"1","b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:20:85","a":"1","b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:20:86","a":"1","b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:21:0","a":"00","b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:21:1","a":"00","b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:21:2","a":"00","b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -1846,6 +1909,9 @@
 {"id":"compare:21:81","a":"00","b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:21:82","a":"00","b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:21:83","a":"00","b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:21:84","a":"00","b":"0.","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:21:85","a":"00","b":"-0.","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:21:86","a":"00","b":"00.e2","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
 {"id":"compare:22:0","a":"0.0","b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:22:1","a":"0.0","b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:22:2","a":"0.0","b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -1930,6 +1996,9 @@
 {"id":"compare:22:81","a":"0.0","b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:22:82","a":"0.0","b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:22:83","a":"0.0","b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:22:84","a":"0.0","b":"0.","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:22:85","a":"0.0","b":"-0.","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:22:86","a":"0.0","b":"00.e2","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
 {"id":"compare:23:0","a":"-0","b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:23:1","a":"-0","b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:23:2","a":"-0","b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -2014,6 +2083,9 @@
 {"id":"compare:23:81","a":"-0","b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:23:82","a":"-0","b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:23:83","a":"-0","b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:23:84","a":"-0","b":"0.","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:23:85","a":"-0","b":"-0.","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:23:86","a":"-0","b":"00.e2","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
 {"id":"compare:24:0","a":"1.","b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:24:1","a":"1.","b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:24:2","a":"1.","b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -2098,6 +2170,9 @@
 {"id":"compare:24:81","a":"1.","b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:24:82","a":"1.","b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:24:83","a":"1.","b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:24:84","a":"1.","b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:24:85","a":"1.","b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:24:86","a":"1.","b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:25:0","a":".5","b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:25:1","a":".5","b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:25:2","a":".5","b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -2182,6 +2257,9 @@
 {"id":"compare:25:81","a":".5","b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:25:82","a":".5","b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:25:83","a":".5","b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:25:84","a":".5","b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:25:85","a":".5","b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:25:86","a":".5","b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:26:0","a":" 1","b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:26:1","a":" 1","b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:26:2","a":" 1","b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -2266,6 +2344,9 @@
 {"id":"compare:26:81","a":" 1","b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:26:82","a":" 1","b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:26:83","a":" 1","b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:26:84","a":" 1","b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:26:85","a":" 1","b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:26:86","a":" 1","b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:27:0","a":"1 ","b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:27:1","a":"1 ","b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:27:2","a":"1 ","b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -2350,6 +2431,9 @@
 {"id":"compare:27:81","a":"1 ","b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:27:82","a":"1 ","b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:27:83","a":"1 ","b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:27:84","a":"1 ","b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:27:85","a":"1 ","b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:27:86","a":"1 ","b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:28:0","a":"1e3","b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:28:1","a":"1e3","b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:28:2","a":"1e3","b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -2434,6 +2518,9 @@
 {"id":"compare:28:81","a":"1e3","b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:28:82","a":"1e3","b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:28:83","a":"1e3","b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:28:84","a":"1e3","b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:28:85","a":"1e3","b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:28:86","a":"1e3","b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:29:0","a":"1000","b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:29:1","a":"1000","b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:29:2","a":"1000","b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -2518,6 +2605,9 @@
 {"id":"compare:29:81","a":"1000","b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:29:82","a":"1000","b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:29:83","a":"1000","b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:29:84","a":"1000","b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:29:85","a":"1000","b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:29:86","a":"1000","b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:30:0","a":"+1","b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:30:1","a":"+1","b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:30:2","a":"+1","b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -2602,6 +2692,9 @@
 {"id":"compare:30:81","a":"+1","b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:30:82","a":"+1","b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:30:83","a":"+1","b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:30:84","a":"+1","b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:30:85","a":"+1","b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:30:86","a":"+1","b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:31:0","a":"0.30000000000000004","b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:31:1","a":"0.30000000000000004","b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:31:2","a":"0.30000000000000004","b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -2686,6 +2779,9 @@
 {"id":"compare:31:81","a":"0.30000000000000004","b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:31:82","a":"0.30000000000000004","b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:31:83","a":"0.30000000000000004","b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:31:84","a":"0.30000000000000004","b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:31:85","a":"0.30000000000000004","b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:31:86","a":"0.30000000000000004","b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:32:0","a":"9223372036854775808","b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:32:1","a":"9223372036854775808","b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:32:2","a":"9223372036854775808","b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -2770,6 +2866,9 @@
 {"id":"compare:32:81","a":"9223372036854775808","b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:32:82","a":"9223372036854775808","b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:32:83","a":"9223372036854775808","b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:32:84","a":"9223372036854775808","b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:32:85","a":"9223372036854775808","b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:32:86","a":"9223372036854775808","b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:33:0","a":"1e400","b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:33:1","a":"1e400","b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:33:2","a":"1e400","b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -2854,6 +2953,9 @@
 {"id":"compare:33:81","a":"1e400","b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:33:82","a":"1e400","b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:33:83","a":"1e400","b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:33:84","a":"1e400","b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:33:85","a":"1e400","b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:33:86","a":"1e400","b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:34:0","a":"abc","b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:34:1","a":"abc","b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:34:2","a":"abc","b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -2938,6 +3040,9 @@
 {"id":"compare:34:81","a":"abc","b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:34:82","a":"abc","b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:34:83","a":"abc","b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:34:84","a":"abc","b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:34:85","a":"abc","b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:34:86","a":"abc","b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:35:0","a":"!abc","b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:35:1","a":"!abc","b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:35:2","a":"!abc","b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -3022,6 +3127,9 @@
 {"id":"compare:35:81","a":"!abc","b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:35:82","a":"!abc","b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:35:83","a":"!abc","b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:35:84","a":"!abc","b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:35:85","a":"!abc","b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:35:86","a":"!abc","b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:36:0","a":"1abc","b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:36:1","a":"1abc","b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:36:2","a":"1abc","b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -3106,6 +3214,9 @@
 {"id":"compare:36:81","a":"1abc","b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:36:82","a":"1abc","b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:36:83","a":"1abc","b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:36:84","a":"1abc","b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:36:85","a":"1abc","b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:36:86","a":"1abc","b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:37:0","a":"1,5","b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:37:1","a":"1,5","b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:37:2","a":"1,5","b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -3190,6 +3301,9 @@
 {"id":"compare:37:81","a":"1,5","b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:37:82","a":"1,5","b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:37:83","a":"1,5","b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:37:84","a":"1,5","b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:37:85","a":"1,5","b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:37:86","a":"1,5","b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:38:0","a":"0x1A","b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:38:1","a":"0x1A","b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:38:2","a":"0x1A","b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -3274,6 +3388,9 @@
 {"id":"compare:38:81","a":"0x1A","b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:38:82","a":"0x1A","b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:38:83","a":"0x1A","b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:38:84","a":"0x1A","b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:38:85","a":"0x1A","b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:38:86","a":"0x1A","b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:39:0","a":" ","b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:39:1","a":" ","b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:39:2","a":" ","b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -3358,6 +3475,9 @@
 {"id":"compare:39:81","a":" ","b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:39:82","a":" ","b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:39:83","a":" ","b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:39:84","a":" ","b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:39:85","a":" ","b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:39:86","a":" ","b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:40:0","a":"\t9","b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:40:1","a":"\t9","b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:40:2","a":"\t9","b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -3442,6 +3562,9 @@
 {"id":"compare:40:81","a":"\t9","b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:40:82","a":"\t9","b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:40:83","a":"\t9","b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:40:84","a":"\t9","b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:40:85","a":"\t9","b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:40:86","a":"\t9","b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:41:0","a":"9.","b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:41:1","a":"9.","b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:41:2","a":"9.","b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -3526,6 +3649,9 @@
 {"id":"compare:41:81","a":"9.","b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:41:82","a":"9.","b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:41:83","a":"9.","b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:41:84","a":"9.","b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:41:85","a":"9.","b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:41:86","a":"9.","b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:42:0","a":"10","b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:42:1","a":"10","b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:42:2","a":"10","b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -3610,6 +3736,9 @@
 {"id":"compare:42:81","a":"10","b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:42:82","a":"10","b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:42:83","a":"10","b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:42:84","a":"10","b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:42:85","a":"10","b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:42:86","a":"10","b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:43:0","a":"9x","b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:43:1","a":"9x","b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:43:2","a":"9x","b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -3694,6 +3823,9 @@
 {"id":"compare:43:81","a":"9x","b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:43:82","a":"9x","b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:43:83","a":"9x","b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:43:84","a":"9x","b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:43:85","a":"9x","b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:43:86","a":"9x","b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:44:0","a":[],"b":null,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
 {"id":"compare:44:1","a":[],"b":false,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
 {"id":"compare:44:2","a":[],"b":true,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
@@ -3778,6 +3910,9 @@
 {"id":"compare:44:81","a":[],"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:44:82","a":[],"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:44:83","a":[],"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:44:84","a":[],"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:44:85","a":[],"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:44:86","a":[],"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:45:0","a":[1],"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:45:1","a":[1],"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:45:2","a":[1],"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -3862,6 +3997,9 @@
 {"id":"compare:45:81","a":[1],"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:45:82","a":[1],"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:45:83","a":[1],"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:45:84","a":[1],"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:45:85","a":[1],"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:45:86","a":[1],"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:46:0","a":[1,2],"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:46:1","a":[1,2],"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:46:2","a":[1,2],"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -3946,6 +4084,9 @@
 {"id":"compare:46:81","a":[1,2],"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:46:82","a":[1,2],"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:46:83","a":[1,2],"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:46:84","a":[1,2],"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:46:85","a":[1,2],"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:46:86","a":[1,2],"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:47:0","a":[2,1],"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:47:1","a":[2,1],"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:47:2","a":[2,1],"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -4030,6 +4171,9 @@
 {"id":"compare:47:81","a":[2,1],"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:47:82","a":[2,1],"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:47:83","a":[2,1],"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:47:84","a":[2,1],"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:47:85","a":[2,1],"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:47:86","a":[2,1],"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:48:0","a":[0],"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:48:1","a":[0],"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:48:2","a":[0],"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -4114,6 +4258,9 @@
 {"id":"compare:48:81","a":[0],"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:48:82","a":[0],"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:48:83","a":[0],"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:48:84","a":[0],"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:48:85","a":[0],"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:48:86","a":[0],"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:49:0","a":[null],"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:49:1","a":[null],"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:49:2","a":[null],"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -4198,6 +4345,9 @@
 {"id":"compare:49:81","a":[null],"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:49:82","a":[null],"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:49:83","a":[null],"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:49:84","a":[null],"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:49:85","a":[null],"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:49:86","a":[null],"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:50:0","a":[""],"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:50:1","a":[""],"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:50:2","a":[""],"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -4282,6 +4432,9 @@
 {"id":"compare:50:81","a":[""],"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:50:82","a":[""],"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:50:83","a":[""],"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:50:84","a":[""],"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:50:85","a":[""],"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:50:86","a":[""],"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:51:0","a":["0"],"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:51:1","a":["0"],"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:51:2","a":["0"],"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -4366,6 +4519,9 @@
 {"id":"compare:51:81","a":["0"],"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:51:82","a":["0"],"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:51:83","a":["0"],"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:51:84","a":["0"],"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:51:85","a":["0"],"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:51:86","a":["0"],"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:52:0","a":[false],"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:52:1","a":[false],"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:52:2","a":[false],"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -4450,6 +4606,9 @@
 {"id":"compare:52:81","a":[false],"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:52:82","a":[false],"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:52:83","a":[false],"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:52:84","a":[false],"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:52:85","a":[false],"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:52:86","a":[false],"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:53:0","a":[true],"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:53:1","a":[true],"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:53:2","a":[true],"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -4534,6 +4693,9 @@
 {"id":"compare:53:81","a":[true],"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:53:82","a":[true],"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:53:83","a":[true],"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:53:84","a":[true],"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:53:85","a":[true],"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:53:86","a":[true],"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:54:0","a":[[]],"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:54:1","a":[[]],"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:54:2","a":[[]],"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -4618,6 +4780,9 @@
 {"id":"compare:54:81","a":[[]],"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:54:82","a":[[]],"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:54:83","a":[[]],"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:54:84","a":[[]],"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:54:85","a":[[]],"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:54:86","a":[[]],"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:55:0","a":[[1],[2]],"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:55:1","a":[[1],[2]],"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:55:2","a":[[1],[2]],"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -4702,6 +4867,9 @@
 {"id":"compare:55:81","a":[[1],[2]],"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:55:82","a":[[1],[2]],"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:55:83","a":[[1],[2]],"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:55:84","a":[[1],[2]],"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:55:85","a":[[1],[2]],"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:55:86","a":[[1],[2]],"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:56:0","a":{"a":1},"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:56:1","a":{"a":1},"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:56:2","a":{"a":1},"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -4786,6 +4954,9 @@
 {"id":"compare:56:81","a":{"a":1},"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:56:82","a":{"a":1},"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:56:83","a":{"a":1},"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:56:84","a":{"a":1},"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:56:85","a":{"a":1},"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:56:86","a":{"a":1},"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:57:0","a":{"a":1,"b":2},"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:57:1","a":{"a":1,"b":2},"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:57:2","a":{"a":1,"b":2},"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -4870,6 +5041,9 @@
 {"id":"compare:57:81","a":{"a":1,"b":2},"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:57:82","a":{"a":1,"b":2},"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:57:83","a":{"a":1,"b":2},"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:57:84","a":{"a":1,"b":2},"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:57:85","a":{"a":1,"b":2},"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:57:86","a":{"a":1,"b":2},"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:58:0","a":{"b":2,"a":1},"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:58:1","a":{"b":2,"a":1},"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:58:2","a":{"b":2,"a":1},"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -4954,6 +5128,9 @@
 {"id":"compare:58:81","a":{"b":2,"a":1},"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:58:82","a":{"b":2,"a":1},"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:58:83","a":{"b":2,"a":1},"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:58:84","a":{"b":2,"a":1},"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:58:85","a":{"b":2,"a":1},"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:58:86","a":{"b":2,"a":1},"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:59:0","a":{"a":[1]},"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:59:1","a":{"a":[1]},"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:59:2","a":{"a":[1]},"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -5038,6 +5215,9 @@
 {"id":"compare:59:81","a":{"a":[1]},"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:59:82","a":{"a":[1]},"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:59:83","a":{"a":[1]},"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:59:84","a":{"a":[1]},"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:59:85","a":{"a":[1]},"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:59:86","a":{"a":[1]},"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:60:0","a":{"a":null},"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:60:1","a":{"a":null},"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:60:2","a":{"a":null},"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -5122,6 +5302,9 @@
 {"id":"compare:60:81","a":{"a":null},"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:60:82","a":{"a":null},"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:60:83","a":{"a":null},"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:60:84","a":{"a":null},"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:60:85","a":{"a":null},"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:60:86","a":{"a":null},"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:61:0","a":[5],"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:61:1","a":[5],"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:61:2","a":[5],"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -5206,6 +5389,9 @@
 {"id":"compare:61:81","a":[5],"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:61:82","a":[5],"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:61:83","a":[5],"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:61:84","a":[5],"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:61:85","a":[5],"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:61:86","a":[5],"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:62:0","a":{"a":"q","b":"z","c":"y"},"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:62:1","a":{"a":"q","b":"z","c":"y"},"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:62:2","a":{"a":"q","b":"z","c":"y"},"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -5290,6 +5476,9 @@
 {"id":"compare:62:81","a":{"a":"q","b":"z","c":"y"},"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:62:82","a":{"a":"q","b":"z","c":"y"},"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:62:83","a":{"a":"q","b":"z","c":"y"},"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:62:84","a":{"a":"q","b":"z","c":"y"},"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:62:85","a":{"a":"q","b":"z","c":"y"},"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:62:86","a":{"a":"q","b":"z","c":"y"},"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:63:0","a":{"c":"x","b":"w","a":"r"},"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:63:1","a":{"c":"x","b":"w","a":"r"},"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:63:2","a":{"c":"x","b":"w","a":"r"},"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -5374,6 +5563,9 @@
 {"id":"compare:63:81","a":{"c":"x","b":"w","a":"r"},"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:63:82","a":{"c":"x","b":"w","a":"r"},"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:63:83","a":{"c":"x","b":"w","a":"r"},"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:63:84","a":{"c":"x","b":"w","a":"r"},"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:63:85","a":{"c":"x","b":"w","a":"r"},"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:63:86","a":{"c":"x","b":"w","a":"r"},"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:64:0","a":{"a":"A","b":"B"},"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:64:1","a":{"a":"A","b":"B"},"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:64:2","a":{"a":"A","b":"B"},"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -5458,6 +5650,9 @@
 {"id":"compare:64:81","a":{"a":"A","b":"B"},"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:64:82","a":{"a":"A","b":"B"},"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:64:83","a":{"a":"A","b":"B"},"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:64:84","a":{"a":"A","b":"B"},"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:64:85","a":{"a":"A","b":"B"},"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:64:86","a":{"a":"A","b":"B"},"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:65:0","a":{"b":"A","a":"C"},"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:65:1","a":{"b":"A","a":"C"},"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:65:2","a":{"b":"A","a":"C"},"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -5542,6 +5737,9 @@
 {"id":"compare:65:81","a":{"b":"A","a":"C"},"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:65:82","a":{"b":"A","a":"C"},"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:65:83","a":{"b":"A","a":"C"},"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:65:84","a":{"b":"A","a":"C"},"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:65:85","a":{"b":"A","a":"C"},"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:65:86","a":{"b":"A","a":"C"},"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:66:0","a":{"a":1,"b":2,"c":3},"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:66:1","a":{"a":1,"b":2,"c":3},"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:66:2","a":{"a":1,"b":2,"c":3},"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -5626,6 +5824,9 @@
 {"id":"compare:66:81","a":{"a":1,"b":2,"c":3},"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:66:82","a":{"a":1,"b":2,"c":3},"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:66:83","a":{"a":1,"b":2,"c":3},"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:66:84","a":{"a":1,"b":2,"c":3},"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:66:85","a":{"a":1,"b":2,"c":3},"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:66:86","a":{"a":1,"b":2,"c":3},"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:67:0","a":{"c":3,"b":2,"a":1},"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:67:1","a":{"c":3,"b":2,"a":1},"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:67:2","a":{"c":3,"b":2,"a":1},"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -5710,6 +5911,9 @@
 {"id":"compare:67:81","a":{"c":3,"b":2,"a":1},"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:67:82","a":{"c":3,"b":2,"a":1},"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:67:83","a":{"c":3,"b":2,"a":1},"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:67:84","a":{"c":3,"b":2,"a":1},"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:67:85","a":{"c":3,"b":2,"a":1},"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:67:86","a":{"c":3,"b":2,"a":1},"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:68:0","a":{"1":"b","0":"a"},"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:68:1","a":{"1":"b","0":"a"},"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:68:2","a":{"1":"b","0":"a"},"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -5794,6 +5998,9 @@
 {"id":"compare:68:81","a":{"1":"b","0":"a"},"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:68:82","a":{"1":"b","0":"a"},"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:68:83","a":{"1":"b","0":"a"},"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:68:84","a":{"1":"b","0":"a"},"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:68:85","a":{"1":"b","0":"a"},"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:68:86","a":{"1":"b","0":"a"},"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:69:0","a":{"2":1},"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:69:1","a":{"2":1},"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:69:2","a":{"2":1},"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -5878,6 +6085,9 @@
 {"id":"compare:69:81","a":{"2":1},"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:69:82","a":{"2":1},"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:69:83","a":{"2":1},"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:69:84","a":{"2":1},"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:69:85","a":{"2":1},"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:69:86","a":{"2":1},"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:70:0","a":9007199254740992.0,"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:70:1","a":9007199254740992.0,"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:70:2","a":9007199254740992.0,"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -5962,6 +6172,9 @@
 {"id":"compare:70:81","a":9007199254740992.0,"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:70:82","a":9007199254740992.0,"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:70:83","a":9007199254740992.0,"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:70:84","a":9007199254740992.0,"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:70:85","a":9007199254740992.0,"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:70:86","a":9007199254740992.0,"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:71:0","a":9.223372036854776e+18,"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:71:1","a":9.223372036854776e+18,"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:71:2","a":9.223372036854776e+18,"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -6046,6 +6259,9 @@
 {"id":"compare:71:81","a":9.223372036854776e+18,"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:71:82","a":9.223372036854776e+18,"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:71:83","a":9.223372036854776e+18,"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:71:84","a":9.223372036854776e+18,"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:71:85","a":9.223372036854776e+18,"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:71:86","a":9.223372036854776e+18,"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:72:0","a":4503599627370496.0,"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:72:1","a":4503599627370496.0,"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:72:2","a":4503599627370496.0,"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -6130,6 +6346,9 @@
 {"id":"compare:72:81","a":4503599627370496.0,"b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:72:82","a":4503599627370496.0,"b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:72:83","a":4503599627370496.0,"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:72:84","a":4503599627370496.0,"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:72:85","a":4503599627370496.0,"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:72:86","a":4503599627370496.0,"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:73:0","a":-9.223372036854776e+18,"b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:73:1","a":-9.223372036854776e+18,"b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:73:2","a":-9.223372036854776e+18,"b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -6214,6 +6433,9 @@
 {"id":"compare:73:81","a":-9.223372036854776e+18,"b":"-9223372036854775808","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
 {"id":"compare:73:82","a":-9.223372036854776e+18,"b":"-9223372036854775808 ","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
 {"id":"compare:73:83","a":-9.223372036854776e+18,"b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:73:84","a":-9.223372036854776e+18,"b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:73:85","a":-9.223372036854776e+18,"b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:73:86","a":-9.223372036854776e+18,"b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:74:0","a":"9223372036854775807","b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:74:1","a":"9223372036854775807","b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:74:2","a":"9223372036854775807","b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -6298,6 +6520,9 @@
 {"id":"compare:74:81","a":"9223372036854775807","b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:74:82","a":"9223372036854775807","b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:74:83","a":"9223372036854775807","b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:74:84","a":"9223372036854775807","b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:74:85","a":"9223372036854775807","b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:74:86","a":"9223372036854775807","b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:75:0","a":"9223372036854775809","b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:75:1","a":"9223372036854775809","b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:75:2","a":"9223372036854775809","b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -6382,6 +6607,9 @@
 {"id":"compare:75:81","a":"9223372036854775809","b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:75:82","a":"9223372036854775809","b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:75:83","a":"9223372036854775809","b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:75:84","a":"9223372036854775809","b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:75:85","a":"9223372036854775809","b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:75:86","a":"9223372036854775809","b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:76:0","a":"-9223372036854775809","b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:76:1","a":"-9223372036854775809","b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:76:2","a":"-9223372036854775809","b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -6466,6 +6694,9 @@
 {"id":"compare:76:81","a":"-9223372036854775809","b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:76:82","a":"-9223372036854775809","b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:76:83","a":"-9223372036854775809","b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:76:84","a":"-9223372036854775809","b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:76:85","a":"-9223372036854775809","b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:76:86","a":"-9223372036854775809","b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:77:0","a":"10000000000000000000","b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:77:1","a":"10000000000000000000","b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:77:2","a":"10000000000000000000","b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -6550,6 +6781,9 @@
 {"id":"compare:77:81","a":"10000000000000000000","b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:77:82","a":"10000000000000000000","b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:77:83","a":"10000000000000000000","b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:77:84","a":"10000000000000000000","b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:77:85","a":"10000000000000000000","b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:77:86","a":"10000000000000000000","b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:78:0","a":"9999999999999999999","b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:78:1","a":"9999999999999999999","b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:78:2","a":"9999999999999999999","b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -6634,6 +6868,9 @@
 {"id":"compare:78:81","a":"9999999999999999999","b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:78:82","a":"9999999999999999999","b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:78:83","a":"9999999999999999999","b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:78:84","a":"9999999999999999999","b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:78:85","a":"9999999999999999999","b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:78:86","a":"9999999999999999999","b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:79:0","a":"1e500","b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:79:1","a":"1e500","b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:79:2","a":"1e500","b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -6718,6 +6955,9 @@
 {"id":"compare:79:81","a":"1e500","b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:79:82","a":"1e500","b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:79:83","a":"1e500","b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:79:84","a":"1e500","b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:79:85","a":"1e500","b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:79:86","a":"1e500","b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:80:0","a":"20000000000000000000e-18","b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:80:1","a":"20000000000000000000e-18","b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:80:2","a":"20000000000000000000e-18","b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -6802,6 +7042,9 @@
 {"id":"compare:80:81","a":"20000000000000000000e-18","b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:80:82","a":"20000000000000000000e-18","b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:80:83","a":"20000000000000000000e-18","b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:80:84","a":"20000000000000000000e-18","b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:80:85","a":"20000000000000000000e-18","b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:80:86","a":"20000000000000000000e-18","b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:81:0","a":"-9223372036854775808","b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:81:1","a":"-9223372036854775808","b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:81:2","a":"-9223372036854775808","b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -6886,6 +7129,9 @@
 {"id":"compare:81:81","a":"-9223372036854775808","b":"-9223372036854775808","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":true,"!==":false,"unknown":true}}
 {"id":"compare:81:82","a":"-9223372036854775808","b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:81:83","a":"-9223372036854775808","b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:81:84","a":"-9223372036854775808","b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:81:85","a":"-9223372036854775808","b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:81:86","a":"-9223372036854775808","b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:82:0","a":"-9223372036854775808 ","b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:82:1","a":"-9223372036854775808 ","b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:82:2","a":"-9223372036854775808 ","b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -6970,6 +7216,9 @@
 {"id":"compare:82:81","a":"-9223372036854775808 ","b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:82:82","a":"-9223372036854775808 ","b":"-9223372036854775808 ","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":true,"!==":false,"unknown":true}}
 {"id":"compare:82:83","a":"-9223372036854775808 ","b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:82:84","a":"-9223372036854775808 ","b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:82:85","a":"-9223372036854775808 ","b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:82:86","a":"-9223372036854775808 ","b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:83:0","a":"12345678901234567890.5","b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:83:1","a":"12345678901234567890.5","b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:83:2","a":"12345678901234567890.5","b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
@@ -7054,3 +7303,267 @@
 {"id":"compare:83:81","a":"12345678901234567890.5","b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:83:82","a":"12345678901234567890.5","b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
 {"id":"compare:83:83","a":"12345678901234567890.5","b":"12345678901234567890.5","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":true,"!==":false,"unknown":true}}
+{"id":"compare:83:84","a":"12345678901234567890.5","b":"0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:83:85","a":"12345678901234567890.5","b":"-0.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:83:86","a":"12345678901234567890.5","b":"00.e2","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:0","a":"0.","b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:1","a":"0.","b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:2","a":"0.","b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:84:3","a":"0.","b":0,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:84:4","a":"0.","b":1,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:5","a":"0.","b":-1,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:6","a":"0.","b":2,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:7","a":"0.","b":7,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:8","a":"0.","b":0.0,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:84:9","a":"0.","b":-0.0,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:84:10","a":"0.","b":1.0,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:11","a":"0.","b":2.02,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:12","a":"0.","b":-1.5,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:13","a":"0.","b":0.30000000000000004,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:14","a":"0.","b":1.0e+20,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:15","a":"0.","b":9223372036854775807,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:16","a":"0.","b":-9223372036854775808,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:17","a":"0.","b":9007199254740993,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:18","a":"0.","b":"","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:19","a":"0.","b":"0","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:84:20","a":"0.","b":"1","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:21","a":"0.","b":"00","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:84:22","a":"0.","b":"0.0","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:84:23","a":"0.","b":"-0","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:84:24","a":"0.","b":"1.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:25","a":"0.","b":".5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:26","a":"0.","b":" 1","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:27","a":"0.","b":"1 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:28","a":"0.","b":"1e3","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:29","a":"0.","b":"1000","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:30","a":"0.","b":"+1","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:31","a":"0.","b":"0.30000000000000004","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:32","a":"0.","b":"9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:33","a":"0.","b":"1e400","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:34","a":"0.","b":"abc","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:35","a":"0.","b":"!abc","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:36","a":"0.","b":"1abc","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:37","a":"0.","b":"1,5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:38","a":"0.","b":"0x1A","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:39","a":"0.","b":" ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:40","a":"0.","b":"\t9","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:41","a":"0.","b":"9.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:42","a":"0.","b":"10","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:43","a":"0.","b":"9x","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:44","a":"0.","b":[],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:45","a":"0.","b":[1],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:46","a":"0.","b":[1,2],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:47","a":"0.","b":[2,1],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:48","a":"0.","b":[0],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:49","a":"0.","b":[null],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:50","a":"0.","b":[""],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:51","a":"0.","b":["0"],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:52","a":"0.","b":[false],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:53","a":"0.","b":[true],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:54","a":"0.","b":[[]],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:55","a":"0.","b":[[1],[2]],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:56","a":"0.","b":{"a":1},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:57","a":"0.","b":{"a":1,"b":2},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:58","a":"0.","b":{"b":2,"a":1},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:59","a":"0.","b":{"a":[1]},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:60","a":"0.","b":{"a":null},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:61","a":"0.","b":[5],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:62","a":"0.","b":{"a":"q","b":"z","c":"y"},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:63","a":"0.","b":{"c":"x","b":"w","a":"r"},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:64","a":"0.","b":{"a":"A","b":"B"},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:65","a":"0.","b":{"b":"A","a":"C"},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:66","a":"0.","b":{"a":1,"b":2,"c":3},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:67","a":"0.","b":{"c":3,"b":2,"a":1},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:68","a":"0.","b":{"1":"b","0":"a"},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:69","a":"0.","b":{"2":1},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:70","a":"0.","b":9007199254740992.0,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:71","a":"0.","b":9.223372036854776e+18,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:72","a":"0.","b":4503599627370496.0,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:73","a":"0.","b":-9.223372036854776e+18,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:74","a":"0.","b":"9223372036854775807","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:75","a":"0.","b":"9223372036854775809","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:76","a":"0.","b":"-9223372036854775809","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:77","a":"0.","b":"10000000000000000000","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:78","a":"0.","b":"9999999999999999999","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:79","a":"0.","b":"1e500","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:80","a":"0.","b":"20000000000000000000e-18","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:81","a":"0.","b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:82","a":"0.","b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:83","a":"0.","b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:84:84","a":"0.","b":"0.","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":true,"!==":false,"unknown":true}}
+{"id":"compare:84:85","a":"0.","b":"-0.","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:84:86","a":"0.","b":"00.e2","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:85:0","a":"-0.","b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:1","a":"-0.","b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:2","a":"-0.","b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:85:3","a":"-0.","b":0,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:85:4","a":"-0.","b":1,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:5","a":"-0.","b":-1,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:6","a":"-0.","b":2,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:7","a":"-0.","b":7,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:8","a":"-0.","b":0.0,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:85:9","a":"-0.","b":-0.0,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:85:10","a":"-0.","b":1.0,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:11","a":"-0.","b":2.02,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:12","a":"-0.","b":-1.5,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:13","a":"-0.","b":0.30000000000000004,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:14","a":"-0.","b":1.0e+20,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:15","a":"-0.","b":9223372036854775807,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:16","a":"-0.","b":-9223372036854775808,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:17","a":"-0.","b":9007199254740993,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:18","a":"-0.","b":"","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:19","a":"-0.","b":"0","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:85:20","a":"-0.","b":"1","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:21","a":"-0.","b":"00","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:85:22","a":"-0.","b":"0.0","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:85:23","a":"-0.","b":"-0","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:85:24","a":"-0.","b":"1.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:25","a":"-0.","b":".5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:26","a":"-0.","b":" 1","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:27","a":"-0.","b":"1 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:28","a":"-0.","b":"1e3","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:29","a":"-0.","b":"1000","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:30","a":"-0.","b":"+1","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:31","a":"-0.","b":"0.30000000000000004","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:32","a":"-0.","b":"9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:33","a":"-0.","b":"1e400","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:34","a":"-0.","b":"abc","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:35","a":"-0.","b":"!abc","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:36","a":"-0.","b":"1abc","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:37","a":"-0.","b":"1,5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:38","a":"-0.","b":"0x1A","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:39","a":"-0.","b":" ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:40","a":"-0.","b":"\t9","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:41","a":"-0.","b":"9.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:42","a":"-0.","b":"10","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:43","a":"-0.","b":"9x","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:44","a":"-0.","b":[],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:45","a":"-0.","b":[1],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:46","a":"-0.","b":[1,2],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:47","a":"-0.","b":[2,1],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:48","a":"-0.","b":[0],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:49","a":"-0.","b":[null],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:50","a":"-0.","b":[""],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:51","a":"-0.","b":["0"],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:52","a":"-0.","b":[false],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:53","a":"-0.","b":[true],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:54","a":"-0.","b":[[]],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:55","a":"-0.","b":[[1],[2]],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:56","a":"-0.","b":{"a":1},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:57","a":"-0.","b":{"a":1,"b":2},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:58","a":"-0.","b":{"b":2,"a":1},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:59","a":"-0.","b":{"a":[1]},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:60","a":"-0.","b":{"a":null},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:61","a":"-0.","b":[5],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:62","a":"-0.","b":{"a":"q","b":"z","c":"y"},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:63","a":"-0.","b":{"c":"x","b":"w","a":"r"},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:64","a":"-0.","b":{"a":"A","b":"B"},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:65","a":"-0.","b":{"b":"A","a":"C"},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:66","a":"-0.","b":{"a":1,"b":2,"c":3},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:67","a":"-0.","b":{"c":3,"b":2,"a":1},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:68","a":"-0.","b":{"1":"b","0":"a"},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:69","a":"-0.","b":{"2":1},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:70","a":"-0.","b":9007199254740992.0,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:71","a":"-0.","b":9.223372036854776e+18,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:72","a":"-0.","b":4503599627370496.0,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:73","a":"-0.","b":-9.223372036854776e+18,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:74","a":"-0.","b":"9223372036854775807","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:75","a":"-0.","b":"9223372036854775809","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:76","a":"-0.","b":"-9223372036854775809","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:77","a":"-0.","b":"10000000000000000000","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:78","a":"-0.","b":"9999999999999999999","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:79","a":"-0.","b":"1e500","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:80","a":"-0.","b":"20000000000000000000e-18","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:81","a":"-0.","b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:82","a":"-0.","b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:83","a":"-0.","b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:85:84","a":"-0.","b":"0.","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:85:85","a":"-0.","b":"-0.","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":true,"!==":false,"unknown":true}}
+{"id":"compare:85:86","a":"-0.","b":"00.e2","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:86:0","a":"00.e2","b":null,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:1","a":"00.e2","b":false,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:2","a":"00.e2","b":true,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:86:3","a":"00.e2","b":0,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:86:4","a":"00.e2","b":1,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:5","a":"00.e2","b":-1,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:6","a":"00.e2","b":2,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:7","a":"00.e2","b":7,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:8","a":"00.e2","b":0.0,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:86:9","a":"00.e2","b":-0.0,"results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:86:10","a":"00.e2","b":1.0,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:11","a":"00.e2","b":2.02,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:12","a":"00.e2","b":-1.5,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:13","a":"00.e2","b":0.30000000000000004,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:14","a":"00.e2","b":1.0e+20,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:15","a":"00.e2","b":9223372036854775807,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:16","a":"00.e2","b":-9223372036854775808,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:17","a":"00.e2","b":9007199254740993,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:18","a":"00.e2","b":"","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:19","a":"00.e2","b":"0","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:86:20","a":"00.e2","b":"1","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:21","a":"00.e2","b":"00","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:86:22","a":"00.e2","b":"0.0","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:86:23","a":"00.e2","b":"-0","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:86:24","a":"00.e2","b":"1.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:25","a":"00.e2","b":".5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:26","a":"00.e2","b":" 1","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:27","a":"00.e2","b":"1 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:28","a":"00.e2","b":"1e3","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:29","a":"00.e2","b":"1000","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:30","a":"00.e2","b":"+1","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:31","a":"00.e2","b":"0.30000000000000004","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:32","a":"00.e2","b":"9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:33","a":"00.e2","b":"1e400","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:34","a":"00.e2","b":"abc","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:35","a":"00.e2","b":"!abc","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:36","a":"00.e2","b":"1abc","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:37","a":"00.e2","b":"1,5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:38","a":"00.e2","b":"0x1A","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:39","a":"00.e2","b":" ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:40","a":"00.e2","b":"\t9","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:41","a":"00.e2","b":"9.","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:42","a":"00.e2","b":"10","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:43","a":"00.e2","b":"9x","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:44","a":"00.e2","b":[],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:45","a":"00.e2","b":[1],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:46","a":"00.e2","b":[1,2],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:47","a":"00.e2","b":[2,1],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:48","a":"00.e2","b":[0],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:49","a":"00.e2","b":[null],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:50","a":"00.e2","b":[""],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:51","a":"00.e2","b":["0"],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:52","a":"00.e2","b":[false],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:53","a":"00.e2","b":[true],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:54","a":"00.e2","b":[[]],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:55","a":"00.e2","b":[[1],[2]],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:56","a":"00.e2","b":{"a":1},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:57","a":"00.e2","b":{"a":1,"b":2},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:58","a":"00.e2","b":{"b":2,"a":1},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:59","a":"00.e2","b":{"a":[1]},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:60","a":"00.e2","b":{"a":null},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:61","a":"00.e2","b":[5],"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:62","a":"00.e2","b":{"a":"q","b":"z","c":"y"},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:63","a":"00.e2","b":{"c":"x","b":"w","a":"r"},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:64","a":"00.e2","b":{"a":"A","b":"B"},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:65","a":"00.e2","b":{"b":"A","a":"C"},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:66","a":"00.e2","b":{"a":1,"b":2,"c":3},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:67","a":"00.e2","b":{"c":3,"b":2,"a":1},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:68","a":"00.e2","b":{"1":"b","0":"a"},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:69","a":"00.e2","b":{"2":1},"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:70","a":"00.e2","b":9007199254740992.0,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:71","a":"00.e2","b":9.223372036854776e+18,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:72","a":"00.e2","b":4503599627370496.0,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:73","a":"00.e2","b":-9.223372036854776e+18,"results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:74","a":"00.e2","b":"9223372036854775807","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:75","a":"00.e2","b":"9223372036854775809","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:76","a":"00.e2","b":"-9223372036854775809","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:77","a":"00.e2","b":"10000000000000000000","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:78","a":"00.e2","b":"9999999999999999999","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:79","a":"00.e2","b":"1e500","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:80","a":"00.e2","b":"20000000000000000000e-18","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:81","a":"00.e2","b":"-9223372036854775808","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:82","a":"00.e2","b":"-9223372036854775808 ","results":{"=":false,"==":false,"!=":true,"<>":true,"<":false,">":true,"<=":false,">=":true,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:83","a":"00.e2","b":"12345678901234567890.5","results":{"=":false,"==":false,"!=":true,"<>":true,"<":true,">":false,"<=":true,">=":false,"===":false,"!==":true,"unknown":false}}
+{"id":"compare:86:84","a":"00.e2","b":"0.","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:86:85","a":"00.e2","b":"-0.","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":false,"!==":true,"unknown":true}}
+{"id":"compare:86:86","a":"00.e2","b":"00.e2","results":{"=":true,"==":true,"!=":false,"<>":false,"<":false,">":false,"<=":true,">=":true,"===":true,"!==":false,"unknown":true}}
