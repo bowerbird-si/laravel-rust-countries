@@ -140,14 +140,17 @@ gives each one in full. In short:
   `national_number_length()` and `national_destination_code_length()` give `None`.
 - On the short list (`countries_hydrated()`), `calling_code()` returns the calling code and
   `currency()` and `currencies()` return `None`. PHP throws a `TypeError` for all three.
-- The list and map getters are typed. On the shipped data every attribute has its declared shape. If
-  `set()` gives one another shape, a map where the data holds a list, the list getter returns `None`
-  where PHP returns the map. PHP's `getCurrencies()` and `getLanguages()` return a list unchanged.
-  Rust's `currencies()` and `languages()` return `None` for a non-empty list and an empty map for
-  an empty list. `translation()` returns `None` where PHP returns a list or throws.
-- PHP's `CountryLoader::where()` stops walking a path when it encounters a null segment.
-  Rust's `WhereKey::Segments` only accepts strings. For example, migrate
-  `['geo', 'region', null, 'unused']` to `WhereKey::Segments(&["geo", "region"])`.
+- The list and map getters are typed. If you supply a different shape through `Country::new()`,
+  `set_attributes()`, or `set()`, list getters return `None` for a non-empty map and an empty list for
+  an empty map. `currencies()` and `languages()` return `None` for a non-empty list and an empty map
+  for an empty list. PHP returns the original array. `translation()` returns `None` where PHP
+  returns a list or throws.
+- Rust's `WhereKey::Segments` only accepts strings. If no wildcard comes before a null segment,
+  pass the preceding segments. For example, migrate `['geo', 'region', null, 'unused']` to
+  `WhereKey::Segments(&["geo", "region"])`. An earlier wildcard can cause PHP to flatten the results
+  if it sees a later wildcard in the remaining path, even after the null. In the shipped data,
+  PHP's `where(['tld', '*', null, '*'], '=', [])` matches all 250 countries. Truncating to
+  `["tld", "*"]` matches only three.
 - `Country::new` returns `MissingMandatoryAttributes` for attributes PHP's constructor rejects with a
   `TypeError`.
 - `data_protection()` gives `None` for the Maldives, where PHP returns `false`.

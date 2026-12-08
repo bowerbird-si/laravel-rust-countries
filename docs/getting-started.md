@@ -115,8 +115,12 @@ values instead of JSON; they build a new map on every call.
 `where_countries` filters the long list, as PHP's `CountryLoader::where` does. The key is a dotted path
 into the record; `*` maps the rest of the path over every entry and compares the resulting list. The
 operator is a `WhereOp` or PHP's operator as a string. The result keeps the long list's order.
-Segment slices take strings only. If a PHP path stops at a null segment, pass the path up to that
-segment. Use `WhereKey::All` to compare the whole record, like a top-level null key in PHP.
+
+Segment slices take strings only. If no wildcard comes before a null segment in a PHP path, pass
+only the preceding segments. If a wildcard comes first, PHP can inspect the rest of the path for
+another wildcard and flatten the result, even if that later wildcard comes after the null.
+See [Differences](migrating-from-php.md#differences) for an example. Use `WhereKey::All` to compare the
+whole record, like a top-level null key in PHP.
 
 ```rust
 use laravel_rust_countries::{WhereOp, where_countries, where_eq};

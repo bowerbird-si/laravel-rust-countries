@@ -240,35 +240,87 @@ mod tests {
     use serde_json::json;
 
     use super::*;
-    use crate::where_eval::cost::{LONG_TEXT_PARSES, NUMBER_RENDERINGS};
+    use crate::where_eval::cost::{LONG_TEXT_PARSES, NUMBER_CACHE_HITS, NUMBER_READS, NUMBER_RENDERINGS};
 
     #[test]
     fn where_reuses_prepared_operands_across_a_full_scan() {
-        let nonmatch = json!({"number": 41, "text": "42x", "list": [42, "42x"]});
+        let nonmatch = json!({
+            "number": 41, "text": "42x", "list": [42, "42x"],
+            "float": 42, "strict_list": [42, 42], "boolean": false, "nullable": true,
+            "coercion_list": [true, null],
+        });
         let mut countries: IndexMap<_, _> = (0..249)
             .map(|i| (format!("other-{i}"), nonmatch.clone()))
             .collect();
         countries.insert(
             "match".to_owned(),
-            json!({"number": 42, "text": "042", "list": [42, "042"]}),
+            json!({
+                "number": 42, "text": "042", "list": [42, "042"],
+                "float": 42.0, "strict_list": [42, 42.0], "boolean": true, "nullable": null,
+                "coercion_list": [null, true],
+            }),
         );
 
         let long = format!("{:0>4096}", "42");
-        for (key, operand, parses, renderings) in [
-            ("number", json!(42), 0, 0),
-            ("number", json!(long), 1, 0),
-            ("text", json!(42), 0, 1),
-            ("text", json!(long), 1, 0),
-            ("list", json!([42, 42]), 0, 1),
-            ("list", json!([long, long]), 2, 0),
-        ] {
+        // Cost tuple: reads from raw numbers (including fields), reads from the prepared cache,
+        // long-text parses, renderings.
+        let cases = [
+            ("number", WhereOp::Eq, json!(42), true, (251, 250, 0, 0)),
+            ("number", WhereOp::Eq, json!(long), true, (250, 0, 1, 0)),
+            ("text", WhereOp::Eq, json!(42), true, (1, 1, 0, 1)),
+            ("text", WhereOp::Eq, json!(long), true, (0, 0, 1, 0)),
+            ("list", WhereOp::Eq, json!([42, 42]), true, (252, 251, 0, 1)),
+            ("list", WhereOp::Eq, json!([long, long]), true, (250, 0, 2, 0)),
+            ("number", WhereOp::StrictEq, json!(42), true, (251, 250, 0, 0)),
+            ("float", WhereOp::StrictEq, json!(42.0), true, (251, 250, 0, 0)),
+            (
+                "strict_list",
+                WhereOp::StrictEq,
+                json!([42, 42.0]),
+                true,
+                (502, 500, 0, 0),
+            ),
+            ("boolean", WhereOp::Eq, json!(42.0), true, (1, 250, 0, 0)),
+            ("nullable", WhereOp::Eq, json!(-0.0), true, (1, 250, 0, 0)),
+            (
+                "coercion_list",
+                WhereOp::Eq,
+                json!([0.0, 42]),
+                true,
+                (2, 251, 0, 0),
+            ),
+            ("list", WhereOp::Eq, json!(42), false, (1, 0, 0, 0)),
+            ("list", WhereOp::Eq, json!(long), false, (0, 0, 1, 0)),
+            ("number", WhereOp::Eq, json!([42]), false, (1, 0, 0, 0)),
+        ];
+        for (key, operator, operand, matching, cost) in cases {
+            NUMBER_READS.set(0);
+            NUMBER_CACHE_HITS.set(0);
             LONG_TEXT_PARSES.set(0);
             NUMBER_RENDERINGS.set(0);
-            let result = filter_countries(&countries, key.into(), WhereOp::Eq, &operand);
-            assert_eq!(result.keys().copied().collect::<Vec<_>>(), ["match"], "{key}");
-            assert_eq!(LONG_TEXT_PARSES.get(), parses, "{key}: long strings parsed");
-            assert_eq!(NUMBER_RENDERINGS.get(), renderings, "{key}: numbers rendered");
+
+            let result = filter_countries(&countries, key.into(), operator, &operand);
+            let expected: &[&str] = if matching { &["match"] } else { &[] };
+            assert_eq!(result.keys().copied().collect::<Vec<_>>(), expected, "{key}");
+            assert_eq!(
+                (
+                    NUMBER_READS.get(),
+                    NUMBER_CACHE_HITS.get(),
+                    LONG_TEXT_PARSES.get(),
+                    NUMBER_RENDERINGS.get()
+                ),
+                cost,
+                "{key}: raw and cached number reads, long-text parses, and number renderings",
+            );
         }
+    }
+
+    #[test]
+    fn where_truncating_after_a_wildcard_does_not_flatten() {
+        // PHP's ["tld", "*", null, "*"] collapses to an empty list in all 250 records.
+        // The Rust prefix ["tld", "*"] preserves each record's list instead.
+        let result = where_eq(WhereKey::Segments(&["tld", "*"]), json!([]));
+        assert_eq!(result.len(), 3);
     }
 
     #[test]

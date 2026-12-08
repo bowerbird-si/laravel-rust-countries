@@ -127,14 +127,17 @@ Four reflect Rust's typed API:
 - **Time zones for a malformed code.** PHP's `getTimezones()` throws a `ValueError` for any code of
   another byte length than two, except the falsy `""` and `"0"`, which give `null`. `timezones()`
   returns an empty list for each of the former and `None` for each of the latter.
-- **Typed getters.** On the shipped data every attribute has its declared shape. If `set()` gives one
-  another shape, a map where the data holds a list, the list getter returns `None` where PHP returns the
-  map. `currencies()` and `languages()` return `None` for non-empty lists and an empty map for an
-  empty list. PHP returns the original list. `translation()` returns `None` where PHP returns a list
-  or throws. `translations()` leaves out scalar native names, where PHP throws a `TypeError`.
-- **Null segments in filter paths.** PHP stops walking a path when it encounters a null segment.
-  Rust's `WhereKey::Segments` accepts strings only. For a path like `['geo', 'region', null, 'unused']`,
-  pass `&["geo", "region"]` as the segment slice.
+- **Typed getters.** Shipped attributes have their declared shape. If you supply a different shape
+  through `Country::new()`, `set_attributes()`, or `set()`, list getters return `None` for a non-empty
+  map and an empty list for an empty map. `currencies()` and `languages()` return `None` for non-empty
+  lists and an empty map for an empty list. PHP returns the original array. `translation()` returns
+  `None` where PHP returns a list or throws. `translations()` leaves out scalar native names, where
+  PHP throws a `TypeError`.
+- **Null segments in filter paths.** Rust's `WhereKey::Segments` accepts strings only. If there is no
+  wildcard before the null, pass only the preceding segments. For example, use `&["geo", "region"]`
+  for PHP's `['geo', 'region', null, 'unused']`. An earlier wildcard can still inspect the suffix
+  after the null for another wildcard and flatten its results. Truncating such a path can change
+  the matches.
 
 Two are platform differences:
 
@@ -198,7 +201,7 @@ There is nothing to configure: no files to publish, no provider to register.
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-28 tests · 10,282 PHP fixtures (counted by `kit readme`)
+29 tests · 10,282 PHP fixtures (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->

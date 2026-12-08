@@ -61,8 +61,9 @@ pub enum WhereKey<'a> {
     /// maps the rest of the path over every element and compares the resulting list.
     Dot(&'a str),
     /// A path given as segments, each used as it is: `["currency", "EUR.iso_4217_code"]` looks
-    /// up the literal key `EUR.iso_4217_code`. PHP stops at a null segment. Pass only the
-    /// segments before that null in Rust.
+    /// up the literal key `EUR.iso_4217_code`. PHP stops walking at a null segment. If no
+    /// wildcard comes before the null, pass only the preceding segments in Rust. An earlier
+    /// wildcard can still inspect the suffix for another wildcard and flatten its results.
     Segments(&'a [&'a str]),
     /// No path: the whole country is compared.
     All,
@@ -441,7 +442,11 @@ impl<'a> Side<'a> {
 
     fn number(&self, raw: &serde_json::Number) -> Num {
         match self.scalar() {
-            Some(Scalar::Number { value, .. }) => *value,
+            Some(Scalar::Number { value, .. }) => {
+                #[cfg(test)]
+                cost::NUMBER_CACHE_HITS.set(cost::NUMBER_CACHE_HITS.get() + 1);
+                *value
+            }
             _ => number(raw),
         }
     }
@@ -520,7 +525,7 @@ pub(crate) fn compare(a: &Side<'_>, b: &Side<'_>) -> Option<Ordering> {
         (Value::String(string), Value::Null) => Some(string.as_str().cmp("")),
         // A bool on either side, and null against anything but a string, compares as booleans.
         (Value::Bool(_), _) | (_, Value::Bool(_)) | (Value::Null, _) | (_, Value::Null) => {
-            Some(to_bool(a.value).cmp(&to_bool(b.value)))
+            Some(to_bool(a).cmp(&to_bool(b)))
         }
         (Value::Number(x), Value::Number(y)) => Some(num_cmp(a.number(x), b.number(y))),
         (Value::Number(x), Value::String(s)) => Some(match b.numeric(s) {
@@ -553,9 +558,11 @@ fn strict_eq(a: &Side<'_>, b: &Side<'_>) -> bool {
         (Value::Bool(x), Value::Bool(y)) => x == y,
         (Value::Number(x), Value::Number(y)) => {
             // PHP's `===` tells an int from a float: `0 === 0.0` is false.
-            match (x.as_i64(), y.as_i64()) {
-                (Some(x_int), Some(y_int)) => x_int == y_int,
-                (None, None) => x.as_f64() == y.as_f64(),
+            match (a.number(x), b.number(y)) {
+                (Num::Int(x), Num::Int(y)) => x == y,
+                // With arbitrary precision, NaN is the sentinel for a number that cannot
+                // convert to f64. Preserve the comparison of two unavailable values.
+                (Num::Float(x), Num::Float(y)) => x == y || (x.is_nan() && y.is_nan()),
                 _ => false,
             }
         }
@@ -602,11 +609,14 @@ fn array_cmp(a: &Side<'_>, b: &Side<'_>) -> Option<Ordering> {
 }
 
 /// `(bool) $value`.
-fn to_bool(value: &Value) -> bool {
-    match value {
+fn to_bool(side: &Side<'_>) -> bool {
+    match side.value {
         Value::Null => false,
         Value::Bool(b) => *b,
-        Value::Number(n) => n.as_f64().is_some_and(|f| f != 0.0),
+        Value::Number(n) => {
+            let value = side.number(n).value();
+            !value.is_nan() && value != 0.0
+        }
         Value::String(s) => !s.is_empty() && s != "0",
         Value::Array(items) => !items.is_empty(),
         Value::Object(map) => !map.is_empty(),
@@ -685,6 +695,8 @@ fn smart_strcmp(x: Num, y: Num, x_text: &str, y_text: &str) -> Ordering {
 }
 
 fn number(n: &serde_json::Number) -> Num {
+    #[cfg(test)]
+    cost::NUMBER_READS.set(cost::NUMBER_READS.get() + 1);
     match n.as_i64() {
         Some(i) => Num::Int(i),
         // Anything above i64::MAX overflowed PHP's int too, where json_decode made it a float.
@@ -853,6 +865,8 @@ pub(crate) mod cost {
     use std::cell::Cell;
 
     thread_local! {
+        pub(crate) static NUMBER_CACHE_HITS: Cell<usize> = const { Cell::new(0) };
+        pub(crate) static NUMBER_READS: Cell<usize> = const { Cell::new(0) };
         pub(crate) static NUMBER_RENDERINGS: Cell<usize> = const { Cell::new(0) };
         pub(crate) static LONG_TEXT_PARSES: Cell<usize> = const { Cell::new(0) };
     }

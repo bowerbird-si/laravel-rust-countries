@@ -136,10 +136,11 @@ core = true
 id = "countries.loader.where_null_segment"
 upstream = "CountryLoader::where() with null in an array of key segments"
 status = "diverged"
-reason = "PHP stops walking a path when array_shift() returns null. WhereKey::Segments accepts strings only. For a path like ['geo', 'region', null, 'unused'], pass only the geo and region segments."
+reason = "WhereKey::Segments accepts strings only. If no wildcard precedes null, pass only the segments before it, such as geo and region in ['geo', 'region', null, 'unused']. A preceding wildcard can still inspect the suffix after null for another wildcard and flatten its results, so truncation is not equivalent in general."
 tests = [
     "crates/laravel-rust-countries-core/tests/conformance.rs::where_matches_php",
     "conformance/fixtures/where.json#where-segment-array-stops-at-null",
+    "crates/laravel-rust-countries-core/src/loader.rs::where_truncating_after_a_wildcard_does_not_flatten",
 ]
 
 # --- CurrencyLoader and the helper functions ---
@@ -206,9 +207,9 @@ tests = [
 
 [[ability]]
 id = "countries.country.getters_on_reshaped_attributes"
-upstream = "The list and map getters, such as getTlds(), getBorders() and getTranslation(), on an attribute that set() gave another shape"
+upstream = "The list and map getters, such as getTlds(), getBorders() and getTranslation(), on an attribute supplied in another shape"
 status = "diverged"
-reason = "PHP's `?array` getters return whatever array the attribute holds. The port's are typed: a list getter gives None for a map, currencies() and languages() give None for a non-empty list and an empty map for an empty list, and translation() gives None where PHP returns a list or throws a TypeError for a scalar. translations(), which can't fail, leaves native names that are a scalar out, where PHP throws a TypeError. The shipped data always has the declared shape, so this shows only after set()."
+reason = "PHP's `?array` getters return whatever array the attribute holds. The port's are typed: a list getter gives None for a non-empty map and an empty list for an empty map, currencies() and languages() give None for a non-empty list and an empty map for an empty list, and translation() gives None where PHP returns a list or throws a TypeError for a scalar. translations(), which can't fail, leaves native names that are a scalar out, where PHP throws a TypeError. The shipped data has the declared shape. Callers can supply different shapes through Country::new(), set_attributes(), or set()."
 tests = [
     "crates/laravel-rust-countries-core/tests/conformance.rs::lookups_by_code_match_php",
     "crates/laravel-rust-countries-core/tests/conformance.rs::translations_after_set_match_php",
