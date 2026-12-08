@@ -939,7 +939,8 @@ impl Country {
     /// Mirrors `Country::getTimezones()`. PHP reads them from the server's tzdata and matches the
     /// code exactly; these are the lists of the pinned conformance runtime, which
     /// `conformance/fixtures/manifest.json` names. Any code but two upper-case letters finds
-    /// nothing: for another length PHP throws a `ValueError`, this gives an empty list.
+    /// nothing: for another byte length PHP throws a `ValueError` and this gives an empty list,
+    /// except for the falsy `""` and `"0"`, which give `None` here and `null` there.
     #[cfg(feature = "timezones")]
     #[must_use]
     pub fn timezones(&self) -> Option<&'static [String]> {

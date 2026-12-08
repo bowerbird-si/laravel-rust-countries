@@ -124,9 +124,9 @@ Three keep a result in one type:
 - **`false` reads as `None`.** The Maldives' own record holds `false` for its data protection regime,
   where the long list holds `null`, and PHP's `getDataProtection()` returns `false`.
   `data_protection()` returns `Option<&str>`, so it returns `None`.
-- **Time zones for a malformed code.** For a non-empty alpha-2 code of another byte length than two,
-  PHP's `getTimezones()` throws a `ValueError`. `timezones()` returns an empty list, as for an unknown
-  code; an empty code gives `None`, as PHP gives `null`.
+- **Time zones for a malformed code.** PHP's `getTimezones()` throws a `ValueError` for any code of
+  another byte length than two, except the falsy `""` and `"0"`, which give `null`. `timezones()`
+  returns an empty list for each of the former and `None` for each of the latter.
 - **Typed getters.** On the shipped data every attribute has its declared shape. If `set()` gives one
   another shape, a map where the data holds a list, the list getter returns `None` where PHP returns the
   map. `translation()` returns `None` where PHP returns a list, or throws; `translations()` leaves
