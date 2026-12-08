@@ -13,7 +13,7 @@ use crate::country::Country;
 use crate::data;
 use crate::error::CountryError;
 use crate::lookup::{Fold, folded_contains};
-use crate::where_eval::{Numbers, Path, Side, WhereKey, WhereOp, evaluate_against};
+use crate::where_eval::{Path, Prepared, Side, WhereKey, WhereOp, evaluate_against};
 
 /// Hydrate the country with the ISO 3166-1 alpha-2 code `code`, in any case.
 ///
@@ -110,15 +110,21 @@ pub fn where_countries<'a>(
     operator: impl Into<WhereOp>,
     value: impl Into<Value>,
 ) -> IndexMap<&'static str, &'static Value> {
-    let (key, operator, value) = (key.into(), operator.into(), value.into());
-    // Kept across the countries: the path is read once, and so is the number of every numeric
-    // string in the compared value.
-    let numbers = Numbers::of(&value);
-    let request = Side::new(&value, &numbers);
+    filter_countries(data::longlist(), key.into(), operator.into(), &value.into())
+}
+
+fn filter_countries<'data>(
+    countries: &'data IndexMap<String, Value>,
+    key: WhereKey<'_>,
+    operator: WhereOp,
+    value: &Value,
+) -> IndexMap<&'data str, &'data Value> {
+    let prepared = Prepared::of(value);
+    let request = Side::new(value, &prepared);
     let mut matches = IndexMap::new();
     match key.segments() {
         None => {
-            for (code, country) in data::longlist() {
+            for (code, country) in countries {
                 if evaluate_against(country, operator, &request) {
                     matches.insert(code.as_str(), country);
                 }
@@ -127,14 +133,14 @@ pub fn where_countries<'a>(
         Some(segments) => {
             let path = Path::new(&segments);
             if path.has_wildcard() {
-                for (code, country) in data::longlist() {
+                for (code, country) in countries {
                     if evaluate_against(&path.get(country), operator, &request) {
                         matches.insert(code.as_str(), country);
                     }
                 }
             } else {
                 let null = Value::Null;
-                for (code, country) in data::longlist() {
+                for (code, country) in countries {
                     let retrieved = path.get_borrowed(country).unwrap_or(&null);
                     if evaluate_against(retrieved, operator, &request) {
                         matches.insert(code.as_str(), country);
@@ -226,5 +232,58 @@ fn is_falsy(value: &Value) -> bool {
         Value::String(s) => s.is_empty() || s == "0",
         Value::Array(items) => items.is_empty(),
         Value::Object(map) => map.is_empty(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use serde_json::json;
+
+    use super::*;
+    use crate::where_eval::cost::{LONG_TEXT_PARSES, NUMBER_RENDERINGS};
+
+    #[test]
+    fn where_reuses_prepared_operands_across_a_full_scan() {
+        let nonmatch = json!({"number": 41, "text": "42x", "list": [42, "42x"]});
+        let mut countries: IndexMap<_, _> = (0..249)
+            .map(|i| (format!("other-{i}"), nonmatch.clone()))
+            .collect();
+        countries.insert(
+            "match".to_owned(),
+            json!({"number": 42, "text": "042", "list": [42, "042"]}),
+        );
+
+        let long = format!("{:0>4096}", "42");
+        for (key, operand, parses, renderings) in [
+            ("number", json!(42), 0, 0),
+            ("number", json!(long), 1, 0),
+            ("text", json!(42), 0, 1),
+            ("text", json!(long), 1, 0),
+            ("list", json!([42, 42]), 0, 1),
+            ("list", json!([long, long]), 2, 0),
+        ] {
+            LONG_TEXT_PARSES.set(0);
+            NUMBER_RENDERINGS.set(0);
+            let result = filter_countries(&countries, key.into(), WhereOp::Eq, &operand);
+            assert_eq!(result.keys().copied().collect::<Vec<_>>(), ["match"], "{key}");
+            assert_eq!(LONG_TEXT_PARSES.get(), parses, "{key}: long strings parsed");
+            assert_eq!(NUMBER_RENDERINGS.get(), renderings, "{key}: numbers rendered");
+        }
+    }
+
+    #[test]
+    fn where_compares_scientific_floats_to_text_as_php_does() {
+        let countries = IndexMap::from([
+            ("small".to_owned(), json!({"area": 1.0e-5})),
+            ("large".to_owned(), json!({"area": 1.0e21})),
+        ]);
+        for (operator, text, expected) in [
+            (WhereOp::Gt, "1.0E-1x", ["small"]),
+            (WhereOp::Lt, "1.0E+21x", ["large"]),
+            (WhereOp::Lt, "1.0E+2x", ["large"]),
+        ] {
+            let result = filter_countries(&countries, "area".into(), operator, &json!(text));
+            assert_eq!(result.keys().copied().collect::<Vec<_>>(), expected, "{text}");
+        }
     }
 }

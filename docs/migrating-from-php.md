@@ -142,7 +142,12 @@ gives each one in full. In short:
   `currency()` and `currencies()` return `None`. PHP throws a `TypeError` for all three.
 - The list and map getters are typed. On the shipped data every attribute has its declared shape. If
   `set()` gives one another shape, a map where the data holds a list, the list getter returns `None`
-  where PHP returns the map, and `translation()` returns `None` where PHP returns a list or throws.
+  where PHP returns the map. PHP's `getCurrencies()` and `getLanguages()` return a list unchanged.
+  Rust's `currencies()` and `languages()` return `None` for a non-empty list and an empty map for
+  an empty list. `translation()` returns `None` where PHP returns a list or throws.
+- PHP's `CountryLoader::where()` stops walking a path when it encounters a null segment.
+  Rust's `WhereKey::Segments` only accepts strings. For example, migrate
+  `['geo', 'region', null, 'unused']` to `WhereKey::Segments(&["geo", "region"])`.
 - `Country::new` returns `MissingMandatoryAttributes` for attributes PHP's constructor rejects with a
   `TypeError`.
 - `data_protection()` gives `None` for the Maldives, where PHP returns `false`.

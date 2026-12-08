@@ -7,7 +7,7 @@
 use std::borrow::Cow;
 use std::cmp::Ordering;
 use std::collections::HashMap;
-use std::sync::LazyLock;
+use std::sync::{LazyLock, OnceLock};
 
 use serde_json::Value;
 
@@ -61,7 +61,8 @@ pub enum WhereKey<'a> {
     /// maps the rest of the path over every element and compares the resulting list.
     Dot(&'a str),
     /// A path given as segments, each used as it is: `["currency", "EUR.iso_4217_code"]` looks
-    /// up the literal key `EUR.iso_4217_code`.
+    /// up the literal key `EUR.iso_4217_code`. PHP stops at a null segment. Pass only the
+    /// segments before that null in Rust.
     Segments(&'a [&'a str]),
     /// No path: the whole country is compared.
     All,
@@ -132,10 +133,10 @@ pub(crate) fn lookup<'t>(target: &'t Value, key: Key<'_>) -> Option<&'t Value> {
 
 /// The entries of a PHP array, in order, borrowed. After `json_decode($json, true)` a JSON list and
 /// a JSON object are the same thing, and an object's canonical decimal keys are int keys. The keys
-/// of the compared value's objects were classified once, in its [`Numbers`].
+/// of the compared value's objects were classified once, in its [`Prepared`].
 struct Entries<'v> {
     kind: EntriesKind<'v>,
-    numbers: &'v Numbers,
+    prepared: &'v Prepared,
 }
 
 enum EntriesKind<'v> {
@@ -145,13 +146,13 @@ enum EntriesKind<'v> {
 }
 
 impl<'v> Entries<'v> {
-    fn new(value: &'v Value, numbers: &'v Numbers) -> Self {
+    fn new(value: &'v Value, prepared: &'v Prepared) -> Self {
         let kind = match value {
             Value::Array(items) => EntriesKind::List(items.iter().enumerate()),
             Value::Object(map) => EntriesKind::Object(map.iter()),
             _ => EntriesKind::None,
         };
-        Self { kind, numbers }
+        Self { kind, prepared }
     }
 }
 
@@ -161,7 +162,7 @@ impl<'v> Iterator for Entries<'v> {
     fn next(&mut self) -> Option<Self::Item> {
         match &mut self.kind {
             EntriesKind::List(list) => list.next().map(|(index, value)| (Key::Index(index), value)),
-            EntriesKind::Object(map) => map.next().map(|(key, value)| (self.numbers.key(key), value)),
+            EntriesKind::Object(map) => map.next().map(|(key, value)| (self.prepared.key(key), value)),
             EntriesKind::None => None,
         }
     }
@@ -315,9 +316,9 @@ impl<'v> Iterator for Values<'v> {
 /// PHP compiles `$a > $b` as `$b < $a`. For arrays that matters, because PHP walks the first
 /// array's keys: two arrays can each be greater than the other. PHP compares two numeric strings
 /// as numbers, and finding the number of a string walks it: the numbers of the compared value
-/// and of every string inside it are found once, before the query, in [`Numbers`].
+/// and of every string inside it are found once, before the query, in [`Prepared`].
 pub(crate) fn evaluate_against(retrieved: &Value, operator: WhereOp, value: &Side<'_>) -> bool {
-    let retrieved = Side::new(retrieved, &NO_NUMBERS);
+    let retrieved = Side::new(retrieved, &UNPREPARED);
     match operator {
         WhereOp::Eq => compare(&retrieved, value) == Some(Ordering::Equal),
         WhereOp::NotEq => compare(&retrieved, value) != Some(Ordering::Equal),
@@ -333,19 +334,24 @@ pub(crate) fn evaluate_against(retrieved: &Value, operator: WhereOp, value: &Sid
 /// One comparison of two values, for the tests.
 #[cfg(test)]
 pub(crate) fn evaluate(retrieved: &Value, operator: WhereOp, value: &Value) -> bool {
-    let numbers = Numbers::of(value);
-    evaluate_against(retrieved, operator, &Side::new(value, &numbers))
+    let prepared = Prepared::of(value);
+    evaluate_against(retrieved, operator, &Side::new(value, &prepared))
 }
 
-/// What a query finds once in its compared value: the number of every numeric string in it, and
-/// the key of every entry of its objects, each by the address of what holds it.
+/// The query operand's scalars and object keys, keyed by their addresses in the borrowed value.
+/// Each string is checked for a number once, and each number's PHP spelling is cached on demand.
 #[derive(Default)]
-pub(crate) struct Numbers {
-    numbers: HashMap<usize, Option<Num>>,
+pub(crate) struct Prepared {
+    scalars: HashMap<usize, Scalar>,
     keys: HashMap<usize, Option<usize>>,
 }
 
-impl Numbers {
+enum Scalar {
+    Text(Option<Num>),
+    Number { value: Num, text: OnceLock<String> },
+}
+
+impl Prepared {
     pub(crate) fn of(value: &Value) -> Self {
         let mut found = Self::default();
         found.collect(value);
@@ -353,11 +359,20 @@ impl Numbers {
     }
 
     fn collect(&mut self, value: &Value) {
-        if let Value::String(_) = value {
-            self.numbers
-                .insert(address(value), value.as_str().and_then(numeric_string));
-        }
         match value {
+            Value::String(text) => {
+                self.scalars
+                    .insert(address(value), Scalar::Text(numeric_string(text)));
+            }
+            Value::Number(raw) => {
+                self.scalars.insert(
+                    address(value),
+                    Scalar::Number {
+                        value: number(raw),
+                        text: OnceLock::new(),
+                    },
+                );
+            }
             Value::Array(items) => items.iter().for_each(|item| self.collect(item)),
             Value::Object(map) => map.iter().for_each(|(key, item)| {
                 let index = match array_key(key) {
@@ -368,14 +383,6 @@ impl Numbers {
                 self.collect(item);
             }),
             _ => {}
-        }
-    }
-
-    fn number_of(&self, value: &Value) -> Option<&Option<Num>> {
-        if self.numbers.is_empty() {
-            None
-        } else {
-            self.numbers.get(&address(value))
         }
     }
 
@@ -400,32 +407,50 @@ fn address(value: &Value) -> usize {
 /// One side of a comparison: a value and what the query found once in its compared value.
 pub(crate) struct Side<'a> {
     value: &'a Value,
-    numbers: &'a Numbers,
+    prepared: &'a Prepared,
 }
 
 /// For a value outside the compared one: its strings are numbered as they are met.
-static NO_NUMBERS: LazyLock<Numbers> = LazyLock::new(Numbers::default);
+static UNPREPARED: LazyLock<Prepared> = LazyLock::new(Prepared::default);
 
 impl<'a> Side<'a> {
     /// The compared value of a query, with what was found in its strings and keys.
-    pub(crate) fn new(value: &'a Value, numbers: &'a Numbers) -> Self {
-        Self { value, numbers }
+    pub(crate) fn new(value: &'a Value, prepared: &'a Prepared) -> Self {
+        Self { value, prepared }
     }
 
-    /// A value inside this one: it keeps the query's numbers.
+    /// A value inside this one: it keeps the prepared operand's cache.
     fn child(&self, value: &'a Value) -> Self {
         Self {
             value,
-            numbers: self.numbers,
+            prepared: self.prepared,
         }
     }
 
-    /// The number of a numeric string, `None` for any other value.
-    fn numeric(&self) -> Option<Num> {
-        if let Some(number) = self.numbers.number_of(self.value) {
-            return *number;
+    fn scalar(&self) -> Option<&Scalar> {
+        self.prepared.scalars.get(&address(self.value))
+    }
+
+    /// The number of a numeric string, `None` for any other string.
+    fn numeric(&self, text: &str) -> Option<Num> {
+        match self.scalar() {
+            Some(Scalar::Text(value)) => *value,
+            _ => numeric_string(text),
         }
-        self.value.as_str().and_then(numeric_string)
+    }
+
+    fn number(&self, raw: &serde_json::Number) -> Num {
+        match self.scalar() {
+            Some(Scalar::Number { value, .. }) => *value,
+            _ => number(raw),
+        }
+    }
+
+    fn number_text(&self, raw: &serde_json::Number) -> Cow<'_, str> {
+        match self.scalar() {
+            Some(Scalar::Number { value, text }) => Cow::Borrowed(text.get_or_init(|| value.string())),
+            _ => Cow::Owned(number(raw).string()),
+        }
     }
 }
 
@@ -497,23 +522,21 @@ pub(crate) fn compare(a: &Side<'_>, b: &Side<'_>) -> Option<Ordering> {
         (Value::Bool(_), _) | (_, Value::Bool(_)) | (Value::Null, _) | (_, Value::Null) => {
             Some(to_bool(a.value).cmp(&to_bool(b.value)))
         }
-        (Value::Number(x), Value::Number(y)) => Some(num_cmp(number(x), number(y))),
-        (Value::Number(x), Value::String(s)) => Some(match b.numeric() {
-            Some(s_num) => num_cmp(number(x), s_num),
-            None => number(x).string().as_str().cmp(s.as_str()),
+        (Value::Number(x), Value::Number(y)) => Some(num_cmp(a.number(x), b.number(y))),
+        (Value::Number(x), Value::String(s)) => Some(match b.numeric(s) {
+            Some(s_num) => num_cmp(a.number(x), s_num),
+            None => a.number_text(x).as_ref().cmp(s.as_str()),
         }),
-        (Value::String(s), Value::Number(y)) => Some(match a.numeric() {
-            Some(s_num) => num_cmp(s_num, number(y)),
-            None => s.as_str().cmp(number(y).string().as_str()),
+        (Value::String(s), Value::Number(y)) => Some(match a.numeric(s) {
+            Some(s_num) => num_cmp(s_num, b.number(y)),
+            None => s.as_str().cmp(b.number_text(y).as_ref()),
         }),
-        (Value::String(x), Value::String(y)) => Some(match a.numeric() {
-            Some(x_num) => match b.numeric() {
+        (Value::String(x), Value::String(y)) => Some(match a.numeric(x) {
+            Some(x_num) => match b.numeric(y) {
                 Some(y_num) => smart_strcmp(x_num, y_num, x, y),
                 // Unless both are numeric, two strings compare as text.
                 None => x.as_str().cmp(y.as_str()),
             },
-            // Unless both are numeric, two strings compare as text, and the second is not
-            // walked: a long request string is not scanned for every country with a text there.
             None => x.as_str().cmp(y.as_str()),
         }),
         (Value::Array(_) | Value::Object(_), Value::Array(_) | Value::Object(_)) => array_cmp(a, b),
@@ -539,8 +562,8 @@ fn strict_eq(a: &Side<'_>, b: &Side<'_>) -> bool {
         (Value::String(x), Value::String(y)) => x == y,
         (Value::Array(_) | Value::Object(_), Value::Array(_) | Value::Object(_)) => {
             count(a.value) == count(b.value)
-                && Entries::new(a.value, a.numbers)
-                    .zip(Entries::new(b.value, b.numbers))
+                && Entries::new(a.value, a.prepared)
+                    .zip(Entries::new(b.value, b.prepared))
                     .all(|((a_key, a_value), (b_key, b_value))| {
                         a_key == b_key && strict_eq(&a.child(a_value), &b.child(b_value))
                     })
@@ -559,13 +582,13 @@ fn array_cmp(a: &Side<'_>, b: &Side<'_>) -> Option<Ordering> {
     if a_count != b_count {
         return Some(a_count.cmp(&b_count));
     }
-    for (key, a_value) in Entries::new(a.value, a.numbers) {
-        let b_value = Entries::new(b.value, b.numbers)
+    for (key, a_value) in Entries::new(a.value, a.prepared) {
+        let b_value = Entries::new(b.value, b.prepared)
             .find(|(b_key, _)| *b_key == key)
             .map(|(_, value)| value);
         match b_value {
             None => return Some(Ordering::Greater),
-            // The values inside keep the query's numbers: a numeric string of the compared
+            // The values inside keep the prepared operand's cache: a numeric string of the compared
             // value is walked once, wherever inside it it sits.
             Some(b_value) => {
                 let ordering = compare(&a.child(a_value), &b.child(b_value))?;
@@ -603,6 +626,8 @@ impl Num {
     /// The number as `(string)` prints it: PHP gives a float 14 significant digits and drops the
     /// trailing zeros.
     fn string(self) -> String {
+        #[cfg(test)]
+        cost::NUMBER_RENDERINGS.set(cost::NUMBER_RENDERINGS.get() + 1);
         match self {
             Self::Int(i) => i.to_string(),
             Self::Float(f) | Self::Overflowed(_, f) => float_to_string(f),
@@ -673,6 +698,10 @@ fn number(n: &serde_json::Number) -> Num {
 /// nineteen above `9223372036854775808`, make a float that remembers the side it left on, even
 /// when a fraction or an exponent follows and the value would fit.
 fn numeric_string(s: &str) -> Option<Num> {
+    #[cfg(test)]
+    if s.len() >= 4096 {
+        cost::LONG_TEXT_PARSES.set(cost::LONG_TEXT_PARSES.get() + 1);
+    }
     const WS: &[char] = &[' ', '\t', '\n', '\r', '\u{b}', '\u{c}'];
     let lead = s.len() - s.trim_start_matches(|c| WS.contains(&c)).len();
     let text = s[lead..].trim_end_matches(|c| WS.contains(&c));
@@ -806,7 +835,7 @@ fn float_to_string(float: f64) -> String {
         let (lead, rest) = digits.split_at(1);
         let rest = if rest.is_empty() { "0" } else { rest };
         let sign_of_exponent = if exponent < 0 { "-" } else { "+" };
-        return format!("{sign}{lead}.{rest}E{sign_of_exponent}{:02}", exponent.abs());
+        return format!("{sign}{lead}.{rest}E{sign_of_exponent}{}", exponent.abs());
     }
     if exponent >= 0 {
         let int_len = exponent as usize + 1;
@@ -817,6 +846,16 @@ fn float_to_string(float: f64) -> String {
         };
     }
     format!("{sign}0.{}{digits}", "0".repeat((-exponent - 1) as usize))
+}
+
+#[cfg(test)]
+pub(crate) mod cost {
+    use std::cell::Cell;
+
+    thread_local! {
+        pub(crate) static NUMBER_RENDERINGS: Cell<usize> = const { Cell::new(0) };
+        pub(crate) static LONG_TEXT_PARSES: Cell<usize> = const { Cell::new(0) };
+    }
 }
 
 #[cfg(test)]
@@ -901,6 +940,23 @@ mod tests {
                     .collect(),
             ),
             other => other.clone(),
+        }
+    }
+
+    #[test]
+    fn float_text_uses_php_default_precision_and_exponent_notation() {
+        for (number, expected) in [
+            (1e-4, "0.0001"),
+            (1e-5, "1.0E-5"),
+            (-1e-9, "-1.0E-9"),
+            (1e-10, "1.0E-10"),
+            (1e5, "100000"),
+            (1e13, "10000000000000"),
+            (1e14, "1.0E+14"),
+            (1e21, "1.0E+21"),
+            (1.234567890123456e21, "1.2345678901235E+21"),
+        ] {
+            assert_eq!(float_to_string(number), expected);
         }
     }
 

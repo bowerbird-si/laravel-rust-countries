@@ -6,6 +6,16 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+### Fixed
+
+- `where_countries()` uses PHP's unpadded scientific exponents when comparing a float with non-numeric text.
+- A `where_countries()` query formats each numeric operand at most once, including numbers inside lists.
+
+### Documentation
+
+- Clarified how to migrate PHP filter paths with null segments and what the currency and language map
+  getters return for list attributes.
+
 ## [0.1.0] - 2026-12-08
 
 First release. Alpha: the API may still change in a minor release.

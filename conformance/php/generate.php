@@ -334,6 +334,8 @@ $whereSpecs = [
     'wildcard-on-null-returns-null' => ['extra.eu_member.*', '=', null],
     'wildcard-numeric-list' => ['dialling.national_number_lengths.*', '=', [9]],
     'segment-array-key' => [['geo', 'region'], '=', 'Oceania'],
+    // PHP's array_shift loop stops at null, leaving the value at geo.region.
+    'segment-array-stops-at-null' => [['geo', 'region', null, 'unused'], '=', 'Oceania'],
     'segment-array-with-wildcard' => [['currency', '*', 'iso_4217_code'], '=', ['EUR']],
     'segment-array-does-not-split' => [['currency', 'EUR.iso_4217_code'], '=', null],
     'null-key-compares-whole-record' => [null, '===', $eg],
@@ -425,6 +427,8 @@ $matrixValues = [
     '20000000000000000000e-18', '-9223372036854775808', '-9223372036854775808 ', '12345678901234567890.5',
     // A point after zeros only is a fraction: these are numeric and equal zero.
     '0.', '-0.', '00.e2',
+    // Number-to-text comparison uses PHP's spelling of scientific exponents.
+    1.0E-5, 1.0E+21, '1.0E-1x', '1.0E+21x', '1.0E+2x',
 ];
 $operators = ['=', '==', '!=', '<>', '<', '>', '<=', '>=', '===', '!==', 'unknown'];
 $matrix = [];

@@ -25,12 +25,12 @@ outputs = ["conformance/fixtures"]
 
 [fixtures]
 # The counting rule is in conformance/README.md.
-count = 9386
+count = 10282
 source = "self"
 
 [parity]
 level = "full"
-verified = 2026-12-04
+verified = 2026-12-08
 
 # Test paths, in full:
 #   core/tests = crates/laravel-rust-countries-core/tests/conformance.rs
@@ -120,6 +120,8 @@ status = "covered"
 tests = [
     "crates/laravel-rust-countries-core/tests/conformance.rs::where_matches_php",
     "crates/laravel-rust-countries-core/src/where_eval.rs::comparisons_match_php_operator_matrix",
+    "crates/laravel-rust-countries-core/src/loader.rs::where_compares_scientific_floats_to_text_as_php_does",
+    "conformance/fixtures/comparison.jsonl#compare:87:89",
     "crates/laravel-rust-countries-core/src/where_eval.rs::get_follows_php_dot_and_wildcard_rules",
     "conformance/fixtures/where.json#where-lt-area-non-numeric-string",
     "conformance/fixtures/where.json#where-two-arg-region-africa",
@@ -129,6 +131,16 @@ tests = [
     "conformance/fixtures/where.json#where-strict-eq-empty-list",
 ]
 core = true
+
+[[ability]]
+id = "countries.loader.where_null_segment"
+upstream = "CountryLoader::where() with null in an array of key segments"
+status = "diverged"
+reason = "PHP stops walking a path when array_shift() returns null. WhereKey::Segments accepts strings only. For a path like ['geo', 'region', null, 'unused'], pass only the geo and region segments."
+tests = [
+    "crates/laravel-rust-countries-core/tests/conformance.rs::where_matches_php",
+    "conformance/fixtures/where.json#where-segment-array-stops-at-null",
+]
 
 # --- CurrencyLoader and the helper functions ---
 
@@ -196,10 +208,11 @@ tests = [
 id = "countries.country.getters_on_reshaped_attributes"
 upstream = "The list and map getters, such as getTlds(), getBorders() and getTranslation(), on an attribute that set() gave another shape"
 status = "diverged"
-reason = "PHP's `?array` getters return whatever array the attribute holds. The port's are typed: a list getter gives None for a map, a map getter gives None for a non-empty list, and translation() gives None where PHP returns a list or throws a TypeError for a scalar. translations(), which can't fail, leaves native names that are a scalar out, where PHP throws a TypeError. The shipped data always has the declared shape, so this shows only after set()."
+reason = "PHP's `?array` getters return whatever array the attribute holds. The port's are typed: a list getter gives None for a map, currencies() and languages() give None for a non-empty list and an empty map for an empty list, and translation() gives None where PHP returns a list or throws a TypeError for a scalar. translations(), which can't fail, leaves native names that are a scalar out, where PHP throws a TypeError. The shipped data always has the declared shape, so this shows only after set()."
 tests = [
     "crates/laravel-rust-countries-core/tests/conformance.rs::lookups_by_code_match_php",
     "crates/laravel-rust-countries-core/tests/conformance.rs::translations_after_set_match_php",
+    "crates/laravel-rust-countries-core/tests/conformance.rs::currency_and_language_map_getters_reject_nonempty_lists",
     "conformance/fixtures/country.json#country-tld-on-a-map",
     "conformance/fixtures/country.json#country-translation-native-list",
     "conformance/fixtures/country.json#country-translation-native-names-scalar",

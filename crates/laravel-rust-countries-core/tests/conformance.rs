@@ -430,11 +430,13 @@ fn where_matches_php() {
             Value::Null => run(WhereKey::All, value),
             Value::String(key) => run(WhereKey::Dot(key), value),
             Value::Array(segments) => {
-                let owned: Vec<String> = segments
+                // Rust's segment slice takes strings only. To migrate a PHP path with a null,
+                // pass the prefix before it.
+                let segments: Vec<&str> = segments
                     .iter()
-                    .map(|segment| segment.as_str().unwrap().to_owned())
+                    .take_while(|segment| !segment.is_null())
+                    .map(|segment| segment.as_str().unwrap())
                     .collect();
-                let segments: Vec<&str> = owned.iter().map(String::as_str).collect();
                 run(WhereKey::Segments(&segments), value)
             }
             other => panic!("{id}: unexpected key {other}"),
@@ -660,6 +662,19 @@ fn attribute_access_matches_php() {
     assert_eq!(subject.get("foo"), Some(&value[1]));
     assert_eq!(subject.get("capital"), None);
     assert_eq!(subject.capital(), None);
+}
+
+#[test]
+fn currency_and_language_map_getters_reject_nonempty_lists() {
+    let mut eg = country("eg").unwrap();
+    eg.set("currency", json!(["test", 42]))
+        .set("languages", json!(["first", 42]));
+    assert!(eg.currencies().is_none());
+    assert!(eg.languages().is_none());
+
+    eg.set("currency", json!([])).set("languages", json!([]));
+    assert!(eg.currencies().is_some_and(Map::is_empty));
+    assert!(eg.languages().is_some_and(Map::is_empty));
 }
 
 #[test]

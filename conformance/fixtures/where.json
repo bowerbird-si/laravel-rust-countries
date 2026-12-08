@@ -3688,6 +3688,50 @@
             }
         },
         {
+            "id": "where-segment-array-stops-at-null",
+            "value": {
+                "args": [
+                    [
+                        "geo",
+                        "region",
+                        null,
+                        "unused"
+                    ],
+                    "=",
+                    "Oceania"
+                ],
+                "codes": [
+                    "as",
+                    "au",
+                    "cc",
+                    "ck",
+                    "cx",
+                    "fj",
+                    "fm",
+                    "gu",
+                    "ki",
+                    "mh",
+                    "mp",
+                    "nc",
+                    "nf",
+                    "nr",
+                    "nu",
+                    "nz",
+                    "pf",
+                    "pg",
+                    "pn",
+                    "pw",
+                    "sb",
+                    "tk",
+                    "to",
+                    "tv",
+                    "vu",
+                    "wf",
+                    "ws"
+                ]
+            }
+        },
+        {
             "id": "where-segment-array-with-wildcard",
             "value": {
                 "args": [

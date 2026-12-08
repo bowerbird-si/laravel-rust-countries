@@ -337,6 +337,7 @@ impl Country {
     }
 
     /// Every currency by ISO 4217 code. Mirrors `Country::getCurrencies()`.
+    /// Returns `None` for a non-empty list and an empty map for an empty list.
     #[must_use]
     pub fn currencies(&self) -> Option<&Map<String, Value>> {
         self.map_at("currency")
@@ -376,6 +377,7 @@ impl Country {
     }
 
     /// Every language name by language code. Mirrors `Country::getLanguages()`.
+    /// Returns `None` for a non-empty list and an empty map for an empty list.
     #[must_use]
     pub fn languages(&self) -> Option<&Map<String, Value>> {
         self.map_at("languages")

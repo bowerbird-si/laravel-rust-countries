@@ -11,7 +11,7 @@
     "os_tzdata": "2026c-0+deb12u1",
     "mbstring": "8.5.12",
     "format_version": 2,
-    "cases": 9386,
+    "cases": 10282,
     "design": [
         "timezones_locales.json"
     ]
