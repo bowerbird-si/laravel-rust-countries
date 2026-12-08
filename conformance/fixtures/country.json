@@ -2714,7 +2714,7 @@
                     "en_001",
                     "eo_001",
                     "ia_001",
-                    "yi_001"
+                    "tok_001"
                 ]
             },
             "flag": null,
@@ -3739,6 +3739,132 @@
                     },
                     "none": {
                         "common": "zero point"
+                    }
+                }
+            }
+        },
+        {
+            "id": "country-translations-tied-overflow-keys",
+            "result": {
+                "ok": true,
+                "value": {
+                    "all": {
+                        "9223372036854775808": {
+                            "common": "9223372036854775808"
+                        },
+                        "9223372036854775809": {
+                            "common": "9223372036854775809"
+                        },
+                        "9223372036854775808.0": {
+                            "common": "9223372036854775808.0"
+                        },
+                        "cym": {
+                            "common": "Yr Aifft",
+                            "official": "Arab Republic of Egypt"
+                        },
+                        "deu": {
+                            "common": "Ägypten",
+                            "official": "Arabische Republik Ägypten"
+                        },
+                        "eng": {
+                            "common": "Egypt",
+                            "official": "Arab Republic of Egypt"
+                        },
+                        "fin": {
+                            "common": "Egypti",
+                            "official": "Egyptin arabitasavalta"
+                        },
+                        "fra": {
+                            "common": "Égypte",
+                            "official": "République arabe d'Égypte"
+                        },
+                        "hrv": {
+                            "common": "Egipat",
+                            "official": "Arapska Republika Egipat"
+                        },
+                        "ita": {
+                            "common": "Egitto",
+                            "official": "Repubblica araba d'Egitto"
+                        },
+                        "jpn": {
+                            "common": "エジプト",
+                            "official": "エジプト·アラブ共和国"
+                        },
+                        "nld": {
+                            "common": "Egypte",
+                            "official": "Arabische Republiek Egypte"
+                        },
+                        "por": {
+                            "common": "Egito",
+                            "official": "República Árabe do Egipto"
+                        },
+                        "rus": {
+                            "common": "Египет",
+                            "official": "Арабская Республика Египет"
+                        },
+                        "spa": {
+                            "common": "Egipto",
+                            "official": "República Árabe de Egipto"
+                        }
+                    },
+                    "named": {
+                        "9223372036854775808": {
+                            "common": "9223372036854775808"
+                        },
+                        "9223372036854775809": {
+                            "common": "9223372036854775809"
+                        },
+                        "9223372036854775808.0": {
+                            "common": "9223372036854775808.0"
+                        },
+                        "cym": {
+                            "common": "Yr Aifft",
+                            "official": "Arab Republic of Egypt"
+                        },
+                        "deu": {
+                            "common": "Ägypten",
+                            "official": "Arabische Republik Ägypten"
+                        },
+                        "eng": {
+                            "common": "Egypt",
+                            "official": "Arab Republic of Egypt"
+                        },
+                        "fin": {
+                            "common": "Egypti",
+                            "official": "Egyptin arabitasavalta"
+                        },
+                        "fra": {
+                            "common": "Égypte",
+                            "official": "République arabe d'Égypte"
+                        },
+                        "hrv": {
+                            "common": "Egipat",
+                            "official": "Arapska Republika Egipat"
+                        },
+                        "ita": {
+                            "common": "Egitto",
+                            "official": "Repubblica araba d'Egitto"
+                        },
+                        "jpn": {
+                            "common": "エジプト",
+                            "official": "エジプト·アラブ共和国"
+                        },
+                        "nld": {
+                            "common": "Egypte",
+                            "official": "Arabische Republiek Egypte"
+                        },
+                        "por": {
+                            "common": "Egito",
+                            "official": "República Árabe do Egipto"
+                        },
+                        "rus": {
+                            "common": "Египет",
+                            "official": "Арабская Республика Египет"
+                        },
+                        "spa": {
+                            "common": "Egipto",
+                            "official": "República Árabe de Egipto"
+                        }
                     }
                 }
             }

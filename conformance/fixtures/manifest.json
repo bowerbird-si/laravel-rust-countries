@@ -6,12 +6,12 @@
         "laravel/framework": "v13.45.0"
     },
     "upstream_commit": "7ece458023997be0a1ea2b547b3919818b70a6c1",
-    "icu": "72.1",
-    "tzdata": "2026.5",
-    "os_tzdata": "2026c-0+deb12u1",
+    "icu": "76.1",
+    "tzdata": "0.system",
+    "os_tzdata": "2025b-4",
     "mbstring": "8.5.12",
     "format_version": 2,
-    "cases": 9385,
+    "cases": 9386,
     "design": [
         "timezones_locales.json"
     ]
