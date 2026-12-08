@@ -48,7 +48,7 @@ Six datasets are optional. All are on by default; turn the defaults off and list
 
 ```toml
 [dependencies]
-laravel-rust-countries = { git = "https://github.com/bowerbird-si/laravel-rust-countries", default-features = false, features = ["flags", "translations"] }
+laravel-rust-countries = { version = "0.1", default-features = false, features = ["flags", "translations"] }
 ```
 
 | Feature | Adds | Compressed size |

@@ -6,12 +6,11 @@ This page installs laravel-rust-countries, looks up and filters countries, lists
 
 ```toml
 [dependencies]
-laravel-rust-countries = { git = "https://github.com/bowerbird-si/laravel-rust-countries" }
+laravel-rust-countries = "0.1"
 ```
 
-The crate isn't on crates.io yet. Flags, outlines, divisions, translations, time zones and locales are
-Cargo features, all on by default; [The data and Cargo features](data-and-features.md) says how to leave
-them out.
+Flags, outlines, divisions, translations, time zones and locales are Cargo features, all on by
+default; [The data and Cargo features](data-and-features.md) says how to leave them out.
 
 Code that doesn't use Laravel for Rust can depend on `laravel-rust-countries-core` instead. It has the
 same functions, without the validation rules.

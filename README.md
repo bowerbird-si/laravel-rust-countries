@@ -1,7 +1,7 @@
 # laravel-rust-countries
 
 <!-- kit:badges -->
-[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-countries/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-countries/actions/workflows/ci.yml) [![status: pre-release](https://img.shields.io/badge/status-pre--release-orange?style=flat)](#status-and-licence) [![docs](https://img.shields.io/badge/docs-guide-blue?style=flat&logo=readthedocs)](https://github.com/bowerbird-si/laravel-rust-countries/blob/main/docs/index.md) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%209%2C385%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT AND ODbL-1.0](https://img.shields.io/badge/licence-MIT%20AND%20ODbL--1.0-blue?style=flat)](#status-and-licence) [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-brightgreen?style=flat&logo=rust)](https://github.com/bowerbird-si/laravel-rust-countries/blob/main/Cargo.toml)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-countries/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-countries/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-countries?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-countries) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-countries?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-countries) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%209%2C385%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT AND ODbL-1.0](https://img.shields.io/badge/licence-MIT%20AND%20ODbL--1.0-blue?style=flat)](#status-and-licence)
 <!-- /kit:badges -->
 
 Rust port of [`rinvex/countries`](https://github.com/rinvex/countries): ISO 3166-1 country data for
@@ -16,7 +16,7 @@ results with fixtures that the PHP package generates.
 
 ```toml
 [dependencies]
-laravel-rust-countries = { git = "https://github.com/bowerbird-si/laravel-rust-countries" }
+laravel-rust-countries = "0.1"
 ```
 
 ```rust
@@ -156,19 +156,18 @@ functions; [Migrating from PHP](https://github.com/bowerbird-si/laravel-rust-cou
 
 ```toml
 [dependencies]
-laravel-rust-countries = { git = "https://github.com/bowerbird-si/laravel-rust-countries" }
+laravel-rust-countries = "0.1"
 ```
 
-The crate isn't on crates.io yet. Code that doesn't use Laravel for Rust can depend on
-`laravel-rust-countries-core` from the same repository: the same data and functions, without the
-validation rules.
+Code that doesn't use Laravel for Rust can depend on `laravel-rust-countries-core` the same way: the
+same data and functions, without the validation rules.
 
 Six datasets are Cargo features, all on by default. To leave the ones you don't use out of the binary,
 turn the defaults off and list the ones you need:
 
 ```toml
 [dependencies]
-laravel-rust-countries = { git = "https://github.com/bowerbird-si/laravel-rust-countries", default-features = false, features = ["flags", "timezones"] }
+laravel-rust-countries = { version = "0.1", default-features = false, features = ["flags", "timezones"] }
 ```
 
 | Feature | Adds | Compressed size |

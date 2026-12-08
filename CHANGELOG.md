@@ -6,6 +6,10 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-08
+
+First release. Alpha: the API may still change in a minor release.
+
 ### Added
 
 - `laravel-rust-countries-core`, a port of `rinvex/countries` v9.1.0 with the data embedded at compile
@@ -19,3 +23,12 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 - Conformance fixtures that the PHP package and Laravel's validator generate, and tests that compare
   the port with them: every getter of every country, 66 `where` cases, and PHP's comparison operators on
   7,569 pairs of values.
+- The README lists the intended differences from PHP; `parity.toml` has the coverage matrix.
+
+### Licences
+
+The code is MIT. The translations and the country outlines are mledoze/countries data: its database is
+under the Open Database License 1.0 and its contents under the Database Contents License 1.0, so
+`laravel-rust-countries-core` declares `MIT AND ODbL-1.0` and ships both texts. The SVG flags come
+with the upstream package, which is released under the MIT License; mledoze/countries says they are
+not licensed under the ODbL. `NOTICE` names every source.
