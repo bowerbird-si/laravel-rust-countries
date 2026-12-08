@@ -2,7 +2,7 @@
 
 TODO: one sentence on what laravel-rust-countries does.
 
-This package follows the bowerbird-si [package standards](https://github.com/bowerbird-si/package-kit/blob/046431d9881ecb6df5c1f49927120ac78da2af93/STANDARDS.md)
+This package follows the bowerbird-si [package standards](https://github.com/bowerbird-si/package-kit/blob/073c2a5c26ee334b40b144cbcaefe30eb9666d86/STANDARDS.md)
 at the kit commit pinned in `kit.toml`. The skills in `.agents/skills/` teach the workflows; read the
 matching one before you start:
 
