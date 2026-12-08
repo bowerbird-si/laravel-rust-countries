@@ -352,6 +352,7 @@ $whereSpecs = [
     // Twenty integer digits mark an overflow before PHP reads the exponent, so this is not 20.
     'eq-numeric-with-overflowing-exponent' => ['iso_3166_1_numeric', '==', '20000000000000000000e-18'],
     'eq-numeric-string-020' => ['iso_3166_1_numeric', '==', '020'],
+    'eq-international-prefix-zero-point' => ['dialling.international_prefix', '==', '0.'],
 ];
 $whereCases = [];
 foreach ($whereSpecs as $id => $args) {
@@ -422,6 +423,8 @@ $matrixValues = [
     // PHP marks the overflow after twenty integer digits, before it reads a fraction or an
     // exponent, and its nineteen-digit check reads on into a trailing whitespace.
     '20000000000000000000e-18', '-9223372036854775808', '-9223372036854775808 ', '12345678901234567890.5',
+    // A point after zeros only is a fraction: these are numeric and equal zero.
+    '0.', '-0.', '00.e2',
 ];
 $operators = ['=', '==', '!=', '<>', '<', '>', '<=', '>=', '===', '!==', 'unknown'];
 $matrix = [];
@@ -662,6 +665,8 @@ $nativeEdgeIntegerKeys = $modified('aq', ['name.native' => ['9223372036854775808
 $nativeOverflowIntegerKeys = $modified('aq', ['name.native' => ['9223372036854775809' => ['common' => 'higher'], '9223372036854775808' => ['common' => 'lower']]]);
 // Keys that make PHP's comparison circular: " 10" is a number next to "0" and a text next to "!".
 $nativeCircularKeys = $modified('aq', ['name.native' => [' 10' => ['common' => 'spaced ten'], '!' => ['common' => 'bang'], '10' => ['common' => 'ten']]]);
+// "0." is a numeric string that equals zero: it sorts first, before "0.1".
+$nativeDecimalZeroKeys = $modified('aq', ['name.native' => ['+0.1' => ['common' => 'plus tenth'], '0.' => ['common' => 'zero point']]]);
 $nativeTwoLists = $modified('aq', ['name.native' => [['common' => 'first'], ['common' => 'second']]]);
 $nativeNamesScalar = $modified('aq', ['name.native' => 'oops']);
 $nativeNamesFalsy = $modified('aq', ['name.native' => '0']);
@@ -719,6 +724,11 @@ $country['translations_after_set'] = [
     ['id' => 'country-translations-circular-keys', 'result' => outcome(fn () => [
         'all' => $nativeCircularKeys->getTranslations(),
         'named' => $askForAll($nativeCircularKeys),
+    ], mayFail: true)],
+    ['id' => 'country-translations-decimal-zero-key', 'result' => outcome(fn () => [
+        'all' => $nativeDecimalZeroKeys->getTranslations(),
+        'named' => $askForAll($nativeDecimalZeroKeys),
+        'none' => $nativeDecimalZeroKeys->getTranslation(),
     ], mayFail: true)],
 ];
 

@@ -1035,6 +1035,10 @@ fn translations_after_set_match_php() {
             "country-translations-overflow-integer-keys",
             json!({"9223372036854775809": {"common": "higher"}, "9223372036854775808": {"common": "lower"}}),
         ),
+        (
+            "country-translations-decimal-zero-key",
+            json!({"+0.1": {"common": "plus tenth"}, "0.": {"common": "zero point"}}),
+        ),
     ] {
         let value = &case(rows, id)["result"]["value"];
         let country = modified("aq", &[("name.native", natives)]);

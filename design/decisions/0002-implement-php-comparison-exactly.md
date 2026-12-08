@@ -30,7 +30,7 @@ reads it, overflow included: twenty integer digits mark one before a fraction or
 read. Two numeric strings then compare as PHP's `zendi_smart_strcmp()`: as numbers, except two
 integers beyond PHP's range on the same side and two equal infinities, which PHP compares as text.
 The conformance fixtures hold a matrix that PHP produced through reflection on
-`operatorForWhere()`: all 7,056 pairs of 84 values under 11 operators. A test runs the port over all
+`operatorForWhere()`: all 7,569 pairs of 87 values under 11 operators. A test runs the port over all
 of it, and again with every list written as a JSON object with int keys, which must not change a
 result. Another fixture holds `get()` over 33 keys on a crafted target.
 

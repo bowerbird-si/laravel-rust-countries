@@ -25,7 +25,7 @@ outputs = ["conformance/fixtures"]
 
 [fixtures]
 # The counting rule is in conformance/README.md.
-count = 8870
+count = 9385
 source = "self"
 
 [parity]
@@ -124,6 +124,7 @@ tests = [
     "conformance/fixtures/where.json#where-lt-area-non-numeric-string",
     "conformance/fixtures/where.json#where-two-arg-region-africa",
     "conformance/fixtures/where.json#where-eq-numeric-with-overflowing-exponent",
+    "conformance/fixtures/where.json#where-eq-international-prefix-zero-point",
     "conformance/fixtures/where.json#where-gt-whole-geo-reordered",
     "conformance/fixtures/where.json#where-strict-eq-empty-list",
 ]
@@ -429,6 +430,7 @@ tests = [
     "conformance/fixtures/country.json#country-translations-integer-native-keys",
     "conformance/fixtures/country.json#country-translations-native-list-of-lists",
     "conformance/fixtures/country.json#country-translations-overflow-integer-keys",
+    "conformance/fixtures/country.json#country-translations-decimal-zero-key",
 ]
 
 [[ability]]

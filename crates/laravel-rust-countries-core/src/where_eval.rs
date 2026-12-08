@@ -700,8 +700,8 @@ fn numeric_string(s: &str) -> Option<Num> {
     let side = if negative { -1 } else { 1 };
     match bytes.get(i) {
         // A fraction or an exponent follows: a double, unless the integer digits already left the
-        // range before PHP saw it.
-        Some(b'.') if digits > 0 || bytes.get(i + 1).is_some_and(u8::is_ascii_digit) => {
+        // range before PHP saw it. A point after zeros only is a fraction too: "0." is numeric.
+        Some(b'.') if i > sign || bytes.get(i + 1).is_some_and(u8::is_ascii_digit) => {
             let value = text.parse::<f64>().ok()?;
             Some(if digits >= 20 {
                 Num::Overflowed(side, value)

@@ -441,22 +441,43 @@ impl Country {
             "eng".to_owned(),
             Value::Object(self.english_names().collect()),
         )]);
-        // `ksort($result)` with its default flags: each key is classified once, and an insertion
-        // sort keeps PHP's stable order. It also keeps its head where keys make PHP's comparison
-        // circular, where Rust's `sort_by` may panic and PHP's order is its own.
+        // `ksort($result)` with its default flags: each key is classified once, and a stable
+        // merge sort keeps PHP's stable order in n log n comparisons. It also keeps its head where
+        // keys make PHP's comparison circular, where Rust's `sort_by` may panic and PHP's order
+        // is its own.
         let mut codes: Vec<String> = merged.keys().cloned().collect();
         let keys: Vec<PhpKey<'_>> = codes.iter().map(|code| PhpKey::of(code)).collect();
         let mut names: Vec<Value> = merged.into_values().collect();
         let mut positions: Vec<usize> = (0..keys.len()).collect();
-        for i in 1..positions.len() {
-            let mut slot = i;
-            while slot > 0 && keys[positions[i]].compare(keys[positions[slot - 1]]) == Ordering::Less {
-                slot -= 1;
+        let mut buffer = positions.clone();
+        let mut width = 1;
+        while width < positions.len() {
+            let mut start = 0;
+            while start < positions.len() {
+                let middle = (start + width).min(positions.len());
+                let end = (start + 2 * width).min(positions.len());
+                let (mut left, mut right, mut out) = (start, middle, start);
+                while left < middle && right < end {
+                    // The left run goes first on a tie: that is what makes the sort stable.
+                    let from_right = keys[positions[right]].compare(keys[positions[left]]) == Ordering::Less;
+                    buffer[out] = positions[if from_right { right } else { left }];
+                    if from_right {
+                        right += 1;
+                    } else {
+                        left += 1;
+                    }
+                    out += 1;
+                }
+                let (rest, rest_end) = if left < middle {
+                    (left, middle)
+                } else {
+                    (right, end)
+                };
+                buffer[out..end].copy_from_slice(&positions[rest..rest_end]);
+                start = end;
             }
-            if slot != i {
-                let position = positions.remove(i);
-                positions.insert(slot, position);
-            }
+            std::mem::swap(&mut positions, &mut buffer);
+            width *= 2;
         }
         positions
             .into_iter()
