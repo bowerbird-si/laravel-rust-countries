@@ -30,8 +30,8 @@ timezones = ["laravel-rust-countries-core/timezones"]
 locales = ["laravel-rust-countries-core/locales"]
 
 [dependencies]
-laravel-rust = { version = "0.2", default-features = false }
-laravel-rust-countries-core = { version = "0.1.2", path = "../laravel-rust-countries-core", default-features = false }
+laravel-rust = { version = "0.3", default-features = false }
+laravel-rust-countries-core = { version = "0.2.0", path = "../laravel-rust-countries-core", default-features = false }
 
 [dev-dependencies]
 serde = { version = "1", features = ["derive"] }

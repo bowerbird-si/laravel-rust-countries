@@ -3,10 +3,11 @@
 This page installs laravel-rust-countries, looks up and filters countries, lists currencies and validates country and currency codes.
 
 ## Install
+The Laravel adapter requires Laravel for Rust 0.3.
 
 ```toml
 [dependencies]
-laravel-rust-countries = "0.1"
+laravel-rust-countries = "0.2"
 ```
 
 Flags, outlines, divisions, translations, time zones and locales are Cargo features, all on by

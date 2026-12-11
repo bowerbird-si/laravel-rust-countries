@@ -49,7 +49,7 @@ Six datasets are optional. All are on by default; turn the defaults off and list
 
 ```toml
 [dependencies]
-laravel-rust-countries = { version = "0.1", default-features = false, features = ["flags", "translations"] }
+laravel-rust-countries = { version = "0.2", default-features = false, features = ["flags", "translations"] }
 ```
 
 | Feature | Adds | Compressed size |

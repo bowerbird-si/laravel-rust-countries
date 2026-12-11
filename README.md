@@ -16,7 +16,7 @@ results with fixtures that the PHP package generates.
 
 ```toml
 [dependencies]
-laravel-rust-countries = "0.1"
+laravel-rust-countries = "0.2"
 ```
 
 ```rust
@@ -165,7 +165,7 @@ functions; [Migrating from PHP](https://github.com/bowerbird-si/laravel-rust-cou
 
 ```toml
 [dependencies]
-laravel-rust-countries = "0.1"
+laravel-rust-countries = "0.2"
 ```
 
 Code that doesn't use Laravel for Rust can depend on `laravel-rust-countries-core` the same way: the
@@ -176,7 +176,7 @@ turn the defaults off and list the ones you need:
 
 ```toml
 [dependencies]
-laravel-rust-countries = { version = "0.1", default-features = false, features = ["flags", "timezones"] }
+laravel-rust-countries = { version = "0.2", default-features = false, features = ["flags", "timezones"] }
 ```
 
 | Feature | Adds | Compressed size |
@@ -196,7 +196,7 @@ There is nothing to configure: no files to publish, no provider to register.
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `laravel-rust-countries` | `laravel-rust` 0.2 | 0.2.0 | 0.2.0 | 1.99 |
+| `laravel-rust-countries` | `laravel-rust` 0.3 | 0.3.0 | 0.3.0 | 1.99 |
 | `laravel-rust-countries-core` | none | — | — | 1.99 |
 <!-- /kit:compatibility -->
 
