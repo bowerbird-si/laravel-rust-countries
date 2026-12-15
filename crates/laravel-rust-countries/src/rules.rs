@@ -56,9 +56,14 @@ impl From<CountryRule> for Rule {
 
 impl ValidationRule for CountryRule {
     async fn validate(&self, field: &Field<'_>) -> Result<(), RuleError> {
-        match field.value {
-            Some(InputValue::String(code)) if is_valid_country(code) => Ok(()),
-            _ => Err(field.reject(INVALID_COUNTRY_MESSAGE)),
+        if field
+            .value
+            .and_then(InputValue::as_str)
+            .is_some_and(is_valid_country)
+        {
+            Ok(())
+        } else {
+            Err(field.reject(INVALID_COUNTRY_MESSAGE))
         }
     }
 }
@@ -103,9 +108,14 @@ impl From<CurrencyRule> for Rule {
 
 impl ValidationRule for CurrencyRule {
     async fn validate(&self, field: &Field<'_>) -> Result<(), RuleError> {
-        match field.value {
-            Some(InputValue::String(code)) if is_valid_currency(code) => Ok(()),
-            _ => Err(field.reject(INVALID_CURRENCY_MESSAGE)),
+        if field
+            .value
+            .and_then(InputValue::as_str)
+            .is_some_and(is_valid_currency)
+        {
+            Ok(())
+        } else {
+            Err(field.reject(INVALID_CURRENCY_MESSAGE))
         }
     }
 }
