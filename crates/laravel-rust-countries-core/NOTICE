@@ -35,8 +35,8 @@ terms of their sources.
 
 Translations and GeoJSON boundaries (data/translations/, data/geojson/):
     mledoze/countries, https://github.com/mledoze/countries. The database is under the Open
-    Database License 1.0 and its contents under the Database Contents License 1.0; the texts are in
-    LICENSES/ODbL-1.0.txt and LICENSES/DBCL-1.0.txt. The upstream's README credits the project for
+    Database License 1.0 and its contents under the Database Contents License 1.0; the ODbL text is in
+    LICENSES/ODbL-1.0.txt and the DbCL 1.0 text is reproduced below. The upstream's README credits the project for
     its GeoJSON; its translations are the project's data too (2,528 of 2,534 language records are
     identical at commit fd32420dfec05a0c9737a236fbee066c37f327fc).
 
@@ -132,3 +132,59 @@ Locales by region: ICU 72.1 data, Copyright (c) 1991-2022 Unicode, Inc., under U
     shall not be used in advertising or otherwise to promote the sale,
     use or other dealings in these Data Files or Software without prior
     written authorization of the copyright holder.
+
+--------------------------------------------------------------------------------
+Database Contents License (DbCL) 1.0 (no SPDX identifier)
+http://opendatacommons.org/licenses/dbcl/1.0/
+
+Database Contents License (DbCL)
+
+The Licensor and You agree as follows:
+
+1.0 Definitions of Capitalised Words
+
+The definitions of the Open Database License (ODbL) 1.0 are incorporated by reference into the Database Contents License.
+
+2.0 Rights granted and Conditions of Use
+
+2.1 Rights granted. The Licensor grants to You a worldwide,
+royalty-free, non-exclusive, perpetual, irrevocable copyright license to
+do any act that is restricted by copyright over anything within the
+Contents, whether in the original medium or any other. These rights
+explicitly include commercial use, and do not exclude any field of
+endeavour. These rights include, without limitation, the right to
+sublicense the work.
+
+2.2 Conditions of Use. You must comply with the ODbL.
+
+2.3 Relationship to Databases and ODbL. This license does not cover any
+Database Rights, Database copyright, or contract over the Contents as
+part of the Database. Please see the ODbL covering the Database for more
+details about Your rights and obligations.
+
+2.4 Non-assertion of copyright over facts. The Licensor takes the
+position that factual information is not covered by copyright. The DbCL
+grants you permission for any information having copyright contained in
+the Contents.
+
+3.0 Warranties, disclaimer, and limitation of liability
+
+3.1 The Contents are licensed by the Licensor “as is” and without any
+warranty of any kind, either express or implied, whether of title, of
+accuracy, of the presence of absence of errors, of fitness for purpose,
+or otherwise. Some jurisdictions do not allow the exclusion of implied
+warranties, so this exclusion may not apply to You.
+
+3.2 Subject to any liability that may not be excluded or limited by law,
+the Licensor is not liable for, and expressly excludes, all liability
+for loss or damage however and whenever caused to anyone by any use
+under this License, whether by You or by anyone else, and whether caused
+by any fault on the part of the Licensor or not. This exclusion of
+liability includes, but is not limited to, any special, incidental,
+consequential, punitive, or exemplary damages. This exclusion applies
+even if the Licensor has been advised of the possibility of such
+damages.
+
+3.3 If liability may not be excluded by law, it is limited to actual and
+direct financial loss to the extent it is caused by proved negligence on
+the part of the Licensor.
