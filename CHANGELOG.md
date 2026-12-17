@@ -6,6 +6,37 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-17
+
+Requires `laravel-rust` 0.4 (was 0.3).
+
+### Changed
+
+- **Breaking:** requires `laravel-rust` 0.4 (was 0.3).
+- Framework 0.4 compatibility: fix: migrate InputValue pattern matches to accessor methods.
+
+### Migration from 0.2
+
+Update both dependencies if you use the Laravel adapter.
+
+Before:
+
+```toml
+[dependencies]
+laravel-rust = "0.3"
+laravel-rust-countries = "0.2"
+```
+
+After:
+
+```toml
+[dependencies]
+laravel-rust = "0.4"
+laravel-rust-countries = "0.3"
+```
+
+If you use only `laravel-rust-countries-core`, update it to `"0.3"`. The core crate remains independent of Laravel.
+
 ## [0.2.0] - 2026-12-11
 
 Requires `laravel-rust` 0.3 (was 0.2).
