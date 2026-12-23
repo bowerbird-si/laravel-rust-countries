@@ -1,7 +1,7 @@
 # laravel-rust-countries
 
 <!-- kit:badges -->
-[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-countries/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-countries/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-countries?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-countries) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-countries?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-countries) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%2010%2C282%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT AND ODbL-1.0 AND Unicode-DFS-2016](https://img.shields.io/badge/licence-MIT%20AND%20ODbL--1.0%20AND%20Unicode--DFS--2016-blue?style=flat)](#status-and-licence)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-countries/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-countries/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-countries?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-countries) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-countries?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-countries) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%2010%2C282%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT AND ODbL-1.0 AND Unicode-DFS-2016](https://img.shields.io/badge/licence-MIT%20AND%20ODbL--1.0%20AND%20Unicode--DFS--2016-blue?style=flat)](#status-and-licence) [![Discord](https://img.shields.io/badge/community-Discord-5865F2?style=flat&logo=discord)](https://bowerbird.si/community)
 <!-- /kit:badges -->
 
 Rust port of [`rinvex/countries`](https://github.com/rinvex/countries): ISO 3166-1 country data for
@@ -16,7 +16,7 @@ results with fixtures that the PHP package generates.
 
 ```toml
 [dependencies]
-laravel-rust-countries = "0.3"
+laravel-rust-countries = "0.4"
 ```
 
 ```rust
@@ -165,7 +165,7 @@ functions; [Migrating from PHP](https://github.com/bowerbird-si/laravel-rust-cou
 
 ```toml
 [dependencies]
-laravel-rust-countries = "0.3"
+laravel-rust-countries = "0.4"
 ```
 
 Code that doesn't use Laravel for Rust can depend on `laravel-rust-countries-core` the same way: the
@@ -176,7 +176,7 @@ turn the defaults off and list the ones you need:
 
 ```toml
 [dependencies]
-laravel-rust-countries = { version = "0.3", default-features = false, features = ["flags", "timezones"] }
+laravel-rust-countries = { version = "0.4", default-features = false, features = ["flags", "timezones"] }
 ```
 
 | Feature | Adds | Compressed size |
@@ -196,7 +196,7 @@ There is nothing to configure: no files to publish, no provider to register.
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `laravel-rust-countries` | `laravel-rust` 0.4 | 0.4.0 | 0.4.0 | 1.99 |
+| `laravel-rust-countries` | `laravel-rust` 0.5 | 0.5.0 | 0.5.0 | 1.99 |
 | `laravel-rust-countries-core` | none | — | — | 1.99 |
 <!-- /kit:compatibility -->
 
